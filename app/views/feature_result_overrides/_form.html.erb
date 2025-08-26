@@ -1,0 +1,19 @@
+<%= bootstrap_form_with(model:  feature_result_override, local: true,
+                        layout: :horizontal,
+                        
+                        label_col: "col-sm-2", control_col: "col-sm-4") do |form| %>
+  <% if feature_result_override.errors.any? %>
+    <div class="row">
+      <div class="col-12">
+        <%= errors_for(feature_result_override) %>
+      </div>
+    </div>
+  <% end %>
+  <%= form.text_field :is_functional, class:"form-check-label"%>
+  <%= form.text_field :details, id: :detail ,class:"form-control"%>
+  <%= form.text_field :overridden_by_id, id: :overridden_by ,class:"form-control"%>
+  <div class="actions text-right">
+    <%= link_to I18n.t('cancel'), feature_result_overrides_path, class:"btn btn-warning" %>
+    <%= form.submit I18n.t(feature_result_override.new_record? ? "create" : "save"), class:"btn btn-success" %>
+  </div>
+<% end %>

@@ -1,0 +1,28 @@
+    <h2>Comptes API</h2>
+
+    <table class="table table-striped">
+      <thead class="thead-dark">
+        <tr>
+          <th scope="col">Nom d'utilisateur</th>
+          <th scope="col">Roles</th>
+          <th scope="col" colspan="3"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @api_users.each do |user| %>
+          <tr>
+            <td><%= user.username %></td>
+            <td><%= user.roles.pluck(:name).sort.map{|role_name| t(role_name)}.join(', ') %></td>
+            <td class="icon-buttons"><%= link_to raw("<i class='fas fa-eye text-info'></i>"), user , title: "Afficher" %></td>
+            <td class="icon-buttons"><%= link_to raw("<i class='fas fa-edit text-warning'></i>"), edit_user_path(user) , title: "Éditer" %></td>
+            <td class="icon-buttons"><%= button_to raw("<i class='fas fa-trash text-danger'></i>"), user, method: :delete, form: { data: { turbo_confirm: t("Are_you_sure"), cancel: t("Cancel"), commit: t("Confirm"), title: t("Confirmation_request") } }, class: 'icon-button' , title: "Supprimer" %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    <div class="row">
+      <div class="col-sm-9"></div>
+      <div class="col-sm-3 text-right">
+        <%= link_to 'Créer un compte API', new_user_path(user: { api_only: true }), :class => "btn btn-primary", id: "create_api_only_user" %>
+      </div>
+    </div>

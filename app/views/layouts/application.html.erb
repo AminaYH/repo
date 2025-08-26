@@ -1,0 +1,53 @@
+<!doctype html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang="<%= I18n.locale %>"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8" lang="<%= I18n.locale %>"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9" lang="<%= I18n.locale %>"> <![endif]-->
+<!--[if gt IE 8]><!--> 
+<html class="no-js" lang="<%= I18n.locale %>"> 
+<!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Projections</title>
+    <meta name="description" content="Projections - Outil d'aide à la gestion de crise">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script type="application/javascript">
+      window.host = "<%=request.protocol %><%= request.host %>:<%= request.port %>";
+      window.linkTo = (url) => Turbolinks.visit(url);
+      window.railsPath = (path) => "<%= Rails.application.routes.url_helpers.root_path %>" + path;
+    </script>
+    <%#= favicon_link_tag 'apple-touch-icon.png', rel: 'apple-touch-icon', type: 'image/png'  %>
+    <%= favicon_link_tag %>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= action_cable_meta_tag %>
+    <%= stylesheet_link_tag    'application', media: 'all', 'data-turbo-track': 'reload' %>
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800' rel='stylesheet' type='text/css'>
+    <%= javascript_pack_tag "application" %>
+  </head>
+  <body>
+    <details id="bullet-footer" style="display:none;"></details>
+    <%= render_flash_messages  dismissible: true  %>
+    <%= render 'users/session_validator' %>
+    <%= render '/layouts/header' %>
+    <% if map_page? %>
+      <%= yield %>
+    <% else %>
+      <%# <%= react_component("NavigationBar", props: { mapDisplayed: false }, id: 'left-panel', html_options: { tag: 'aside', class: 'left-panel' }) %>
+      <div id="right-panel" class="server-page">
+        <%# <%= render '/layouts/superadmin_menu' %>
+        <div class="content">
+          <%= content_for?(:content) ? yield(:content) : yield %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+  <%= javascript_tag do %>
+    clientLogo = <%=raw (Settings.client_logo && resolve_asset_path(Settings.client_logo) ? image_path(Settings.client_logo) : nil).to_json %>;
+    projectionsVersion = "<%= Settings.projections_version %>";
+    projectionsBuildNumber = "<%= Settings.projections_build_revision %>";
+    projectionsVersionDate = "<%= Settings.projections_build_date %>";
+    isMapPage = <%= map_page? %>;
+  <% end %>
+</body <%= "data-turbo='false'".html_safe if controller_name=="maps" %> >
+</html>

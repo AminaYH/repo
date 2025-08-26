@@ -1,0 +1,64 @@
+# Concept et codage -  développé et réalisé par Servane GUEBEN-VENIERE -
+# visant à produire un système d’information géographique utilisable
+# en temps réel en situation de crise.
+# Ce concept utilise le temps comme unité de référence et
+# rend visible sur la carte le temps disponible restant avant
+# que le dysfonctionnement d'une infrastructure ne survienne.
+# Il s'agit d'un outil nouveau et innovant d'aide à la décision en situation de crise.
+#
+# Date de réalisation : /// 2018.
+
+services:
+  test:
+    image: registry.gitlab.com/keyros.org/projections/web
+    build:
+      context: .
+      target: dev
+    stdin_open: true
+    tty: true
+    depends_on:
+      - test-db
+    environment:
+      - RAILS_ENV=test
+      - PROJECTIONS_VERSION=1
+      - HOST=example.keyros.org
+      - REDIS_HOST=test-redis
+      - POSTGRES_USER=ui
+      - POSTGRES_PASSWORD=ui
+      - POSTGRES_DATABASE=projections_test
+      - POSTGRES_HOST=test-db
+      - GEOSERVER_HOST=test-geoserver
+      - GEOSERVER_PORT=8080
+      - COVERBAND_DISABLE_AUTO_START=true
+      - RAILS_MASTER_KEY=adbaf79e8a0e8ba8303711a59f86b49c
+    volumes:
+      - pgsql-test:/var/run/postgresql
+      - .:/app
+      - ./docker-entrypoint.sh:/docker-entrypoint.sh
+      - test-import:/opt/shapefiles
+    networks:
+      - test
+  test-db:
+    image: postgis/postgis:15-3.3
+    environment:
+      - POSTGRES_USER=ui
+      - POSTGRES_PASSWORD=ui
+      - POSTGRES_HOST=test-db
+      - POSTGRES_DATABASE=projections_test
+    volumes:
+      - pgsql-test:/var/run/postgresql
+    networks:
+      - test
+    command: >
+      bash -c "
+      apt-get update && apt-get install -y postgresql-15-pgrouting &&
+      docker-entrypoint.sh postgres
+      "
+
+volumes:
+  pgsql-test:
+  test-import:
+  test-redis:
+
+networks:
+  test:

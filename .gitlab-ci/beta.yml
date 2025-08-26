@@ -1,0 +1,21 @@
+".beta-rules":
+  rules:
+    - if: "$CI_COMMIT_REF_NAME == $BETA_BRANCH"
+
+"build:beta":
+  stage: build
+  extends:
+    - ".build_target"
+    - ".beta-rules"
+
+"push:beta":
+  stage: push
+  extends:
+    - ".push"
+    - ".beta-rules"
+
+"deploy:beta":
+  stage: deploy
+  extends:
+    - ".deploy"
+    - ".beta-rules"

@@ -1,0 +1,15 @@
+---
+translations:
+  - file: public/javascripts/translations.js
+    patterns:
+      - "*"
+      - "!*.activerecord"
+      - "!*.errors"
+      - "!*.number.nth"
+      - "!*.faker"
+
+export_files:
+  enabled: true
+  files:
+    - template: app/views/i18n-js/template.js.erb
+      output: "app/javascript/packs/%{base_name}.js"

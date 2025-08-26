@@ -1,0 +1,211 @@
+services:
+  ui:
+    image: projections-dev
+    build:
+      context: .
+      target: dev
+    env_file:
+      - "docker-env/projections.env"
+    depends_on:
+      postgis:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      worker:
+        condition: service_healthy
+      layer-importer:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "--spider",
+          "-q",
+          "-t",
+          "1",
+          "http://localhost:3000/health",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    volumes:
+      - .:/app
+      - shapefiles:/opt/shapefiles
+      - storage:/app/storage
+      - pgsql:/var/run/postgresql
+      - node_modules:/app/node_modules
+      - ./docker-entrypoint.sh:/docker-entrypoint.sh
+      - public:/app/public
+      - feature-icons:/app/app/assets/geoserver_styles/icons
+      - ~/Dev/keyros-seeds:/var/s3/SEEDS
+    networks:
+      - keyros
+      - public
+    ports:
+      - 3000:3000
+      - 3035:3035
+      - 8000:8000 # Documentation Mkdocs
+
+  worker:
+    image: projections-dev
+    build:
+      context: .
+      target: dev
+    command: bash -c "bundle config unset without && bundle config --global frozen 0 && bundle install && rails resque:workers"
+    env_file:
+      - "docker-env/projections.env"
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "ps aux | grep '[r]esque' || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - .:/app
+      - storage:/app/storage
+      - shapefiles:/opt/shapefiles
+      - feature-icons:/app/app/assets/geoserver_styles/icons
+      - ~/Dev/keyros-seeds:/var/s3/SEEDS
+    networks:
+      - keyros
+
+  layer-importer:
+    image: layer-importer-dev
+    build: ../layer-importer
+    env_file:
+      - "docker-env/projections.env"
+    depends_on:
+      postgis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:10000 || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - shapefiles:/opt/shapefiles
+    networks:
+      - keyros
+      - public
+    ports:
+      - 1000:1000
+
+  tegola:
+    image: tegola-dev
+    build: ../tegola/
+    env_file:
+      - "docker-env/projections.env"
+    depends_on:
+      postgis:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "--spider",
+          "-q",
+          "-t",
+          "1",
+          "http://localhost:8080/tegola/capabilities",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: "unless-stopped"
+    volumes:
+      - ./tegola:/data
+    command: >
+      serve --config /data/config-mvt-postgis.toml --log-level DEBUG
+    ports:
+      - 8082:8080
+    networks:
+      - keyros
+      - public
+
+  postgis:
+    image: postgis/postgis:15-3.3
+    # backup: pg_dumpall -c -U docker > /opt/pgsql_backup/$(date +%F).sql
+    # restore: psql -U docker -d postgres < /opt/pgsql_backup/$(date +%F).sql
+    env_file:
+      - "docker-env/projections.env"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    volumes:
+      - pgsql:/var/lib/postgresql/data
+      - pgsql_backup:/opt/pgsql_backup
+    ports:
+      - 5432:5432
+    networks:
+      - keyros
+      - public
+    command: >
+      bash -c "
+      apt-get update && apt-get install -y postgresql-15-pgrouting &&
+      docker-entrypoint.sh postgres
+      "
+
+  redis:
+    image: "redis:5-alpine"
+    command: sh -c "redis-server --requirepass $$REDIS_PASSWORD"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    env_file:
+      - "docker-env/projections.env"
+    volumes:
+      - "redis:/data"
+    networks:
+      - keyros
+
+  proxy:
+    image: nginx
+    ports:
+      - 8081:80
+    healthcheck:
+      test: ["CMD", "service", "nginx", "status"]
+      interval: 1m30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    depends_on:
+      ui:
+        condition: service_started
+      tegola:
+        condition: service_started
+    env_file:
+      - "docker-env/projections.env"
+    volumes:
+      - ./etc/nginx-proxy.conf:/etc/nginx/nginx.conf
+      - public:/etc/nginx/html/public:ro
+      - ./etc/nginx-vars.conf.template:/etc/nginx/templates/variables.conf.template
+    command: nginx -g 'daemon off;'
+    networks:
+      - keyros
+      - public
+
+volumes:
+  pgsql:
+  pgsql_backup:
+  redis:
+  public:
+  shapefiles:
+  storage:
+  feature-icons:
+  node_modules:
+networks:
+  keyros:
+  public:

@@ -1,0 +1,54 @@
+<div id="<%= dom_id organisation %>">
+  <p>
+    <div class="row">
+      <strong class="col-sm-4"><%= t "activerecord.attributes.organisation.name" %>:</strong>
+      <span class="col-sm-8">
+        <%= organisation.name %>
+      </span></div>
+  </p>
+  <p>
+    <div class="row">
+      <strong class="col-sm-4"><%= t "activerecord.attributes.organisation.license" %>:</strong><span class="col-sm-8">
+        <%= organisation.license %>
+      </span></div>
+  </p>
+  <p>
+    <div class="row">
+      <strong class="col-sm-4"><%= t "activerecord.attributes.organisation.nb_users" %>:</strong><span class="col-sm-8">
+        <%= @organisation.user_count %> / <%= organisation.user_max %>
+      </span></div>
+  </p>
+  <p>
+    <div class="row">
+      <strong class="col-sm-4"><%= t "activerecord.attributes.organisation.nb_admins" %>:</strong><span class="col-sm-8">
+        <%= @organisation.admin_count %> / <%= organisation.admin_max %>
+      </span></div>
+  </p>
+  <p>
+    <div class="row">
+      <strong class="col-sm-4"><%= t "activerecord.attributes.organisation.expire_at" %>:</strong><span class="col-sm-8">
+        <%= organisation.expire_at %>
+      </span></div>
+  </p>
+  <p>
+    <div class="row"><strong class="col-sm-4"><%= t "activerecord.attributes.organisation.maps" %>:</strong><span class="col-sm-8">
+        <ul>
+          <% @organisation.maps.each do |map| %>
+            <li><%= link_to map.name, map_path(map) %></li>
+          <% end %>
+        </ul>
+      </span></div>
+  </p>
+  <% if @organisation.children.any? %>
+    <p>
+      <div class="row"><strong class="col-sm-4"><%= t "activerecord.attributes.organisation.children" %>:</strong>
+        <span class="col-sm-8">
+          <ul>
+            <% @organisation.children.each do |organisation| %>
+              <li><%= link_to organisation.name, organisation_path(organisation) %></li>
+            <% end %>
+          </ul>
+        </span></div>
+    </p>
+  <% end %>
+</div>

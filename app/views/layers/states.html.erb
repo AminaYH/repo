@@ -1,0 +1,6 @@
+<% content_for :tab_content do %>
+  <%= react_component 'manage/FeatureStations', 
+        { features: @features, 
+          attributeTypes: @feature_definition },
+        camelize_props: false %>
+<% end %>

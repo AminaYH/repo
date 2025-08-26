@@ -1,0 +1,221 @@
+
+@import "variables"
+.map-panel
+  display: flex;
+  flex-direction: column;
+  width: 100%
+  height: 100%
+  position: relative
+
+#map
+  flex-grow: 1;
+  width: 100%;
+  height: 100%;
+  position: relative;
+
+  .maplibregl-ctrl-top-right
+    right: 285px;
+    top: 2px;
+
+  .maplibregl-ctrl-bottom-right
+    transition: .35s ease;
+    right: 0;
+
+
+  .maplibregl-ctrl-bottom-left 
+    left: 10px;
+    .maplibregl-ctrl-group:not(:empty)
+      height: 29px;
+
+    .maplibregl-ctrl-group button
+      display: inline-block;
+
+  .maplibregl-ctrl-top-left 
+    left: 10px;
+    top: unset;
+    bottom: 50px;
+
+    .maplibregl-ctrl-group
+      height: unset !important;
+
+    table.print-table
+      margin: 10px 20px;
+
+  .maplibregl-popup
+    &.never
+      display: none !important;
+    &.invisible
+      display: none;
+
+    .maplibregl-popup-content
+      min-width: 100px;
+      text-align: center;
+      padding: 6px 4px;
+
+#background-layers
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  @media(min-width: 768px)
+    left: 120px;
+
+#background-layers, .background-layers
+  .background-layer
+    display: inline-block;
+    margin: 0 4px;
+    height: 36px;
+    width: 36px;
+    background: $lightgray2;
+    box-shadow: 0 0 0 2px rgba(128, 128, 128, .1);
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid white;
+    overflow: hidden;
+
+    &.selected
+      outline: 1px solid #2584ff;
+      border-color: #2584ff;
+
+    img 
+      height: 100%;
+      width: 100%;
+
+  .visibility-button
+    display: inline-block;
+    width: 29px;
+    height: 29px;
+    vertical-align: top;
+    text-align: center;
+    padding: 5px;
+    font-size: 18px;
+    margin-bottom: 5px;
+    margin-left: 6px;
+    color: #444;
+    cursor: pointer;
+
+    &.de-activated
+      color: #666;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.6), 49%, black, 52%, rgba(255, 255, 255, 0.6), 60%, rgba(255, 255, 255, 0.6));
+  
+  .multi-select-button
+    display: inline-block;
+    width: 29px;
+    height: 29px;
+    vertical-align: top;
+    text-align: center;
+    padding: 5px;
+    font-size: 18px;
+    margin-bottom: 5px;
+    margin-left: 6px;
+    color: #444;
+    cursor: pointer;
+
+    &.activated
+      color: #2584ff;
+
+
+.public-map
+  input
+    font-size: 12px;
+
+  #public-map
+    background: $lightgray2;
+    margin: 0 auto 12px;
+
+
+.map-panel
+  #background-layers, 
+  .maplibregl-ctrl-bottom-left, 
+  .maplibregl-ctrl-top-left,
+  .search-bar
+    position: absolute;
+    
+    display: block;
+    transition: 0.35s ease;
+
+  .maplibregl-ctrl-bottom-left, 
+  .maplibregl-ctrl-top-left
+    display: none;
+    @media(min-width:768px)
+      display: block;
+
+  .search-bar
+    top: 10px
+    left: 2px
+    z-index: 8
+    @media(min-width:768px)
+      top: 20px
+      left: 20px
+
+  &.has-left-side
+    @media(min-width: 768px)
+      #background-layers, 
+      .maplibregl-ctrl-bottom-left, 
+      .maplibregl-ctrl-top-left
+        transform: translateX(320px);
+
+      .search-bar
+        left: 340px;
+
+  &.has-right-side
+    .maplibregl-ctrl-bottom-right
+      right: 0 !important;
+      // transform: translateX(-310px);
+      @media(min-width:768px)
+        right: 310px !important;
+      @media(min-width:1200px)
+        right: 340px !important;
+      @media(min-width:1920px)
+        right: 370px !important;
+
+.side-button
+  font-size: 20px;
+  position: absolute;
+  z-index: 5;
+  background: $lightgray2;
+  border-color: #000031;
+  height: 42px;
+  width: 42px;
+  border-style: ridge;
+  text-shadow: 0 0 1px #7e0b0b;
+  &:hover
+    border-color: #000088;
+    background: $lightergray;
+
+.left-side-button
+  left: 0;
+  // top: calc(100vh - 240px);
+  //@media(min-width:768px)
+  top: 110px;
+
+  &.down
+    color: #6c757d;
+    //top: calc(100vh - 180px);
+    //@media(min-width:768px)
+    top: 170px;
+
+  border-radius: 0 8px 8px 0;
+  border-width: 2px 2px 2px 0;
+  box-shadow: 1px 0 3px #c1b4b4;
+  color: #8b6231;
+  .badge
+    position: absolute;
+    top: -10px;
+    left: 25px;
+    font-size: 0.6em;
+
+.right-side-button
+  right: 0;
+  bottom: 150px;
+  border-radius: 8px 0 0 8px ;
+  border-width: 2px 0 2px 2px;
+  box-shadow: -1px 0 3px #c1b4b4;
+  color: $black;
+  display: block;
+  @media(min-width:768px)
+    display: none;
+
+  &.visible
+    display: none;
+    @media(min-width:768px)
+      display: block;

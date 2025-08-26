@@ -1,0 +1,19 @@
+<div class="modal" tabindex="-1" role="dialog" style="z-index: 9999999">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Erreur de session</h5>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-danger" style="position: inherit; width: 100%; margin: 0;">
+          <%= t('devise.failure.session_limited') %>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <%= link_to 'Ouvrir une session', Rails.application.routes.url_helpers.new_user_session_path, class: 'btn btn-primary' %>
+      </div>
+    </div>
+  </div>
+</div>
+<%= javascript_tag do %>
+<% end %>

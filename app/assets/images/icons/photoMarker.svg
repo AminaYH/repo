@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100">
+<!--Pin shape-->
+ <path d="
+     M50 5
+  C30 5 20 20 20 35
+  C20 55 40 70 50 70
+  C60 70 80 55 80 35
+  C80 20 70 5 50 5
+    Z" fill="#11851a"/>
+<!--Yellow circle with subtle stroke-->
+  <circle cx="50" cy="35" r="28" fill="white" stroke="#333" stroke-opacity="0.3" stroke-width="1"/>
+<!--Icon group-->
+  <g transform="translate(32, 20.55) scale(2.4)">
+    <rect x="0" y="0" width="15" height="12" fill="none" stroke="#222" stroke-width="0.8" rx="2" ry="2"/>
+<!--Clean rounded corner shape with no stray lines-->
+    <path d="
+        M1,11
+        L4,6
+        L8,9
+        L12,4
+        L14,5
+        L14,9.5
+        A1.5,1.5 0 0 1 12.5,11
+        L2.5,11
+        A1.5,1.5 0 0 1 1,9.5
+        L4,6
+        Z
+      " fill="#111" stroke="none" shape-rendering="geometricPrecision"/>
+    <circle cx="12" cy="5" r="1.5" fill="#111" transform="translate(-2,-1.5)"/>
+  </g>
+</svg>

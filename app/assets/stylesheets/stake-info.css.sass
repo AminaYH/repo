@@ -1,0 +1,166 @@
+#stake-info
+  width: 100%;
+  height: 100%;
+  min-height: 100px
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: auto
+
+  .icon-btn 
+    cursor: pointer;
+
+  input[type="checkbox"]
+    height: 16px;
+    vertical-align: text-bottom;
+
+  .close-btn
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    z-index: 999;
+    font-size: 26px;
+
+  .badge.is-functional
+    font-size: 12px;
+
+  span.icon-btn.pull-right
+    font-size: larger;
+    line-height: 19px;
+
+  .feature-actions
+    background: $lightgray2;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    .feature-action
+      padding: 6px 4px;
+      text-decoration: underline;
+      cursor: pointer;
+      .fas 
+        display: inline-block;
+        margin-right: 4px;
+        text-decoration: none;
+      
+
+  .basic-multi-select
+    width: calc(100% - 10px);
+  
+  .advanced-filters
+    border-bottom: 1px solid black;
+    margin-bottom: 6px;
+    font-size: 12px;
+    width: calc(100% - 10px)
+
+    input[type="checkbox"]
+      height: 10px;
+      vertical-align: middle;
+
+    label
+      margin-bottom: 0.2rem;
+      border: 1px solid grey;
+      margin-right: 0.2rem;
+      padding: 0 2px;
+      background: #ccc;
+      border-radius: 4px;
+      opacity: 0.4
+      &.selected
+        opacity: 1
+
+
+  .feature-results, .feature-details
+    overflow: auto;
+    flex-grow: 1
+    text-align: left
+    width: 100%
+
+  .feature-details
+    padding-right: 4px
+    scrollbar-gutter: stable;
+    width: 100%;
+
+    .feature-img
+      position: relative;
+
+      .overlay-button
+        position: absolute
+        top: 3px;
+        right: 3px;
+        display: none;
+      
+      &:hover > .overlay-button
+        display: block;
+
+  .feature-results
+    td:first-child
+      width: 30px;
+
+    tr 
+      position: relative;
+
+      .btn-view 
+        position: absolute;
+        top: 14px;
+        right: 10px;
+        cursor: pointer
+        opacity: 0.3
+        &:hover
+          opacity: 1
+
+
+      .hint-view
+        display: none;
+        position: absolute;
+        top: 10px;
+        right: 5px;
+        font-size: 14px;
+
+      td.clickable-row:hover
+        cursor: pointer;
+        font-weight: 400
+
+        .hint-view
+          display: block;
+
+
+      &:has(td.clickable-row:hover)
+        background: $lightyellow2;
+
+
+
+
+  .table-features
+    .impacts
+      display: block;
+      margin: 6px 0;
+      padding: 6px 10px 2px;
+      font-size: 0.8rem;
+
+      .impacts-gauge
+        transform: scaleX(2);
+        transform-origin: left;
+
+
+
+  .searching-features
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+
+.station-variable-switch
+  label
+    padding: 0 2px;
+
+  .switch.switch-3d.switch-xs 
+    padding-top: 3px;
+    width: 24px;
+    height: 10px;
+    .switch-handle
+      width: 10px;
+      height: 10px;
+      top: 3px;
+    .switch-input:checked ~ .switch-handle
+      left: 12px;

@@ -1,0 +1,1023 @@
+ /*
+  * This is a manifest file that'll be compiled into application.css, which will include all the files
+  * listed below.
+  *
+  * Any CSS and SCSS file within this directory, lib/assets/stylesheets, or any plugin's
+  * vendor/assets/stylesheets directory can be referenced here using a relative path.
+  *
+  * You're free to add application-wide styles to this file and they'll appear at the bottom of the
+  * compiled file so the styles you add here take precedence over styles defined in any other CSS/SCSS
+  * files in this directory. Styles in this file should be added after the last require_* statement.
+  * It is generally better to create a new file per style scope.
+  *
+  */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import "variables"
+@import "bootstrap"
+@import "font-awesome"
+//@import "css/bootstrap.min"
+@import "rails_bootstrap_forms.css"
+@import "maplibre-gl/dist/maplibre-gl.css"
+@import '@watergis/maplibre-gl-export/dist/maplibre-gl-export.css';
+//@import '@mapbox/mapbox-gl-draw/dist/mapbox-gl-draw.css';
+@import "@fortawesome/fontawesome-free/css/all.css"
+@import "css/animate"
+@import "css/normalize"
+@import "css/themify-icons"
+@import "css/flag-icon.min"
+@import "css/cs-skin-elastic"
+@import "openlayers/ol"
+@import "tempusdominus-bootstrap-4"
+@import "rails_bootstrap_forms"
+@import "bootstrap-slider/dist/css/bootstrap-slider"
+@import "@sweetalert2/theme-bootstrap-4/bootstrap-4.min"
+@import "scss/style.scss"
+@import "bootstrap-iconpicker.min.css"
+@import "simplebar/dist/simplebar.min";
+@import "ol-ext/control/Legend";
+@import "react-vertical-timeline-component/style.min";
+@import "ag-grid-community/styles/ag-grid.css"; // Mandatory CSS required by the Data Grid
+@import "ag-grid-community/styles/ag-theme-quartz.css"; // Optional Theme applied to the Data Grid
+@import "react-tagsinput/react-tagsinput.css";
+@import "InformationStrip";
+@import "Map";
+@import "ol";
+@import "Timeline";
+@import "stake-info";
+@import "forecast";
+@import "header";
+@import "maps";
+@import "legend";
+@import "action-plans";
+@import "config-modal";
+@import "forecasts";
+@import "public-map";
+@import "media-center";
+@import "checklist"
+@import "custom-tooltip"
+@import "custom-button"
+@import "custom-modal"
+@import "custom-info-banner"
+@import "custom-range-slider"
+@import "custom-hazard-select"
+@import "custom-select"
+@import "custom-input"
+@import "custom-popup"
+@import "custom-panel";
+@import "custom-text";
+@import "custom-color-select"
+@import "custom-form"
+@import "custom-tabs";
+@import "custom-conversations";
+@import "custom-conversation-list";
+@import "custom-conversation-list-item";
+@import "custom-conversation";
+@import "custom-message";
+@import "custom-date-picker";
+@import "react-datepicker.css"
+@import "custom-loader";
+@import "custom-badge";
+@import "custom-search";
+@import "custom-color-picker";
+@import "custom-rich-text-input";
+
+// .turbo-progress-bar
+//   background-color: $white
+
+body
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 12px;
+  line-height: 15px;
+  letter-spacing: -0.02em;
+  color: $black;
+h1, h2, h3, h4, h5, h6
+  font-weight: 400;
+
+h1
+  font-size: 35px;
+  line-height: 42px;
+
+h2
+  font-size: 24px;
+  line-height: 29px;
+
+h3, h4, h5, h6
+  line-height: 19px;
+
+h3, h4
+  font-size: 133%;
+h5, h6
+  font-size: 110%;
+
+@media(min-width:1200px)
+  body
+    font-size: 13px;
+    line-height: 16px;
+  h1
+    font-size: 37px;
+
+  h2
+    font-size: 26px;
+
+  h3, h4, h5, h6
+    line-height: 20px;
+
+
+@media(min-width:1920px)
+  body
+    font-size: 14px;
+    line-height: 17px;
+
+  h3, h4, h5, h6
+    line-height: 21px;
+
+
+.shift-top-6
+  margin-top: -6px;
+
+.btn.btn-link
+  color: black;
+  font-size: small;
+
+.server-page
+  .content > .card 
+    box-shadow: 0 0 25px lightgrey;
+    border: 1px solid grey;
+    border-radius: 6px;
+
+    > .card-body
+      @media(min-width:768px)
+        padding: 20px 40px 50px
+
+  .card
+    input[type="submit"].btn.btn-dark
+      width: 100%
+      margin-top: 20px
+
+    .btn-back 
+      display: block
+      margin-bottom: -38px
+      margin-left: -30px
+      color: black
+
+      &:hover
+        color: #333
+        text-shadow: 0 0 10px #aaa
+        transition: all 350ms ease-in-out
+
+    .card-body
+      @media(min-width:768px)
+        padding: 20px 40px 50px
+    
+    &:has(.btn-back)
+      & > .card-header
+        padding-left: 50px;
+  .card-header
+    h1, h2
+      line-height: 38px;
+
+    .img-header-logo
+      max-height: 30px
+      margin: -4px 4px 0
+      border-radius: 5px;
+
+    .btn
+      padding: 5px 16px;
+      max-width: 350px;
+      @media (min-width: 768px)
+        width: 100%;
+      &:first-of-type
+        margin-left: 12px;
+
+    input
+      margin-right: 6px;
+    .clear-btn
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 19px;
+
+
+  .card-small
+    max-width: calc(714px + 60px + 60px);
+    margin: auto
+    .card-header
+      padding-left: 50px;
+      padding-right: 10px;
+      .actions.pull-right
+        margin-right: 20px
+    .card-body
+      padding-left: 50px;
+      padding-right: 50px;
+
+  .card-medium
+    max-width: calc(914px + 60px + 60px);
+    margin: auto
+    .card-header
+      padding-left: 20px;
+      .actions.pull-right
+        margin-right: 20px
+
+  .card-inner
+    .card-header 
+      font-size: 15px
+      padding: 8px 10px;
+    .card-body
+      padding-bottom: 20px;
+
+  .card-body h3 
+    margin-bottom: 4px;
+
+
+  .col-form-label
+    font-size: 110%;
+    @media (min-width: 768px)
+      font-size: 120%;
+
+  .action-crisis-cells
+    &:not(.inline)
+      flex-wrap: wrap
+    
+    label
+      width: 50%
+      opacity: 0.5
+      cursor: pointer
+      div
+        margin-right: 6px
+        opacity: 1 !important
+        vertical-align: sub
+      &:hover
+        opacity: 0.85
+      &:has(input[type="checkbox"]:checked)
+        opacity: 1
+        p
+          font-weight: bold
+      div, p 
+        display: inline-block;
+
+    &.read-only label 
+      cursor: normal
+      pointer-events: none;
+      &:has(input[type="checkbox"]:checked) p
+        font-weight: normal
+      input[type="checkbox"]:checked + div
+        display: inline-block
+
+  input[type="color"]
+    height: 2.25rem;
+    max-width: 100px;
+
+  .icon-selector
+    margin-bottom: 20px;
+    .icon-grid 
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+
+    .icon-option 
+      text-align: center;
+      padding: 4px 4px 0;
+      border: 1px solid #eee;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.2s;
+    
+    .icon-option:hover 
+      background-color: #f8f9fa;
+    
+    .hidden-radio 
+      display: none;
+    
+    .icon-label 
+      display: block;
+      cursor: pointer;
+    
+    .icon-label i 
+      font-size: 20px;
+      margin-bottom: 5px;
+      display: block;
+    
+    .icon-label span 
+      font-size: 12px;
+      display: block;
+    
+    .icon-option:has(.hidden-radio:checked)
+      background-color: #e9ecef;
+      border-color: #000000;
+
+  .tabs-org
+    margin-bottom: -1px;
+    position: relative;
+    z-index: 9
+    border-bottom: none;
+
+    .nav-link
+      color: black;
+      height: 100%;
+      &:hover
+        border-bottom-color: transparent;
+
+   
+
+.table-features
+  td, th
+    padding: 5px 0 8px;
+    width: 50%;
+    border: none;
+    vertical-align: top;
+  tr:has(.weather)
+    td, th
+      vertical-align: middle;
+      width: unset;
+  
+  tr:not(:last-child)
+    td, th
+      border-bottom: 1px solid $black;
+
+.zoom-indicator
+  position: absolute
+  z-index: 2000
+  background-color: rgba(0, 0, 0, 0.5)
+  border-radius: 5px
+  padding: 5px
+  left: 2.5em
+  top: 10px
+  color: white
+  width: 150px
+  text-align: center
+
+.visually-hidden
+  position: absolute
+  width: 1px
+  height: 1px
+  padding: 0
+  margin: -1px
+  overflow: hidden
+  clip: rect(0, 0, 0, 0)
+  white-space: nowrap
+  border-width: 0
+
+.navbar .navbar-nav li.menu-item-has-children .sub-menu div div form
+  overflow-y: auto !important
+  max-height: 400px
+
+.navbar .navbar-nav li.menu-item-has-children .sub-menu .layer-legend-color
+  position: absolute;
+  width: 10px;
+  height: 20px;
+  top: 6px;
+  left: 28px;
+
+#main-menu > ul > h3 > i
+  font-size: 1.2em !important;
+
+.navbar .menu-title
+  font-size: 16px;
+
+.react-select.is-invalid > div:first-child
+  border-color: #dc3545
+
+div.invalid-feedback > ul > li, li.text-danger
+  margin-left: 1.3em
+
+ul.pagination > li.page-item:not(.disabled)
+  cursor: pointer
+
+ul.pagination > li.page-item.disabled
+  cursor: not-allowed
+
+.navbar .navbar-nav li > a .menu-icon
+  width: 30px
+
+#documentation-content ul, #documentation-content ol
+  padding-left: 1.3em
+
+#superadmin_menu
+  position: sticky
+  top: 0
+  z-index: 1000
+  border: 1px solid #868ce0
+  padding: 1em
+  background: #dff0ff
+  z-index: 1000
+
+#menuToggle
+  cursor: pointer
+
+h3#menuToggle:hover
+  color: #FFFFFF
+
+#main-menu > ul > h3 > i
+  font-size: 1.5em
+  width: 30px
+
+#sidebarToggler
+  color: #555
+  float: left
+  position: fixed
+  padding: 10px
+
+  .fa-cog
+    font-size: 30px
+
+#main-menu > ul > li > a > i.menu-icon
+  padding-right: 20px
+
+.content
+  padding: 15px
+  height: calc(100vh - 30px)
+  overflow: auto;
+
+.resources-table-page
+  height: 100%
+
+label.required:after
+  content: " *"
+  color: red
+
+.alert > p
+  color: inherit
+
+#layer-icon
+  vertical-align: top
+  display: inline-block;
+  margin-top: -2px;
+  margin-right: 2px;
+
+.dropzone
+  border: 2px dashed #0087F7
+  border-radius: 5px
+  background: white
+  padding: 20px 20px
+
+.file-import
+  font-size: 20px;
+  color: #222;
+  padding: 0;
+  margin: 0;
+
+
+.alert-inpage
+  width: 100% !important
+  margin-left: 0 !important
+  position: inherit !important
+  padding: 0.75rem 1.25rem
+  margin-bottom: 1rem
+  border: 1px solid transparent
+  border-radius: 0.25rem
+
+.fullpage-error, .fullpage-error.alert
+  width: 100%
+  margin-left: 0
+  position: inherit
+  color: #721c24
+  background-color: #f8d7da
+  border-color: #f5c6cb
+  padding: 0.75rem 1.25rem
+  margin-bottom: 1rem
+  border: 1px solid transparent
+  border-radius: 0.25rem
+
+.map-container
+  aside.right-panel
+    position: fixed
+    top: 0
+    right: 0
+    transition: all .35s ease
+    overflow-y: auto
+    padding: 0
+    z-index: 3000
+
+    nav
+      padding: 0 25px
+
+body:not(.open)
+  aside.right-panel
+    width: 450px
+    max-width: 450px
+  div.version
+    font-size: 0.7em
+.open aside.right-panel .navbar .navbar-nav li.menu-item-has-children .sub-menu
+  left: -280px
+  transition: all .35s ease
+  display: none
+
+body.open
+  div.version
+    display: none
+
+.open aside.right-panel .navbar .navbar-nav li > a
+  z-index: 100
+
+body.open #right-panel
+  overflow-y: hidden
+
+#map > div.ol-viewport.ol-touch > div.ol-overlaycontainer-stopevent > div.ol-zoom.ol-unselectable.ol-control
+  left: 28em
+  transition: width 0.3s ease
+
+.clickable
+  cursor: pointer
+
+body.open #map > div.ol-viewport.ol-touch > div.ol-overlaycontainer-stopevent > div.ol-zoom.ol-unselectable.ol-control
+  left: 5em
+
+#map-base .ol-control > button:not(.ol-closebox)
+  background-color: rgba(33, 37, 41, 0.8)
+  color: #9496a1
+
+button.ol-closebox
+  color: #9496a1
+
+#map-base div.ol-legend.inline
+  display: inline-flex!important
+
+#map-base div.ol-legend.vertical
+  display: grid!important
+
+.modal-90w
+  width: 90%
+  max-width: none!important
+
+.zich-selector
+  background-color: rgba(0, 0, 0, 0)
+  color: #878787
+  width: 200px
+
+.map
+  position: absolute
+  top: 0px
+  height: 100%
+  width: 100%
+  z-index: 0
+
+.search-result
+  //max-height: 26px
+  //font-size: small
+  max-width: 90%;
+  img
+    vertical-align: text-top;
+    height: 24px;
+    width: 24px;
+    margin-right: 4px;
+    display: inline-block;
+    filter: opacity(50%)
+  &.sm
+    overflow: hidden;
+    // text-wrap: nowrap;
+    img
+      height: 16px;
+      width: 16px;
+
+
+// Unhide zoom buttons
+.ol-overlaycontainer-stopevent
+  top: 0
+
+div.ol-zoom
+  position:absolute
+  bottom: .5em !important
+  top: auto !important
+  right: 16em !important
+  left: auto !important
+  max-width: 26px !important
+
+
+#tooltip
+  display: none
+  border-left: 2px solid #AAA
+  background: rgb(39, 44, 51)
+  opacity: 0.97
+  padding: 10px
+  color: #FFF
+  position: fixed
+  right: 0px
+  width: 30vw
+  height: 100vh
+  top: 0
+  z-index: 30
+  overflow-y: hidden scroll
+  overflow-x: hidden
+
+#scenario_indicator
+  position: absolute
+  width: 50%
+  z-index: 200
+  margin-left: 25%
+  background-color: rgba(33, 37, 41, 0.8)
+  color: #CCC
+
+.alert
+  position: absolute
+  width: 50%
+  z-index: 200
+  margin-left: 25%
+
+.legend-box
+  width: 12px
+  height: 12px
+  float: left
+  margin-right: 5px
+  margin-top: 3px
+
+.legend-box.old_max_now
+  background-color: #69003F
+
+.legend-box.max_now
+  background-color: #FF140C
+
+.legend-box.max_in_8h
+  background-color: #FF140C
+
+.legend-box.max_in_24h
+  background-color: #FF8830
+
+.legend-box.max_in_48h
+  background-color: #FFD133
+
+.legend-box.zich-500
+  background-color: #CEF6F5
+
+.legend-box.zich-1000
+  background-color: #81DAF5
+
+.legend-box.zich-1500
+  background-color: #58ACFA
+
+.legend-box.zich-2000
+  background-color: #0101DF
+
+.legend-box.zich-2001
+  background-color: #08088A
+
+.navbar .navbar-nav li.menu-item-has-children .sub-menu i.fa-eye-slash
+  color: #555555
+
+a.nav-link:hover:not(.active)
+  text-decoration: underline
+  color: inherit
+
+.information-strip-container
+  text-align: center;
+  .slider
+    margin-left: 10px;
+
+#right-panel .information-strip-container a:hover
+  color: #FFFFFF
+#right-panel .information-strip-container a:focus
+  color: #878787
+
+#right-panel
+  padding-top: 30px
+
+body.open #sidebar-closer
+  display: none
+
+// Copy from bootstrap 5
+.form-select
+  display: block
+  width: 100%
+  padding: 0.375rem 2.25rem 0.375rem 0.75rem
+  -moz-padding-start: calc(0.75rem - 3px)
+  font-size: 1rem
+  font-weight: 400
+  line-height: 1.5
+  color: #212529
+  background-color: #fff
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e")
+  background-repeat: no-repeat
+  background-position: right 0.75rem center
+  background-size: 16px 12px
+  border: 1px solid #ced4da
+  border-radius: 0.25rem
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out
+  -webkit-appearance: none
+  -moz-appearance: none
+  appearance: none
+
+.vertical-timeline-element-content .vertical-timeline-element-date
+  padding-bottom: 0 !important
+
+a.timeline-element-link
+  color: #c8c9ce !important
+
+a.timeline-element-link:hover
+  color: #ffffff !important
+
+a[target = "_blank"]::after
+  font-family: "Font Awesome 5 Free"
+  content: "\f35d"
+  display: inline-block
+  padding: 0 0.7em
+  margin-top: -0.2em
+  vertical-align: middle
+  font-weight: 900
+  font-size: 0.8em
+
+a.lookup
+  ::after
+    font-family: "Font Awesome 5 Free"
+    content: "\f002"
+    display: inline-block
+    padding: 0 0.7em
+    margin-top: -0.2em
+    vertical-align: middle
+    font-weight: 900
+    font-size: 0.8em
+
+span-as-new-events
+    ::after
+      font-family: "Font Awesome 5 Free"
+      content: "\f111"
+      display: inline-block
+      padding: 0 0.7em
+      margin-top: -0.2em
+      vertical-align: middle
+      font-weight: 900
+      font-size: 0.8em
+      color: #FF0000
+
+tr.tDnD_whileDrag
+  background-color: #f5f5f5
+  border: 3px dashed #ccc
+
+tr.draggable
+  td:first-child::before
+    font-family: "Font Awesome 5 Free"
+    content: "\f58e"
+    display: inline-block
+    padding: 0px 0.7em 0 0
+    margin-top: -0.2em
+    vertical-align: middle
+    font-weight: 900
+    font-size: 0.8em
+    color: #999
+
+button
+  &.icon-button
+    border: none;
+    padding: 0;
+    background: transparent;
+  .fas
+    display: inline-block;
+    margin: 0 4px;
+
+.actions.pull-right
+  gap: 10px;
+  //margin-right: 40px;
+
+  &.d-flex
+    //margin-right: 24px;
+
+
+.btn.btn-dark, input.btn.btn-dark
+  position: relative
+
+  &::after,
+  &::before 
+    position: absolute;
+    content: "";
+    width: 0;
+    height: 0;
+    transition: .35s;
+
+
+  &::after 
+    top: -4px;
+    left: -4px;
+    border-top: 1px solid transparent;
+    border-left: 1px solid transparent;
+
+
+  &::before 
+    bottom: -4px;
+    right: -4px;
+    border-bottom: 1px solid transparent;
+    border-right: 1px solid transparent;
+
+  color: #eee;
+
+  &:hover 
+    color: #fff;
+    background-color: $black
+
+    &::after,
+    &::before 
+      width: calc(100% + 7px);
+      height: calc(100% + 7px);
+      border-color: #888;
+
+
+form button.icon-button
+  margin-left: -7px;
+
+td.icon-buttons
+  width: 3em;
+  text-align: center;
+  vertical-align: middle;
+
+  a, button
+    text-shadow: 0 0 2px #ddd
+    transition: all 500ms;
+    &:hover
+      text-shadow: 0 0 1px #aaa
+      i.fas
+        transition: all 350ms;
+        transform: scale(1.3)
+
+  .text-warning
+    color: #ffd17e !important    
+
+th.crisis-cell, td.crisis-cell
+  width: 28px;
+  div 
+    width: 18px
+    height: 18px
+    mask-repeat: no-repeat;    
+    mask-position: center;
+
+.table-striped 
+  th 
+    vertical-align: middle
+  a.btn.disabled
+    padding: 0;
+  .layer-icon
+    height: 20px;
+    display: block;
+    margin: auto;
+  &.hoverable
+    tbody tr:hover 
+      background: $lightyellow2 !important
+      
+      
+    tbody tr td div
+        opacity: 0.70;
+
+  tbody tr td div.new-value
+    opacity: 1
+    font-weight: 600;
+    text-shadow: 0 0 2px rgba(255, 255, 0, 0.3);
+    margin-top: 0;
+
+    i.fas
+      font-size: 1.11em;
+
+    &:has(i.fas)
+      margin-top: -0.1em;
+
+  .ellipsed
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden; 
+    padding-bottom: 0;
+
+  td 
+    vertical-align: middle
+
+  tr.desactivated 
+    opacity: 0.5
+    text-decoration: line-through
+    font-style: italic
+    td:not(.icon-buttons)
+      pointer-events: none
+
+.sm-checkbox
+  width: 22px;
+  height: 22px;
+  margin-top: 6px;
+
+.ag-cell .react-tagsinput
+  padding-top: 0px;
+
+.ag-cell .react-tagsinput-tag
+  display: inline;
+
+.inline-icon
+  width: 26px;
+  display: inline-block;
+  margin-right: 8px;
+  text-align: center;
+
+  svg
+    max-height: 26px;
+
+.ag-cell
+  .btn.icon-btn
+    position: absolute;
+    left: -4px;
+
+.custom-table-tooltip
+  padding: 5px;
+  color: $lightgray2;
+  background-color: $black;
+
+
+.custom-table-tooltip p
+  margin: 5px;
+  white-space: nowrap;
+
+input[type="file"].file-upload-button
+  display: none;
+
+.file-upload-button
+  border: 3px solid #88f;
+  color: #88f;
+  display: inline-block;
+  padding: 3px;
+  cursor: pointer;
+  border-radius: 50%;
+  background: rgba(200, 200, 255, 0.3);
+  .empty-message
+    position: absolute;
+    margin-top: -6px;
+    margin-left: 10px;
+    font-size: small;
+    font-style: italic;
+
+
+.inline-checkbox
+  height: 16px;
+  width: 16px;
+  display: inline-block;
+  vertical-align: sub;
+  margin-right: 4px;
+  margin-top: 8px;
+
+
+.loader
+  display: inline-flex
+
+.csv-table
+  table-layout: fixed;
+  width: 100%;
+
+  .small-header
+    tr
+      border-top : none;
+    th
+      font-weight: 200;
+      font-style: normal;
+      font-size: 12px;
+      line-height: 15px;
+      letter-spacing: -0.02em;
+      color: #000000;
+
+  tr
+    height: 26px;
+    margin: 0px 0 4px;
+    font-size: 14px;
+    padding: 2px 8px;
+    border-top: 1px solid $lightgray2;
+
+  th, td
+    vertical-align: top;
+    padding: 4px;
+
+  .samples-column
+    text-overflow: ellipsis;
+    overflow: hidden;
+    max-height: 2.9rem;
+    font-style: italic;
+    font-weight: 200;
+
+  select
+    height: 26px;
+    margin: 0px 0 4px;
+    font-size: 14px;
+    padding: 2px 8px;
+
+
+.login-form
+  label
+    font-size: 16px
+    margin-bottom: 8px
+
+  .form-group
+    margin-bottom: 16px
+
+.search-bar
+  display: inline-block;
+
+
+.shelter-facilities
+  background: $white;
+  width: 100%;
+  padding: 4px 16px;
+  border-radius: 4px;
+  td
+    padding: 4px 2px;
+    input[type="number"]
+      width: 70px
+      font-size: 13px
+      text-align: right
+
+.swal2-popup.swal2-toast .swal2-title
+  margin: 2px !important
+
+.mirror
+  transform: scaleX(-1)

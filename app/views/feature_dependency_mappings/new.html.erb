@@ -1,0 +1,5 @@
+<% content_for :tab_content do %>
+  <%= render 'form', feature_dependency_mapping: @feature_dependency_mapping,
+  layer: @layer,
+  feature_dependency_config: @feature_dependency_config %>
+<% end%>

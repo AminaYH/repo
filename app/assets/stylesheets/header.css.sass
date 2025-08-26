@@ -1,0 +1,79 @@
+.header
+  position: absolute;
+  height: 30px;
+  line-height: 30px;
+  @media(min-width:1200px)
+    height: 32px;
+    line-height: 32px;
+  @media(min-width:1920px)
+    height: 35px;
+    line-height: 35px;
+
+
+  left: 0px;
+  right: 0px;
+  top: 0px;
+  background: $black;
+  color: $white;
+  font-size: 16px;
+  vertical-align: middle;
+  text-align: center;
+
+  .header-menu
+    display: flex;
+
+  .logo
+    flex: 1;
+    a, a:hover 
+      color: $white;
+
+    display: none;
+    &.sm
+      display: block;
+      flex: 0;
+      min-width: 50px;
+      img 
+        padding: 4px 4px 8px;
+        max-height: 30px;
+    
+    @media (min-width: 1024px)
+      display: block;
+      &.sm
+        display: none;
+    
+    
+  .menu-icon
+    font-size: 16px;
+    line-height: 30px;
+    padding: 0 8px;
+
+  .menu-item
+    flex: 1;
+    position: relative;
+    &:not(.last)
+      border-right: 1px solid $white;
+    .menu-icon
+      padding: 0;
+      @media(min-width:768px)
+        padding-right: 8px;
+
+    .dropdown-toggle::after
+      display: none;
+      @media(min-width:768px)
+        display: inline-block;
+
+    a
+      color: $white;
+      display: block;
+    .dropdown-menu
+      width: 100%;
+      background: $black;
+      padding: 0
+      .nav-link
+        padding: 0.1rem 0.7rem;
+        &:hover
+          color: $white;
+        &:not(:last-child)
+          border-bottom: 1px solid $white;
+    
+

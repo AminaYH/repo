@@ -1,0 +1,3 @@
+.deploy:
+  script:
+    - echo 'This will deploy ${IMAGE_TAG}'

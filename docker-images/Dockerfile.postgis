@@ -1,0 +1,4 @@
+FROM kartoza/postgis
+
+# Installation de shp2pgsql
+RUN apt update -y && apt install locate postgis -y

@@ -1,0 +1,21 @@
+<%= headerline 'notifications_mailer.seed_complete.subject' %>
+<%= hello @user %>
+<% if @organisation %>
+  <%= paragraph 'notifications_mailer.seed_complete.message' %>
+  <ul>
+    <li>
+      <b><%= t "notifications_mailer.seed_complete.organisation" %></b>:
+      <%= content_tag :span,
+                @organisation.name,
+                style: %(
+        margin-bottom: 15px;
+        )
+    %>
+    </li>
+  </ul>
+  <%= paragraph 'notifications_mailer.seed_complete.call_to_action' %>
+  <%= call_to_action 'notifications_mailer.seed_complete.button', organisation_users_url(@organisation) %>
+<% else %>
+  <%= paragraph 'notifications_mailer.seed_complete.error' %>
+  <%= paragraph 'notifications_mailer.seed_complete.contact_admin' %>
+<% end %>

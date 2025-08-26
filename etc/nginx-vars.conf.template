@@ -1,0 +1,7 @@
+map $host $host_name {
+  default "$HOST";
+}
+
+map $host $secret {
+  default "$SECURE_LINK";
+}

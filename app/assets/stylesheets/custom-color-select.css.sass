@@ -1,0 +1,13 @@
+.custom-color-switch
+  button
+    &.selected 
+      color: white !important;
+      &:hover
+        filter: brightness(1.1);
+        
+    &.unselected 
+      &:not(:hover)
+        background-color: white !important;
+      &:hover
+        color: white !important;
+        

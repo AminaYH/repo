@@ -1,0 +1,75 @@
+# Concept et codage -  développé et réalisé par Servane GUEBEN-VENIERE -
+# visant à produire un système d’information géographique utilisable
+# en temps réel en situation de crise.
+# Ce concept utilise le temps comme unité de référence et
+# rend visible sur la carte le temps disponible restant avant
+# que le dysfonctionnement d'une infrastructure ne survienne.
+# Il s'agit d'un outil nouveau et innovant d'aide à la décision en situation de crise.
+#
+# Date de réalisation : /// 2018.
+
+name: projections-ci
+
+services:
+  test:
+    image: registry.gitlab.com/keyros.org/projections/web:test
+    #command: "tail -f"
+    command: bash -c "rails db:create db:migrate spec"
+    build:
+      context: .
+      target: dev
+    depends_on:
+      test-db:
+        condition: service_healthy
+    networks:
+      - ci
+    environment:
+      - PROJECTIONS_VERSION=1
+      - RAILS_ENV=test
+      - HOST=example.keyros.org
+      - REDIS_HOST=test-redis
+      - POSTGRES_USER=ui
+      - POSTGRES_PASSWORD=ui
+      - POSTGRES_DB=projections_test
+      - POSTGRES_HOST=test-db
+      - GEOSERVER_HOST=test-geoserver
+      - GEOSERVER_PORT=8080
+    volumes:
+      - ./coverage:/app/coverage
+
+  licenses:
+    image: registry.gitlab.com/keyros.org/projections/web:test
+    command: bash -c "bundle exec license_finder"
+    build:
+      context: .
+      target: dev
+
+  rubocop:
+    image: registry.gitlab.com/keyros.org/projections/web:test
+    command: bundle exec rubocop -a --fail-level W --display-only-fail-level-offenses
+    build:
+      context: .
+      target: dev
+
+  test-db:
+    image: postgis/postgis:15-3.3
+    networks:
+      - ci
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "ui", "-d", "projections_test"]
+      interval: 1s
+      timeout: 10s
+      retries: 100
+    environment:
+      - POSTGRES_USER=ui
+      - POSTGRES_PASSWORD=ui
+      - POSTGRES_HOST=test-db
+      - POSTGRES_DB=projections_test
+    command: >
+      bash -c "
+      apt-get update && apt-get install -y postgresql-15-pgrouting &&
+      docker-entrypoint.sh postgres
+      "
+
+networks:
+  ci:

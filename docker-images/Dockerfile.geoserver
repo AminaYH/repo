@@ -1,0 +1,26 @@
+FROM ubuntu:kinetic
+
+COPY geoserver /tmp
+
+ENV LANG C.UTF-8
+
+RUN ls -l /tmp
+
+ENV GEOSERVER_VERSION=2.13.2
+ENV JAVA_HOME="/opt/jre1.8.0_181"
+ENV PATH="${JAVA_HOME}/bin:${PATH}"
+ENV GEOSERVER_HOME=/usr/share/geoserver
+ENV GEOSERVER_PLUGINS=$GEOSERVER_HOME/webapps/geoserver/WEB-INF/lib/
+
+RUN cd /tmp && tar xzf jre-8u181-linux-x64.tar.gz -C /opt
+
+RUN apt-get update && apt-get install unzip
+RUN unzip /tmp/geoserver-$GEOSERVER_VERSION-bin.zip -d /tmp
+RUN mv /tmp/geoserver-$GEOSERVER_VERSION $GEOSERVER_HOME
+
+
+
+RUN for plugin in /tmp/plugins/*.zip; do unzip -o $plugin -d $GEOSERVER_PLUGINS; done
+
+WORKDIR $GEOSERVER_HOME
+CMD sh $GEOSERVER_HOME/bin/startup.sh

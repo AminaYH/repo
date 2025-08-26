@@ -1,0 +1,21 @@
+<%= bootstrap_form_with(model:  documentation_page, local: true,
+                        layout: :horizontal,
+                        
+                        label_col: "col-sm-2", control_col: "col-sm-4") do |form| %>
+  <% if documentation_page.errors.any? %>
+    <div class="row">
+      <div class="col-12">
+        <%= errors_for(documentation_page) %>
+      </div>
+    </div>
+  <% end %>
+  <%= form.text_field :title, id: :title ,class:"form-control"%>
+  <%= form.number_field :position, id: :position ,class:"form-control"%>
+  <%= form.select :parent_page_id, [['[Aucune]', nil]] + DocumentationPage.root_pages.map{|page| [page.title, page.id]}, id: :parent_page ,class:"form-control"%>
+  <%= form.select :view_path, documentation_page.unused_view_paths, id: :view_path ,class:"form-control"%>
+  <%= form.collection_check_boxes :roles, Role.all, :name, :name, switch: true %>
+  <div class="actions text-right">
+    <%= link_to I18n.t('cancel'), documentation_pages_path, class:"btn btn-warning" %>
+    <%= form.submit I18n.t(documentation_page.new_record? ? "create" : "save"), class:"btn btn-success" %>
+  </div>
+<% end %>

@@ -1,0 +1,15 @@
+<p id="notice"><%= notice %></p>
+<p>
+  <strong>Variable forecast:</strong>
+  <%= @forecast_bulletin.forecastable_model %>
+</p>
+<p>
+  <strong>Name:</strong>
+  <%= @forecast_bulletin.name %>
+</p>
+<p>
+  <strong>Issued at:</strong>
+  <%= @forecast_bulletin.issued_at %>
+</p>
+<%= link_to 'Edit', edit_forecastable_model_forecast_bulletin_path(@forecast_bulletin.forecastable_model, @forecast_bulletin) %> |
+<%= link_to 'Back', forecastable_model_forecast_bulletins_path %>

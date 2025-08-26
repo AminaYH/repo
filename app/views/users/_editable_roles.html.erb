@@ -1,0 +1,30 @@
+<%= form.select :profile_id,
+                        Role.visible_by(current_user, @organisation).profile.map { |role| [t(role.name), role.id] },
+                        id: "profile",
+                        class: "form-control"  %>
+<% Role.visible_by(current_user, @organisation).profile.each do |profile| %>
+  <div class="row" id="permissions-<%= profile.id %>">
+    <label class="col-form-label col-sm-4" for="table-permissions">Permissions for <%= profile.name %></label>
+    <div class="col-sm-8">
+      <table id="table-permissions" class="table table-striped compact">
+        <tbody>
+          <% Role.permissions(profile) do |role| %>
+            <tr>
+              <th scope="row"><%= t role.name %></th>
+              <td class="text-center">
+                <label class="switch switch-success switch-3d">
+                  <%= check_box_tag "user[roles_attributes][id][]", role.id,
+                                        user.has_role?(role.name),
+                                        class: "switch-input form-control form-check-input",
+                                        id: dom_id(role) %>
+                  <span data-on="Oui" data-off="Non" class="switch-label"></span>
+                  <span class="switch-handle"></span>
+                </label>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+<% end %>

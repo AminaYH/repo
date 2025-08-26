@@ -1,0 +1,172 @@
+# Concept et codage -  développé et réalisé par Servane GUEBEN-VENIERE -
+# visant à produire un système d’information géographique utilisable
+# en temps réel en situation de crise.
+# Ce concept utilise le temps comme unité de référence et
+# rend visible sur la carte le temps disponible restant avant
+# que le dysfonctionnement d'une infrastructure ne survienne.
+# Il s'agit d'un outil nouveau et innovant d'aide à la décision en situation de crise.
+#
+# Date de réalisation : /// 2018.
+
+services:
+  ui:
+    image: registry.gitlab.com/keyros.org/projections/web:demo
+    env_file:
+      - .env
+    depends_on:
+      postgis:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      worker:
+        condition: service_started
+      layer-importer:
+        condition: service_started
+    healthcheck:
+      test: wget http://localhost:3000/health -q -t 1 --spider
+      interval: 1m30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    volumes:
+      - shapefiles:/opt/shapefiles
+      - pgsql:/var/run/postgresql
+      - public:/app/public
+      - feature-icons:/app/app/assets/geoserver_styles/icons
+      - demo-data:/app/db/demo_data:ro
+      - rails-storage:/app/storage
+    networks:
+      - keyros
+      - public
+
+  demo-data:
+    image: registry.gitlab.com/keyros.org/projections/demo-data:latest
+    volumes:
+      - demo-data:/data:ro
+    networks:
+      - keyros
+
+  worker:
+    image: registry.gitlab.com/keyros.org/projections/web:demo
+    depends_on:
+      redis:
+        condition: service_started
+      postgis:
+        condition: service_started
+    command: bash -c "rails resque:workers"
+    env_file:
+      - .env
+    environment:
+      - COUNT=3
+      - QUEUE=*
+    volumes:
+      - shapefiles:/opt/shapefiles
+      - rails-storage:/app/storage
+    networks:
+      - keyros
+
+  redis:
+    image: "redis:5-alpine"
+    command: sh -c "redis-server --requirepass $$REDIS_PASSWORD"
+    healthcheck:
+      test: redis-cli ping
+      interval: 1m30s
+      timeout: 10s
+      retries: 3
+      start_period: 3s
+    env_file:
+      - .env
+    volumes:
+      - "redis:/data"
+    networks:
+      - keyros
+
+  layer-importer:
+    env_file:
+      - .env
+    image: registry.gitlab.com/keyros.org/projections/layer-importer:1.1.0
+    healthcheck:
+      test: nc -z -v localhost:10000
+      interval: 1m30s
+      timeout: 10s
+      retries: 3
+      start_period: 3s
+    depends_on:
+      postgis:
+        condition: service_started
+    volumes:
+      - shapefiles:/opt/shapefiles
+    networks:
+      - keyros
+
+  postgis:
+    image: postgis/postgis:15-3.3
+    healthcheck:
+      test: pg_isready -U postgres
+      interval: 1m30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    env_file:
+      - .env
+    volumes:
+      - pgsql:/var/run/postgresql
+    networks:
+      - keyros
+      - public
+
+  geoserver:
+    image: kartoza/geoserver:2.23.0
+    env_file:
+      - .env
+    healthcheck:
+      test: wget http://localhost:8080 -q -t 1 --spider
+      interval: 1m30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    depends_on:
+      postgis:
+        condition: service_started
+    volumes:
+      - geoserver-data:/opt/geoserver/data_dir
+      - feature-icons:/feature-icons
+    networks:
+      - keyros
+      - public
+
+  proxy:
+    image: nginx
+    ports:
+      - 8080:80
+    healthcheck:
+      test: ["CMD", "service", "nginx", "status"]
+      interval: 1m30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    depends_on:
+      geoserver:
+        condition: service_started
+      ui:
+        condition: service_started
+    volumes:
+      - ./nginx-proxy.conf:/etc/nginx/nginx.conf
+      - public:/etc/nginx/html/public:ro
+    command: nginx -g 'daemon off;'
+    networks:
+      - keyros
+      - public
+
+volumes:
+  geoserver-data:
+  pgsql:
+  redis:
+  public:
+  shapefiles:
+  feature-icons:
+  demo-data:
+  rails-storage:
+networks:
+  keyros:
+  public:

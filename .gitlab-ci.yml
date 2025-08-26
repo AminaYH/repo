@@ -1,0 +1,45 @@
+# You can override the included template(s) by including variable overrides
+# SAST customization: https://docs.gitlab.com/ee/user/application_security/sast/#customizing-the-sast-settings
+# Secret Detection customization: https://docs.gitlab.com/ee/user/application_security/secret_detection/#customizing-settings
+# Note that environment variables can be set in several places
+# See https://docs.gitlab.com/ee/ci/variables/#priority-of-environment-variables
+image: docker:24.0.5
+stages:
+  - build
+  - test
+  - push
+  - deploy
+variables:
+  DOCKER_DRIVER: overlay2
+  DOCKER_BUILDKIT: 1
+  DOCKER_TLS_CERTDIR: "/certs"
+  PROJECTIONS_VERSION: 1
+  DOCKER_HOST: tcp://docker:2376
+  DOCKER_TLS_CERTDIR: "/certs"
+  DOCKER_TLS_VERIFY: 1
+  DOCKER_CERT_PATH: "$DOCKER_TLS_CERTDIR/client"
+  BETA_BRANCH: "beta"
+
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TITLE !~ "/^\[?(wip|draft)\]?.+$/i"'
+      variables:
+        BUILD_TARGET: dev
+        IMAGE_TAG: ${CI_COMMIT_REF_SLUG}-dev
+        CACHE_FROM: ${CI_REGISTRY_IMAGE}/ci:${CI_COMMIT_REF_SLUG}-dev
+    - if: '$CI_COMMIT_REF_NAME == $BETA_BRANCH'
+      variables:
+        BUILD_TARGET: production
+        IMAGE_TAG: beta
+        CACHE_FROM: ${CI_REGISTRY_IMAGE}/ci:${BETA_BRANCH}-cache
+    - if: '$CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH'
+      variables:
+        BUILD_TARGET: production
+        IMAGE_TAG: latest
+        CACHE_FROM: ${CI_REGISTRY_IMAGE}/ci:${CI_DEFAULT_BRANCH}-cache
+
+include:
+  - local: .gitlab-ci/templates/*.yml
+  - local: .gitlab-ci/merge_request.yml
+  - local: .gitlab-ci/beta.yml
+  - local: .gitlab-ci/prod.yml

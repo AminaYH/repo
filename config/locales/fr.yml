@@ -1,0 +1,471 @@
+---
+fr:
+  boolean: Booléen
+  string: Chaîne de caractères
+  number: Nombre
+  bulletin_processed: Bulletin analysé
+  field_feedback: Remontée de terrain
+  status: Statut
+  startedAt: Démarré à
+  alternativeName: Scénario
+  bulletinId: ID bulletin
+  bulletin_created: Bulletin créé
+  ForecastBulletin: Bulletin de prévision
+  forecastableModel: Modèle prévisionnel
+  FeatureResultOverride: Remplacement de résultat
+  featureName: Donnée
+  featureId: ID donnée
+  featureTypeName: Type de donnée
+  overriderType: Remplacé par
+  User: Utilisateur
+  user: Utilisateur
+  completed: Terminé
+  functional: Fonctionnel
+  error: Erreur
+  created: Créé
+  updated: Mis à jour
+  destroyed: Supprimé
+  FeatureResult: État d'infrastructure
+  overridden: Remontée de terrain
+  unoverridden: Remontée de terrain annulée
+  Could not load map: Impossible de charger la carte
+  dysfunctional: Dysfonctionnel
+  Projections::License::Invalid: <h1>La licence n'est pas valide.</h1><p>Veuillez contacter l'administrateur.</p>
+  Projections::License::Expired: <h1>La licence a expiré.</h1><p>Veuillez contacter l'administrateur.</p>
+  Projections::License::Missing: <h1>La licence est manquante.</h1><p>Veuillez contacter l'administrateur.</p>
+  not_authorized: Vous n'êtes pas autorisé.e à effectuer cette action
+  api_account_only: Ce compte ne peut être utilisé que pour consommer l'API
+  evaluator: Évaluateur
+  api_ends_with_json_format: "L'URL doit se terminer par l'extension .json"
+  LayerFeatureEvaluator::Legacy: Standard
+  LayerFeatureEvaluator::Dependencies: Standard
+  LayerFeatureEvaluator::ExternalApi: Externe (API)
+  LayerFeatureEvaluator::LocalEndpoint: Adresse locale (API)
+  LayerFeatureEvaluator::ValueFormatter: Formatteur de valeur
+  LayerFeatureEvaluator::FloodFromScenario: Scénario de référence
+  LayerFeatureEvaluator::FloodToScenario: Inondation vers scénario
+  LayerFeatureEvaluator::SwimwaterContamination: Contamination des eaux de baignade
+  feature_variables: "Donnée variables"
+  forecastable_models: "Modèles prévisionnel"
+  layer_feature_evaluators: "Evaluateurs de données"
+  purge_old_results: "Purger les anciens résultats"
+  LayerFeatureEvaluators: "Evaluateurs de données"
+  ResultRegisterings: "Enregistrements de résultats"
+  feature_variable: "Donnée variable"
+  add_forecast_type: Ajouter un type de prévision
+  max_user_count_reached: Le nombre maximum d'utilisateurs a été atteint
+  create_user: "Créer un utilisateur"
+  create_organisation: "Nouvelle organisation"
+  organisation_desactivated: Votre organisation à été désactivé, veuillez contacter votre administrateur
+  create_crisis_cell: "Ajouter une cellule"
+  share_settings: "Partage de ressources"
+  share_resources: "Partager tous les "
+  share_with: avec
+  shares:
+    Contact: Contacts
+    Asset: Équipements
+    Shelter: Lieux de refuge
+    Vehicle: Véhicules
+    Document: Documents
+    ActionPlan: Plans d'action
+  all_sibling_organisations: Toutes les organisations du groupement
+  no_organisation: Aucune autre organisation
+  specific_organisation: Une organisation spécifique
+  name: Nom
+  edit: Édition
+  help: Aide
+  editors: Editeurs
+  readonly: Utilisateurs
+  owner: Propriétaire
+  owner_desc: "Ce rôle dispose de tous les droits, y compris ceux de l'administrateur, avec en plus la capacité de gérer les aspects liés à l'abonnement et de supprimer le compte de l'organisation. Il est conçu pour le plus haut niveau de responsabilité."
+  owner_ex: "Le Directeur Général des Services (DGS) d'une EPCI ou d'une commune."
+  admin: Administrateur
+  admin_desc: "Ce rôle est chargé de la gestion des utilisateurs de son organisation. Il peut inviter, supprimer et assigner les rôles aux autres membres. Il n'a pas accès aux réglages de l'abonnement."
+  admin_ex: "Le responsable du service gestion des risques, le référent PICS/PCS."
+  editor: Accès Étendu
+  editor_desc: "C'est le rôle standard pour les acteurs clés du Poste de Commandement. Il permet de consulter, créer et modifier l'ensemble des données opérationnelles, y compris les données personnelles et sensibles (ex: listes de personnes vulnérables, contacts privés de l'annuaire de crise)."
+  editor_ex: "Le Maire (en tant que Directeur des Opérations de Secours), les élus d'astreinte, les responsables des cellules thématiques (logistique, communication...)."
+  operator: Agent de Terrain
+  operator_desc: "Ce rôle est conçu pour les agents qui font remonter l'information depuis le terrain. Ils peuvent créer des événements dans la main courante et sur la carte (ex: signaler une route inondée, un arbre tombé) mais ne peuvent pas consulter les données sensibles ou modifier les plans d'actions."
+  operator_ex: "Les agents des services techniques, la police municipale, les membres de la réserve communale de sécurité civile."
+  commentator: Commentateur
+  commentator_desc: "Ce rôle peut consulter les informations non-sensibles et ajouter des commentaires aux événements existants, mais ne peut ni en créer, ni modifier les données."
+  commentator_ex: "Un expert externe sollicité pour un avis, un agent d'un service partenaire."
+  user: Observateur
+  user_desc: "Ce rôle ne permet que la consultation des informations générales et non-sensibles."
+  user_ex: "Un élu non-membre de la cellule de crise devant être tenu informé, un partenaire institutionnel (Préfecture, SDIS) à qui l'on donne un accès de suivi."
+  private_data: Affichage des données privées
+  api: API
+  keyros: Keyros
+  create: Créer
+  delete: Supprimer
+  error: erreur
+  add: Ajouter
+  default: Par défaut
+  new_forecast_bulletin: Nouveau bulletin
+  cancel: Annuler
+  organisation: Organisation
+  crisis_cell: Cellule de crise
+  layer: "Couche"
+  layer_created_successfuly: "La couche a été créée avec succès."
+  layer_updated_successfuly: "La couche a bien été mise à jour."
+  layer_destroyed_successfuly: "La couche a été supprimée avec succès."
+  organisation_created_successfuly: "L'organisation a été créée avec succès."
+  organisation_updated_successfuly: "L'organisation a bien été mise à jour."
+  organisation_desactivated_successfuly: "L'organisation a été désactivée."
+  organisation_destroyed_successfuly: "L'organisation a bien été supprimée."
+  crisis_cell_created_successfuly: "La cellule de crise a été créée avec succès."
+  crisis_cell_updated_successfuly: "La cellule de crise a bien été mise à jour."
+  crisis_cell_destroyed_successfuly: "La cellule de crise a bien été supprimée."
+
+  search: Rechercher
+  display_type: Type d'affichage
+  404_not_found: "Page introuvable"
+  404_not_found_message: "La page que vous recherchez n'existe pas."
+  save: Enregistrer
+  attribute: Attribut
+  last_bulletin: Dernier bulletin
+  order: Ordre
+  forecast_values: Types de prévision
+  is_visible: Est visible
+  forecast_bulletin: Bulletin de prévisions
+  forecast_bulletins: Bulletins de prévisions
+  started_at: Débuté le
+  event: Événement
+  reset: Réinitialiser
+  start_date_must_be_higher_than_end_date: "La date de début doit être antérieure à la date de fin"
+  end_date_must_be_higher_than_start_date: "La date de fin doit être postérieure à la date de début"
+  Are_you_sure: Êtes-vous sur ?
+  Back: Retour
+  Cancel: Annuler
+  Confirm: Confirmer
+  Show: Voir
+  Edit: Modifier
+  visual_editor: Éditeur visuel
+  No forecast alternatives available for this date: Aucune alternative de prévision disponible pour cette date
+  Forecast bulletin was successfully updated: "Le bulletin de prévision a été mis à jour avec succès."
+  Forecast bulletin was successfully destroyed: "Le bulletin de prévision a été supprimé avec succès."
+  Forecast bulletin was successfully created: "Le bulletin de prévision a été créé avec succès."
+  invalid_date: "Format de date invalide: %{date}. Le format attendu est %{expected_format}."
+  destroy: Supprimer
+  bad_request: "Requête invalide"
+  User_destroyed: L'utilisateur a bien été supprimé
+  User_updated: L'utilisateur a bien été modifié
+  User_created: L'utilisateur a été créé
+  Token_deleted: Le token a été supprimé
+  leave_blank_if_you_dont_want_to_change_it: Laissez vide si vous ne souhaitez pas le modifier
+  testc: c
+  contact: Contact
+  components:
+    a: TEST
+    feature_info:
+      b: TEST2
+      sidebar:
+        no_attributes: Aucun attribut public n'est disponible pour cette donnée
+        setup_public_attributes: "Configurer les attributs publics"
+  Token_generated: Le token a bien été généré
+  Confirmation_request: Demande de confirmation
+  Are_you_sure_deleted_record: Êtes-vous sûr(e) de vouloir supprimer cet enregistrement ?
+  result_registering_created: L'enregistrement de résultat a bien été créé
+  result_registering_destroyed: L'enregistrement de résultat a bien été supprimé
+  Event::ForecastBulletin: Bulletin de prévision
+  Event::Contact: Contact
+  Event::ActionPlan: Plan d'action
+  Event::Asset: Équipement
+  Event::Shelter: Lieu de refuge
+  Event::Vehicle: Véhicule
+  Event::User: Utilisateur
+  Event::FeatureResultOverride: Remplacement de résultat
+  dysfunctional_in:
+    zero: maintenant
+    one: dans %{count}h
+    other: d'ici %{count}h
+  result_registering:
+    completed: Calcul d'impact terminé
+    processing: Enregistrement de résultat en cours
+    pending: Enregistrement de résultat en attente
+    error: Erreur lors de l'enregistrement de résultat
+    completed_with_error: Calcul d'impact terminé avec erreur
+
+  timeline:
+    forecast_bulletin:
+      created: Bulletin de prévision créé
+      updated: Bulletin de prévision mis à jour
+      destroyed: Bulletin de prévision supprimé
+      result_registering:
+        completed: Calcul d'impact terminé
+        processing: Enregistrement de résultat en cours
+        pending: Enregistrement de résultat en attente
+        error: Erreur lors de l'enregistrement de résultat
+        completed_with_errors: Calcul d'impact terminé avec erreur
+
+  time:
+    formats:
+      tech: "%Y-%m-%d %H:%M:%S"
+  abbreviation:
+    hours: h.
+  comparator:
+    eq: Égal à
+    lt: Inférieur à
+    lte: Inférieur ou égal à
+    gt: Supérieur à
+    gte: Supérieur ou égal à
+  feature_value_dependency_mapping: Correspondance des valeurs
+  loaf:
+    breadcrumbs:
+      event: Événement
+      feature_dependency_config: Relation de dépendence
+      feature_dependency_mapping: Correspondance des relations
+      feature_value_dependency_mapping: Correspondance des valeurs
+      forecast_bulletins: Bulletins de prévision
+      result_registering: Enregistrement de résultat
+      result_registerings: Enregistrements de résultats
+      sensor_forecast: Prévision
+      forecast: Prévision
+      layer: Couche
+      feature_variable: Variable
+      forecast_values: Types de prévision
+      forecastable_models: Modèles prévisionnels
+      new: Ajout
+      contact: Annuaire
+  layer_types:
+    background: Fond de carte
+    static: Données statiques
+    dynamic: Données dynamiques
+    provider: Données référentes
+    scenario: Données scénario
+    stake: Enjeux
+    adress: Adresse
+  layer_sources:
+    TileWMS: WMS
+    TileJSON: JSON
+    OSM: Open Street Map
+    XYZ: X/Y/Z
+    WMTS: Web Map Tile Service
+  activerecord:
+    format: "%{attribute}: %{message}"
+    errors:
+      end_date_must_be_higher_than_start_date: "321"
+      models:
+        organisation:
+          greater_than_2: "Le nombre de comptes éditeurs ne peut être inférieur à 2"
+          admin_quota_exceeded: "Le nombre actuel de comptes éditeurs dépasse le nouveau quota. Essayez de supprimer d'abord des comptes"
+          nb_users_more_than_nb_admins: "Le nombre de comptes utilisateurs ne peut pas être inférieur au nombre de comptes éditeurs"
+          user_quota_exceeded: "Le nombre actuel de comptes dépasse le nouveau quota. Essayez de supprimer d'abord des comptes"
+          organisation_lineage_limited_to_one: "Une organisation ne peut être fille d'une organisation déjà fille d'une autre organisation"
+        user:
+          cannot_remove_the_last_owner: "Le dernier propriétaire d'une organisation ne peut pas être retiré. Essayez de nommer d'abord un autre propriétaire"
+          organisation_admin_quota_exceeded: "Le quota de comptes éditeurs est dépassé pour l'organisation"
+          organisation_user_quota_exceeded: "Le quota de comptes est dépassé pour l'organisation"
+        resource_share:
+          invalid_parent_share: "Impossible de partager avec ces organisations"
+          invalid_specific_share: "Impossible de partager avec cette organisation"
+          invalid_share_type: "Partage de type invalide"
+          invalid_organisation: "Organisation cible invalide"
+          already_shared: "déjà partagé"
+          cannot_share_with_self: "ne peut être partagé avec sa propre organisation"
+          invalid_hierarchy: "Les organisations doivent être sous le même organisation mère"
+          specific_requires_shareable: "doit exister pour le type partagé"
+        result_registering:
+          not_deleteable_status: "Le resultat ne peut pas être supprimé"
+        feature_dependency_config:
+          attribute_not_found: Aucun objet n'a de valeur pour cet attribut
+          attributes:
+            feature_attribute:
+              not_comparable: "Cet attribut n'est pas comparable (%{type} au lieu de %{expected_type})"
+        requirement:
+          attributes:
+            dependency:
+              not_imported: Cette couche n'a encore pas été importée
+            layer:
+              not_imported: Cette couche n'a encore pas été importée
+            feature_attribute:
+              not_comparable: "Cet attribut n'est pas comparable (%{type} au lieu de %{expected_type})"
+    models:
+      contact:
+        one: Contact
+        other: Contacts
+      event:
+        one: Événement
+        other: Événements
+      feature_dependency_config:
+        one: Relation de dépendence
+        other: Relations de dépendence
+      feature_dependency_mapping:
+        one: Correspondance des relations
+        other: Correspondances des relations
+      feature_value_dependency_mapping:
+        one: Correspondance des valeurs
+        other: Correspondances des valeurs
+      result_registering:
+        one: Enregistrement de résultat
+        other: Enregistrements de résultats
+      sensor_forecast:
+        one: Prévision
+        other: Prévisions
+      layer:
+        one: Couche
+        other: Couches
+      requirement:
+        one: Exigence
+        other: Exigences
+      feature_variable:
+        one: Variable
+        other: Variables
+      feature_public_display:
+        one: Affichage public
+        other: Affichages publics
+      forecast_bulletin:
+        one: Bulletin de prévision
+        other: Bulletins de prévision
+      forecast_value:
+        one: Prévision
+        other: Prévisions
+      result_registering_log:
+        one: Log d'enregistrement de résultat
+        other: Logs d'enregistrement de résultat
+      user: 
+        one: Utilisateur
+      crisis_cell:
+        one: Cellule de crise
+    attributes:
+      contact:
+        alt_phone: Téléphone alternatif
+        email: Email
+        first_name: Prénom
+        last_name: Nom
+        phone: Téléphone
+        tags: Tag(s)
+        title: Fonction
+      crisis_cell:
+        name: Dénomination
+        icon: Icone
+        color: Couleur
+      event:
+        occured_at: Date
+        type: Type
+        created_by: Initiateur
+        details: Détails
+        action: Action
+        forecast_bulletin: Bulletin de prévision
+      feature_value_dependency_mapping:
+        feature_dependency_config: "Relation de dépendence"
+        feature_dependency_config_id: "Relation de dépendence"
+        feature_attribute: Attribut
+        dependency_attribute: Attribut de la dépendence
+        absolute_value: Valeur absolue
+        feature_ransack: Paramètres de recherche
+      feature_dependency_config:
+        layer: Couche de données
+        dependency: Dépendence
+      feature_dependency_mapping:
+        ransack_params: Paramètres de recherche
+        mapped_at: Évalué à
+        feature_dependency_config: "Dépendence"
+      feature_variable:
+        name: Nom
+        layer: Couche
+        layer_feature_evaluator: Évaluateur
+      feature_public_display:
+        name: Nom
+        layer: Couche
+        attribute_name: Attribut
+        column_name: Nom de la colonne
+        include_path: Chemin d'accès
+        layer_type: Type de couche
+        public_name: Nom public
+      forecast_bulletin:
+        issued_at: Prévision du
+        name: Nom
+        feature_variable_name: Variable
+        forecast_alternative_id: Alternative
+      forecastable_model:
+        name: Nom
+        class_name: Classe
+        attribute_name: Attribut
+        time_intervals: Intervalles de temps
+        forecast_alternatives: Alternatives
+        type: Infrastructure
+      feature_attribute:
+        name: Nom affiché
+        attribute_name: Attribut
+        order: Ordre
+        is_visible: Est visible
+      requirement:
+        feature_attribute: Attribut de la couche
+        feature_result: Résultat
+        comparator: Comparateur
+        dependency_variable: Variable de la dépendance
+      user:
+        first_name: Prénom
+        last_name: Nom de famille
+        email: E-mail
+        password: Mot de passe
+        username: Identifiant
+        password_confirmation: Confirmation
+        api_only: API seulement
+        license: Licence
+      organisation:
+        name: Nom de l'organisation
+        license: Licence PROJECTIONS
+        nb_users: Nombre total de comptes
+        nb_admins: Nombre de comptes éditeurs
+        expire_at: Expiration/renouvellement de la licence
+        maps: Cartes
+        children: Sous-organisations
+  users:
+    sign_in: "Se connecter"
+    sign_out: "Se déconnecter"
+    sign_up: "Créer un compte"
+    remember_me: "Se souvenir de moi"
+    send_password_instructions: "Récupérer mon mot de passe"
+    forgot_password: "Mot de passe perdu ?"
+    new_password: "Saisissez un nouveau mot de passe"
+    min_chars_password: "caractères minimum"
+    confirm_password: "Confirmez votre mot de passe"
+    change_password: "Changer mon mot de passe"
+    password_complexity: "doit contenir 8 à 70 caractères, avec 1 majuscule, 1 minuscule, 1 chiffre et 1 caractère spécial."
+  helpers:
+    label:
+      layer:
+        name: Nom
+        type: Type
+        url: URL
+        projection: Projection
+        format: Format
+        version: Version
+        tiled: En tuile
+        z_index: Index Z
+        is_visible_by_default: Visible par défaut
+        attributions: Crédits
+        opacity_by_default: Opacité par défaut
+        layer_type: Type de couche
+        layer_source: Type de source
+        layer_type_id: Type de couche
+        layer_source_id: Type de source
+        layers: Couches
+        shapefile: Fichier source
+    submit:
+      create: "Créer"
+      update: "Mettre à jour"
+  notifications_mailer:
+    openings_notification:
+      subject: Ouverture des sites de baignade
+      message: La rotation quotidienne des prévision d'ouvertures pour les sites vient d'être appliquée
+      new_status: Les status sont actuellements
+      open: Ouvert
+      closed: Fermé
+      tomorrow_morning: Demain matin
+      tomorrow_afternoon: Demain après-midi
+      day_after: Après-demain
+      next_day: Le jour suivant
+      call_to_action: Vous pouvez ajuster ces status en vous connectant
+      button: Entrer dans PROJECTIONS
+    seed_complete:
+      subject: Initialisation completée
+      organisation: Organisation
+      message: L'initialisation de l'organisation à été réalisée avec succès
+      error: Une erreur à été rencontrée lors de l'initialisation de l'organisation
+      error: Veuillez contacter un administrateur du système
+      call_to_action: Vous pouvez à présent ajouter des utilisateurs
+      button: Entrer dans PROJECTIONS

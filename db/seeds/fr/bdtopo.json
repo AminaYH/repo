@@ -1,0 +1,511 @@
+{
+  "ADRESSE_BAN": {
+    "name": "Adresses",
+    "type": "adress",
+    "icon": "dot-circle",
+    "geometry_type": "circle",
+    "paint": {},
+    "features": [
+      {
+        "public_name": "Numéro",
+        "attribute_name": "numero",
+        "searchable": true
+      },
+      {
+        "public_name": "Suffixe",
+        "attribute_name": "suffixe"
+      },
+      {
+        "public_name": "Voie",
+        "attribute_name": "nom_voie",
+        "searchable": true
+      },
+      {
+        "public_name": "Commune",
+        "attribute_name": "nom_com"
+      },
+      {
+        "public_name": "ZIP",
+        "attribute_name": "insee_com"
+      }
+    ],
+    "label_format": "%{numero}%{suffixe} %{nom_voie} - %{nom_com} %{insee_com}"
+  },
+  "BATIMENT": {
+    "name": "Bâtiments",
+    "type": "dynamic",
+    "icon": "building",
+    "geometry_type": "fill-extrusion",
+    "label_format": "Bâtiment",
+    "paint": {
+      "fill-extrusion-color": "#f8e2cf",
+      "fill-extrusion-opacity": 0.75,
+      "fill-extrusion-height": [
+        "interpolate",
+        [
+          "linear"
+        ],
+        [
+          "zoom"
+        ],
+        14,
+        0,
+        16,
+        [
+          "get",
+          "hauteur"
+        ]
+      ],
+      "fill-extrusion-base": [
+        "case",
+        [
+          ">=",
+          [
+            "get",
+            "zoom"
+          ],
+          16
+        ],
+        [
+          "get",
+          "hauteur"
+        ],
+        0
+      ]
+    },
+    "features": [
+      {
+        "public_name": "Nature",
+        "attribute_name": "building_type"
+      },
+      {
+        "public_name": "Hauteur",
+        "attribute_name": "hauteur",
+        "feature_type": "float"
+      },
+      {
+        "public_name": "Nombre d'étages",
+        "attribute_name": "nb_etages"
+      },
+      {
+        "public_name": "Nombre de logements",
+        "attribute_name": "nb_logts"
+      }
+    ]
+  },
+  "POSTE_DE_TRANSFORMATION": {
+    "name": "Postes de transformation",
+    "icon": "bolt",
+    "type": "stake",
+    "geometry_type": "fill",
+    "paint": {
+      "fill-color": "#575656",
+      "fill-opacity": 0.5
+    },
+    "label_format": "Poste de transformation de %{commune}",
+    "features": [
+      {
+        "public_name": "Commune",
+        "attribute_name": "commune",
+        "searchable": true
+      }
+    ],
+    "groupped_in": "Réseau électrique"
+  },
+  "ZONE_D_ACTIVITE_OU_D_INTERET": {
+    "name": "Zones d'activité ou d'intérêt",
+    "icon": "map-signs",
+    "geometry_type": "fill",
+    "type": "static",
+    "label_format": "%{toponyme} - %{commune}",
+    "post_import": "toponyme=COALESCE(nat_detail,nature) WHERE toponyme IS NULL",
+    "tag_categories": true,
+    "children": [
+      {
+        "name": "Santé",
+        "type": "stake",
+        "geometry_type": "fill",
+        "paint": {
+          "fill-color": "#D43772",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "child_layer = 'Santé'",
+        "icon": "hospital"
+      },
+      {
+        "name": "Sécurité / Secours",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "#967EB3",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "child_layer = 'Sécurité / Secours'",
+        "icon": "shield-alt"
+      },
+      {
+        "name": "Administratif & militaire",
+        "type": "stake",
+        "geometry_type": "fill",
+        "paint": {
+          "fill-color": "#24529C",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "child_layer = 'Administratif & militaire'",
+        "icon": "dharmachakra"
+      },
+      {
+        "name": "Enseignement / sciences",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "#327441",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "child_layer = 'Enseignement / Sciences'",
+        "icon": "school"
+      },
+      {
+        "name": "Sport",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "#EDBBC8",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "child_layer = 'Sport'",
+        "icon": "running"
+      },
+      {
+        "name": "Culture, loisirs, tourisme",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "#6FAE47",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "child_layer = 'Culture, loisirs, tourisme'",
+        "icon": "umbrella-beach"
+      },
+      {
+        "name": "Culte",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "#A98152",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "child_layer = 'Culte'",
+        "icon": "church"
+      },
+      {
+        "name": "Zones industriel, commercial, agricole",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "#A3A2A2",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "child_layer = 'Industriel, commercial, agricole'",
+        "icon": "industry"
+        // "groupped_in": "Industriel, commercial, agricole"
+      },
+      {
+        "name": "Centrale électrique",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "#575756",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "child_layer = 'Centrale électrique'",
+        "icon": "bolt",
+        "groupped_in": "Réseau électrique"
+      },
+      {
+        "name": "Gestion des eaux",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "#0FCFEF",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "child_layer = 'Gestion des eaux'",
+        "icon": "hand-holding-water"
+      },
+      {
+        "name": "Gestion des déchets",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "#409E99",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "child_layer = 'Gestion des déchets'",
+        "icon": "trash"
+      }
+    ]
+  },
+  "EQUIPEMENT_DE_TRANSPORT": {
+    "name": "Équipements de transport",
+    "include": [
+      "AERODROME"
+    ],
+    "icon": "tram",
+    "geometry_type": "fill",
+    "type": "static",
+    "label_format": "%{toponyme} - %{commune}",
+    "post_import": "toponyme=COALESCE(nat_detail,nature) WHERE toponyme IS NULL",
+    "tag_categories": true,
+    "children": [
+      {
+        "name": "Bâti routier",
+        "icon": "bus",
+        "type": "stake",
+        "geometry_type": "fill",
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "child_layer='Bâti routier'",
+        "paint": {
+          "fill-color": "#2D2E7E",
+          "fill-opacity": 0.5
+        },
+        "groupped_in": "Transports"
+      },
+      {
+        "name": "Bâti ferroviaire",
+        "icon": "train",
+        "type": "stake",
+        "geometry_type": "fill",
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "child_layer='Bâti ferroviaire'",
+        "paint": {
+          "fill-color": "#2D2E7E",
+          "fill-opacity": 0.5
+        },
+        "groupped_in": "Transports"
+      },
+      {
+        "name": "Aérien",
+        "icon": "plane",
+        "type": "stake",
+        "geometry_type": "fill",
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "child_layer='Aérien'",
+        "paint": {
+          "fill-color": "#2D2E7E",
+          "fill-opacity": 0.5
+        },
+        "groupped_in": "Transports"
+      },
+      {
+        "name": "Fluvial et maritime",
+        "icon": "ship",
+        "type": "stake",
+        "geometry_type": "fill",
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "child_layer='Fluvial et maritime'",
+        "paint": {
+          "fill-color": "#2D2E7E",
+          "fill-opacity": 0.5
+        },
+        "groupped_in": "Transports"
+      }
+    ]
+  },
+  "TRONCON_DE_ROUTE": {
+    "name": "Tronçons de route",
+    "icon": "road",
+    "type": "dynamic",
+    "geometry_type": "line",
+    "paint": {
+      "line-width": [
+        "step",
+        [
+          "zoom"
+        ],
+        2,
+        14,
+        [
+          "get",
+          "largeur"
+        ]
+      ],
+      "line-color": "rgba(255,255,255)",
+      "line-opacity": 0.15
+    },
+    "features": [
+      {
+        "public_name": "Largeur",
+        "attribute_name": "largeur",
+        "feature_type": "float"
+      },
+      {
+        "public_name": "Classification",
+        "attribute_name": "cl_admin"
+      },
+      {
+        "public_name": "Numéro",
+        "attribute_name": "numero"
+      },
+      {
+        "public_name": "Nom",
+        "attribute_name": "nom_ban_g"
+      }
+    ],
+    "label_format": "Tronçon de route",
+    "post_import": [
+      "toponyme=TRIM(COALESCE(numero,TRIM(nom_ban_g) ||' - '|| TRIM(commune)))",
+      "filter=CASE WHEN nature = 'Rond-point' THEN 'Rond-point' WHEN cl_admin LIKE 'Autoroute%' THEN 'Autoroute' WHEN cl_admin LIKE 'Nationale%' THEN 'Nationale' WHEN (cl_admin LIKE 'Départementale%' OR cl_admin LIKE 'Route intercommunale%') THEN 'Départementale' WHEN nature IN ('Chemin','Sentier','Route empierrée','Escalier') THEN 'Piéton / Empierrée' ELSE 'Rue' END"
+    ],
+    "derive": [
+      {
+        "operations": [
+          {
+            "columns": "toponyme, filter",
+            "groupped_by": "toponyme, filter",
+            "where": "toponyme IS NOT NULL AND nature != 'Rond-point'"
+          }
+        ],
+        "name": "Axes routiers",
+        "icon": "road",
+        "type": "stake",
+        "geometry_type": "line",
+        "label_format": "%{toponyme}",
+        "paint": {
+          "line-color": "#444",
+          "line-opacity": 0.5,
+          "line-width": [
+            "match",
+            [
+              "get",
+              "filter"
+            ],
+            "Autoroute",
+            4,
+            "Nationale",
+            3,
+            "Départementale",
+            2,
+            1
+          ]
+        },
+        "features": [
+          {
+            "public_name": "Nom",
+            "attribute_name": "toponyme",
+            "searchable": true
+          },
+          {
+            "public_name": "Catégorie",
+            "attribute_name": "filter",
+            "searchable": true
+          }
+        ],
+        "group_options": [
+          {
+            "name": "Autoroute",
+            "filter": [
+              "==",
+              "filter",
+              "Autoroute"
+            ]
+          },
+          {
+            "name": "Départementale",
+            "filter": [
+              "==",
+              "filter",
+              "Départementale"
+            ]
+          },
+          {
+            "name": "Nationale",
+            "filter": [
+              "==",
+              "filter",
+              "Nationale"
+            ]
+          },
+          {
+            "name": "Piéton / Empierrée",
+            "filter": [
+              "==",
+              "filter",
+              "Piéton / Empierrée"
+            ]
+          },
+          {
+            "name": "Rond-point",
+            "filter": [
+              "==",
+              "filter",
+              "Rond-point"
+            ]
+          },
+          {
+            "name": "Rue",
+            "filter": [
+              "==",
+              "filter",
+              "Rue"
+            ]
+          }
+        ],
+        "groupped_in": "Transports"
+      }
+    ]
+  },
+  "TRONCON_DE_VOIE_FERREE": {
+    "name": "Tronçons de voie ferrée",
+    "icon": "train",
+    "type": "stake",
+    "geometry_type": "line",
+    "paint": {
+      "line-dasharray": [
+        0.8,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "line-width": 2.5,
+      "line-color": "#444"
+    },
+    "label_format": "%{nature}",
+    "features": [
+      {
+        "public_name": "Nature",
+        "attribute_name": "nature"
+      },
+      {
+        "public_name": "Commune",
+        "attribute_name": "commune"
+      },
+      {
+        "public_name": "ID VFN",
+        "attribute_name": "id_vfn"
+      }
+    ],
+    "groupped_in": "Transports"
+  },
+  "SURFACE_HYDROGRAPHIQUE": {
+    "name": "Surface hydrographique",
+    "icon": "water",
+    "type": "static",
+    "geometry_type": "fill",
+    "paint": {
+      "fill-color": "blue"
+    },
+    "label_format": "%{nom_c_eau}"
+  }
+}

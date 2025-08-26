@@ -1,0 +1,254 @@
+[
+  {
+    "name": "Alerter des professionnels",
+    "actions": [
+      {
+        "title": "Faire passer un message",
+        "type": "message"
+      },
+      {
+        "title": "Transmettre des documents",
+        "type": "document"
+      }
+    ]
+  },
+  {
+    "name": "Alerter la population",
+    "actions": [
+      {
+        "title": "Faire passer un message",
+        "type": "message"
+      },
+      {
+        "title": "Transmettre des documents",
+        "type": "document"
+      }
+    ]
+  },
+  {
+    "name": "Distribuer",
+    "actions": [
+      {
+        "title": "Faire passer un message",
+        "type": "message"
+      },
+      {
+        "title": "Obtenir des autorisations",
+        "type": "authorization"
+      },
+      {
+        "title": "Transmettre des documents",
+        "type": "document"
+      },
+      {
+        "title": "Mobiliser les lieux de stockage",
+        "type": "stock"
+      },
+      {
+        "title": "Mobiliser le personnel",
+        "type": "staff"
+      }
+    ]
+  },
+  {
+    "name": "Évacuer la population",
+    "actions": [
+      {
+        "title": "Obtenir des autorisations",
+        "type": "authorization"
+      },
+      {
+        "title": "Mobiliser le personnel",
+        "type": "staff"
+      },
+      {
+        "title": "Mobiliser le matériel",
+        "type": "asset"
+      },
+      {
+        "title": "Mobiliser les lieux de refuge",
+        "type": "refuge"
+      },
+      {
+        "title": "Faire passer un message",
+        "type": "message"
+      },
+      {
+        "title": "Transmettre des documents",
+        "type": "document"
+      }
+    ]
+  },
+  {
+    "name": "Évacuer du matériel",
+    "actions": [
+      {
+        "title": "Obtenir des autorisations",
+        "type": "authorization"
+      },
+      {
+        "title": "Mobiliser le personnel",
+        "type": "staff"
+      },
+      {
+        "title": "Mobiliser le matériel",
+        "type": "asset"
+      },
+      {
+        "title": "Mobiliser les lieux de refuge",
+        "type": "refuge"
+      },
+      {
+        "title": "Faire passer un message",
+        "type": "message"
+      },
+      {
+        "title": "Transmettre des documents",
+        "type": "document"
+      }
+    ]
+  },
+  {
+    "name": "Évacuer des déchets",
+    "actions": [
+      {
+        "title": "Obtenir des autorisations",
+        "type": "authorization"
+      },
+      {
+        "title": "Mobiliser le personnel",
+        "type": "staff"
+      },
+      {
+        "title": "Mobiliser le matériel",
+        "type": "asset"
+      },
+      {
+        "title": "Faire passer un message",
+        "type": "message"
+      },
+      {
+        "title": "Transmettre des documents",
+        "type": "document"
+      }
+    ]
+  },
+  {
+    "name": "Informer des professionnels",
+    "actions": [
+      {
+        "title": "Faire passer un message",
+        "type": "message"
+      },
+      {
+        "title": "Transmettre des documents",
+        "type": "document"
+      }
+    ]
+  },
+  {
+    "name": "Informer la population",
+    "actions": [
+      {
+        "title": "Faire passer un message",
+        "type": "message"
+      },
+      {
+        "title": "Transmettre des documents",
+        "type": "document"
+      }
+    ]
+  },
+  {
+    "name": "Interrompre",
+    "actions": [
+      {
+        "title": "Obtenir des autorisations",
+        "type": "authorization"
+      },
+      {
+        "title": "Mobiliser le personnel",
+        "type": "staff"
+      },
+      {
+        "title": "Mobiliser le matériel",
+        "type": "asset"
+      },
+      {
+        "title": "Faire passer un message",
+        "type": "message"
+      }
+    ]
+  },
+  {
+    "name": "Réintégrer un bâtiment",
+    "actions": [
+      {
+        "title": "Obtenir des autorisations",
+        "type": "authorization"
+      },
+      {
+        "title": "Mobiliser le personnel",
+        "type": "staff"
+      },
+      {
+        "title": "Mobiliser le matériel",
+        "type": "asset"
+      },
+      {
+        "title": "Faire passer un message",
+        "type": "message"
+      },
+      {
+        "title": "Transmettre des documents",
+        "type": "document"
+      }
+    ]
+  },
+  {
+    "name": "Réparer",
+    "actions": [
+      {
+        "title": "Mobiliser le personnel",
+        "type": "staff"
+      },
+      {
+        "title": "Mobiliser le matériel",
+        "type": "asset"
+      },
+      {
+        "title": "Faire passer un message",
+        "type": "message"
+      },
+      {
+        "title": "Transmettre des documents",
+        "type": "document"
+      }
+    ]
+  },
+  {
+    "name": "Vérifier",
+    "actions": [
+      {
+        "title": "Mobiliser le personnel",
+        "type": "staff"
+      },
+      {
+        "title": "Mobiliser le matériel",
+        "type": "asset"
+      },
+      {
+        "title": "Faire passer un message",
+        "type": "message"
+      },
+      {
+        "title": "Transmettre des documents",
+        "type": "document"
+      }
+    ]
+  },
+  {
+    "name": "+ Créer un nouveau plan d'action",
+    "actions": []
+  }
+]

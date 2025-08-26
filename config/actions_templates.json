@@ -1,0 +1,157 @@
+{
+  "templates": {
+    "asset": {
+      "label": "Mobiliser du matériel",
+      "fields": [
+        "asset",
+        "count",
+        "optionalComment"
+      ]
+    },
+    "authorization": {
+      "label": "Obtenir des autorisations",
+      "fields": [
+        "contact",
+        "optionalComment"
+      ]
+    },
+    "message": {
+      "label": "Faire passer un message",
+      "fields": [
+        "mediaType",
+        "message",
+        "optionalComment"
+      ]
+    },
+    "refuge": {
+      "label": "Mobiliser des lieux de refuges",
+      "fields": [
+        "location",
+        "timeEfficient",
+        "seasonFromDoy",
+        "seasonToDoy",
+        "capacity",
+        "hazardLimitation",
+        "optionalComment"
+      ]
+    },
+    "staff": {
+      "label": "Mobiliser du personnel",
+      "fields": [
+        "skills",
+        "count",
+        "timeInvolved",
+        "optionalComment"
+      ]
+    },
+    "stock": {
+      "label": "Mobiliser des lieux de stockage",
+      "fields": [
+        "location",
+        "optionalComment"
+      ]
+    },
+    "document": {
+      "label": "Transmettre des documents",
+      "fields": [
+        "docCaption",
+        "document",
+        "optionalComment"
+      ]
+    },
+    "custom": {
+      "label": "Autre type d'action",
+      "fields": [
+        "comment"
+      ]
+    }
+  },
+  "fields": {
+    "count": {
+      "label": "Nombre",
+      "type": "number"
+    },
+    "skills": {
+      "label": "Qualification",
+      "type": "text"
+    },
+    "timeInvolved": {
+      "label": "Durée de mobilisation",
+      "type": "text"
+    },
+    "timeEfficient": {
+      "label": "Durée d'efficacité",
+      "type": "text"
+    },
+    "hazardLimitation": {
+      "label": "Limite de hauteur d'eau (cm)",
+      "type": "number"
+    },
+    "location": {
+      "label": "Localisation",
+      "type": "text"
+    },
+    "seasonFromDoy": {
+      "label": "Efficace à partir du",
+      "type": "doy"
+    },
+    "seasonToDoy": {
+      "label": "jusqu'au",
+      "type": "doy"
+    },
+    "comment": {
+      "label": "Commentaire court",
+      "type": "textarea"
+    },
+    "optionalComment": {
+      "label": "Commentaire",
+      "type": "comment"
+    },
+    "capacity": {
+      "label": "Capacité de stockage",
+      "type": "number"
+    },
+    "mediaType": {
+      "label": "Type de média",
+      "type": "media"
+    },
+    "message": {
+      "label": "Éléments de langage",
+      "type": "textarea"
+    },
+    "contact": {
+      "label": "Contact",
+      "type": "contact"
+    },
+    "asset": {
+      "label": "Matériel",
+      "type": "asset"
+    },
+    "docCaption": {
+      "label": "Titre du document",
+      "type": "text"
+    },
+    "document": {
+      "label": "Document",
+      "type": "file"
+    }
+  },
+  "sorted": [
+    "contact",
+    "asset",
+    "skill",
+    "count",
+    "location",
+    "mediaType",
+    "message",
+    "timeInvolved",
+    "timeEfficient",
+    "seasonFromDoy",
+    "seasonToDoy",
+    "hazardLimitation",
+    "comment",
+    "document",
+    "docCaption",
+    "optionalComment"
+  ]
+}

@@ -1,0 +1,71 @@
+<%- content_for :tab_content do %>
+  <div class="card">
+    <div class="card-body">
+      <%= bootstrap_form_with(model: @organisation, local: true,
+                            url: @url, method: :patch,
+                            data: { turbo: false } ,
+                            html: { multipart: true},
+                        layout: :horizontal,
+                        label_errors: true) do |form| %>
+        <% if @organisation.errors.any? %>
+          <%= errors_for(@organisation) %>
+        <% end %>
+        <div class="card card-inner">
+          <div class="card-header">Logo</div>
+          <div class="card-body">
+            <%= image_upload_field(form, attribute: :logo) %>
+          </div>
+        </div>
+        <div class="card card-inner">
+          <div class="card-header"><%= t("share_settings") %></div>
+          <div class="card-body">
+            <% @resources.each do |res| %>
+              <div class="mt-1 mb-1 row resource-sharing-group">
+                <div class="col-form-label col-md-6">
+                  <%= hidden_field_tag "organisation[resource_shares_attributes][][resource_type]", res %>
+                  <%= t "share_resources" %> <b><%= t('shares.'+res)%></b> <%= t("share_with") %>:
+                </div>
+                <div class="col-md-6 mb-2">
+                  <% share = @shares.where(resource_type: res).first %>
+                  <%= select_tag "organisation[resource_shares_attributes][][share_target]",
+                  options_for_select([[t("no_organisation"), "no_one"], [t("all_sibling_organisations"), "all_siblings"], [t("specific_organisation"), "specific_organisation"]], share&.share_target),
+                  class: "form-select share-target-select" %>
+                </div>
+                <div class="col-md-6 offset-md-6 mb-2 target-org-field <% if share&.share_target != "specific_organisation" %> d-none <% end %>">
+                  <%= select_tag "organisation[resource_shares_attributes][][target_organisation_id]",
+                  options_from_collection_for_select(@targets, :id, :name, share&.target_organisation_id),
+                  class: "form-select" %>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+        <div class="actions text-center">
+          <%= form.submit class:"btn btn-dark" do %>
+            <i class="fas fa-save"></i>
+            <%=  "save" %>
+          <% end %>
+        </div>
+      <% end %>
+      <script type="application/javascript">
+        function initSelects() {
+          // Toggle target organization field based on share target selection
+
+          document.querySelectorAll('.share-target-select').forEach(select => {
+            select.addEventListener('change', function() {
+              const targetField = this.closest('.resource-sharing-group').querySelector('.target-org-field');
+              if (this.value === 'specific_organisation') {
+                targetField.classList.remove('d-none');
+              } else {
+                targetField.classList.add('d-none');
+              }
+            });
+          });
+
+        }
+        document.addEventListener('turbo:load', initSelects);
+        document.addEventListener('DOMContentLoaded', initSelects);
+      </script>
+    </div>
+  </div>
+<% end %>

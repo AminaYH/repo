@@ -1,0 +1,21 @@
+".prod-rules":
+  rules:
+    - if: "$CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH"
+
+"build:prod":
+  stage: build
+  extends:
+    - ".build_target"
+    - ".prod-rules"
+
+"push:prod":
+  stage: push
+  extends:
+    - ".push"
+    - ".prod-rules"
+
+"deploy:prod":
+  stage: deploy
+  extends:
+    - ".deploy"
+    - ".prod-rules"

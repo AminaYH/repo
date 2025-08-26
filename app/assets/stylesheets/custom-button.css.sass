@@ -1,0 +1,129 @@
+.custom-validate-button
+  padding: 8px 16px
+  background-color: #28a745
+  color: white
+  border: none
+  border-radius: 2px
+  cursor: pointer
+  height: 36px
+  transition: background-color 0.05s ease, box-shadow 0.05s ease
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  gap: 0.5rem
+  flex: 1
+  
+  &:not(:disabled):hover
+    background-color: #218838
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1)
+
+  &:disabled
+    opacity: 0.5
+    cursor: not-allowed
+
+.custom-validate-button-icon
+
+.custom-validate-button-text
+
+.custom-cancel-button
+  padding: 8px 16px
+  background-color: #6c757d
+  color: white
+  border: none
+  border-radius: 2px
+  cursor: pointer
+  height: 36px
+  transition: background-color 0.05s ease, box-shadow 0.05s ease
+  flex: 1
+
+  &:hover
+    background-color: #5a6268
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1)
+
+.custom-close-icon-button
+  width: fit-content
+  height: fit-content
+  background-color: transparent
+  padding: 5px
+  color: black
+  border: none
+  cursor: pointer
+
+.custom-close-icon
+  font-size: 26px
+
+.action-button
+  font-size: 16px;
+  color: black;
+  padding: 10px 0px;
+  background-color: transparent;
+  text-decoration: underline;
+  border: none
+  cursor: pointer
+
+.custom-tooltip-icon-button
+  padding: 8px
+  background-color: transparent
+  border: none
+  cursor: pointer
+  display: flex
+  align-items: center
+  justify-content: center
+  color: black
+  font-size: 16px
+  transition: background-color 0.05s ease
+
+.custom-side-floating-button
+  padding: 0
+  font-size: 20px
+  position: absolute
+  z-index: 5
+  background: $lightgray2
+  height: 42px
+  width: 42px
+  border: 1px solid #000031;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3), -2px -2px 6px rgba(255, 255, 255, 0.1)
+  cursor: pointer
+
+  &:hover
+    background: $lightergray
+    border-color: #000088;
+
+  &.left
+    left: 0
+    border-radius: 0 8px 8px 0
+    border-left: none;
+    
+  &.right
+    right: 0
+    border-radius: 8px 0 0 8px
+    border-right: none;
+
+  &.type-threat
+    color: #8b6231
+    top: calc(100vh - 240px);
+    @media(min-width:768px)
+      top: 110px;
+    
+  &.type-action-plan
+    color: #6c757d;
+    top: calc(100vh - 180px);
+    @media(min-width:768px)
+      top: 170px;
+  
+  &.type-legend
+    bottom: 150px;
+    color: $black;
+
+.custom-side-floating-button-content
+  display: flex
+  align-items: center
+  justify-content: center
+  height: 100%
+  width: 100%
+  position: relative
+
+.custom-side-floating-button-loader
+  wdith: 20px
+  height: 20px
+    

@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "$id": "http://json-schema.org/draft-04/schema#",
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "properties": {
+    "endpoint": {
+      "properties": {
+        "path": {
+          "name": "path",
+          "title": "Path",
+          "type": "string",
+          "pattern": "/(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\\(\\),]|(?:%[0-9a-fA-F][0-9a-fA-F]))+"
+        },
+        "apiKey": {
+          "name": "apiKey",
+          "title": "API key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ]
+    }
+  }
+}

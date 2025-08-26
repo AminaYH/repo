@@ -1,0 +1,11 @@
+<div class="card card-small">
+  <div class="card-header">
+    <%= back_button "javascript:history.back()" %>
+    <h2 class="form-header">
+      <%= me? ? "Mon profil" : "Édition de l'utilisateur" %>
+    </h2>
+  </div>
+  <div class="card-body">
+    <%= render 'form', user: @user %>
+  </div>
+</div>

@@ -1,0 +1,97 @@
+<script type="application/javascript">
+  function setHidValue(icon) {
+    let hid = document.getElementById('crisis_cell_fa_icon');
+    if(hid) hid.value = icon;
+  }
+  function initRadio() {
+    // Set initial selection based on model's fa_icon
+    const initialIcon = '<%= !crisis_cell.new_record? && (crisis_cell.fa_icon || crisis_cell.icon&.filename&.to_s.gsub('.svg', '')) %>';
+    console.log(initialIcon)
+    if (initialIcon) {
+      setHidValue(initialIcon);
+      const radio = document.querySelector(`input[data-target="#${initialIcon}"]`);
+      if (radio) {
+        radio.checked = true;
+      }
+    }
+
+    // Update hidden field when selection changes
+    document.querySelectorAll('.hidden-radio').forEach(radio => {
+      // radio.replaceWith(radio.cloneNode(true));
+      radio.addEventListener('change', function() {
+        console.log("changed")
+        if (this.checked) {
+          setHidValue(this.value)
+        }
+      });
+    });
+  }
+  document.addEventListener('turbo:load', initRadio);
+  document.addEventListener('DOMContentLoaded', initRadio);
+</script>
+<%= bootstrap_form_with(model:  crisis_cell, local: true,
+                        layout: :horizontal,
+                        data: { turbo: false },
+                        label_col: "col-sm-4", control_col: "col-sm-8") do |form| %>
+  <%= form.hidden_field :organisation_id, value: @crisis_cell.organisation_id %>
+  <% if crisis_cell.errors.any? %>
+    <%= errors_for(crisis_cell) %>
+  <% end %>
+  <%= form.text_field :name, id: :name ,class:"form-control"%>
+  <div class="form-group row mb-3">
+    <label class="col-form-label col-sm-4 required">Icone</label>
+    <div class="icon-selector col-sm-8">
+      <%= form.hidden_field :fa_icon, id: 'crisis_cell_fa_icon', value: crisis_cell.fa_icon %>
+      <%# Predefined icon options %>
+      <% icon_options = [
+        "ambulance",
+        "fire-extinguisher",
+        "chalkboard-teacher",
+        "life-ring",
+        "users",
+        "shield-alt",
+        "first-aid",
+        "hard-hat",
+        "phone-alt",
+        "bullhorn",
+        "satellite-dish",
+        "user-shield",
+        "tools",
+        "headset",
+        "broadcast-tower",
+        "map-marked-alt",
+        "truck",
+        "warehouse",
+        "boxes",
+        "clipboard-list",
+        "mail-bulk",
+        "hand-holding-heart",
+        "home",
+        "bed",
+        "hands-helping",
+        "lightbulb",
+        "house-user"
+      ] %>
+      <div class="icon-grid">
+        <% icon_options.each do |icon_class| %>
+          <div class="icon-option">
+            <%= radio_button_tag :icon_select, icon_class,
+              (!crisis_cell.new_record? && (crisis_cell.fa_icon == icon_class || crisis_cell.icon&.filename&.to_s.include?(icon_class))),
+              class: "hidden-radio",
+              data: { target: "##{icon_class}" } %>
+            <label for="icon_select_<%= icon_class %>" class="icon-label">
+              <i class="fas fa-<%= icon_class %>"></i>
+            </label>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+  <%= form.color_field :color, id: :color ,class:"form-control"%>
+  <div class="actions text-center">
+    <%= form.submit class:"btn btn-dark" do %>
+      <i class="fas fa-save"></i>
+      <%= t(crisis_cell.new_record? ? "create" : "save") %>
+    <% end %>
+  </div>
+<% end %>

@@ -1,0 +1,32 @@
+<%= search_form_for @q do |f| %>
+  <div class="row">
+    <div class="col-lg-2">
+      <%= f.label :type_eq %>
+    </div>
+    <div class="col-lg-4">
+      <%= f.select :type_eq, Event.descendants.map { |type| [t(type), type] }.sort_by(&:first), { include_blank: true }, { class: 'form-control' } %>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-lg-2">
+      <%= f.label :action_eq %>
+    </div>
+    <div class="col-lg-4">
+      <%= f.select :action_eq, Event.distinct(:action).pluck(:action).map { |action| [t(action), action] }.sort_by(&:first), { include_blank: true }, { class: 'form-control' } %>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-lg-2">
+      <%= f.label :created_by_eq, Event.human_attribute_name(:created_by) + " " + t('ransack.predicates.eq') %>
+    </div>
+    <div class="col-lg-4">
+      <%= f.select :created_by_id_eq, User.visible_by(current_user).all.map{|user| [user.name, user.id]}.sort_by(&:first), { include_blank: true }, { class: 'form-control' } %>
+    </div>
+  </div>
+  <div class="row mt-2">
+    <div class="col-lg-6">
+      <%= f.submit t("search"), class: "btn btn-primary pull-right" %>
+      <%= link_to t("reset"), events_path, class: "btn btn-secondary" %>
+    </div>
+  </div>
+<% end %>

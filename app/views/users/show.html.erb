@@ -1,0 +1,122 @@
+<script type="application/javascript">
+  function clickCopy(ele){
+    if(!ele.value || ele.value.startsWith("*****"))
+      return;
+    navigator.clipboard.writeText(ele.value).then(function () {
+          alert('Le token a été copié dans le presse-papier')
+      }, function () {
+      });
+    }
+</script>
+<div class="card card-small">
+
+<div class="card-header">
+<%= back_button(notice ? (@user.organisation != current_user.organisation ? edit_organisation_path(@user.organisation) : users_path) : "javascript:history.back()") %>
+    <div class="actions pull-right d-flex" style="gap:10px">
+      <%= link_to 'Éditer', edit_user_path(@user), class: "btn btn-dark" %>
+    </div>
+    <h2>Utilisateur <%= @user.username %></h2>
+</div>
+<div class="card-body">
+<div class="card card-inner">
+  <div class="card-header">
+    Paramètres
+  </div>
+  <div class="card-body">
+    <p>
+    <div class="row">
+      <strong class="col-sm-2"><%= User.human_attribute_name :api_only %></strong>
+      <span class="col-sm-10">
+        <% if @user.api_only? %>
+          <span class="badge badge-pill badge-info">Oui</span>
+        <% else %>
+          Non
+        <% end %>
+      </span>
+    </div>
+    </p>
+    <p>
+    <div class="row">
+      <strong class="col-sm-2">Identifiant</strong>
+      <span class="col-sm-10"><%= @user.username %></span>
+    </div>
+    </p>
+    <p>
+    <div class="row">
+      <strong class="col-sm-2">Prénom</strong>
+      <span class="col-sm-10"><%= @user.first_name %></span>
+    </div>
+    </p>
+    <p>
+    <div class="row">
+      <strong class="col-sm-2">Nom</strong>
+      <span class="col-sm-10"><%= @user.last_name %></span>
+    </div>
+    </p>
+    <p>
+    <div class="row">
+      <strong class="col-sm-2">Courriel</strong>
+      <span class="col-sm-10"><%= mail_to @user.email%></span>
+    </div>
+    </p>
+  </div>
+</div>
+<% if policy(@user).generate_token? %>
+  <div class="card  card-inner">
+    <div class="card-header">
+      Token de connection
+    </div>
+    <div class="card-body">
+      <small> Un token de connection vous permet d'utiliser les fonctionnalités de projections depuis un serveur qui automatise des actions, en utilisant votre compte.
+        Attention cependant, l'utilisation de ce token peut présnter un risque de sécurité.</small>
+      <div class="row">
+        <strong class="col-2">token</strong>
+        <input readonly class="col-6 form-control" onClick="clickCopy(this)" value="<%= @user.api_token_display || '' %>" placeholder="aucun" />
+        <% if not @user.api_token %>
+          <span class="col-1">
+            <%= button_to 'Générer', token_user_path(@user), :method=>:post , class: "btn btn-primary" %>
+          </span>
+        <% end %>
+        <% if @user.api_token %>
+          <span class="col-1">
+            <%= button_to 'Détruire', token_user_path(@user), :method=>:delete , class: "btn btn-danger" %>
+          </span>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% end %>
+<div class="card  card-inner">
+  <div class="card-header">
+    Droits d'accès
+  </div>
+  <div class="card-body">
+    <div class="row mb-3">
+      <strong class="col-sm-2">Profile</strong>
+      <span class="col-sm-10"><%= t @user.role%></span>
+    </div>
+    <div class="alert-role ">
+      <small><%= t(@user.role.name+"_desc") %></small>
+    </div>
+  </div>
+</div>
+
+<div class="card card-inner">
+  <div class="card-header">Cellule(s)</div>
+  <div class="card-body">
+    
+ 
+ <div class="action-crisis-cells read-only">
+    <% @user.crisis_cells.each do |cell| %>
+      <label>
+        <%= check_box_tag "user[crisis_cell_ids][]", cell.id, @user.crisis_cells.include?(cell), style: "display: none" %>
+        <div style="background-color: <%= cell.color %>;mask-image: url('/crisis_cells/<%= cell.id %>/icon.svg')" >
+        </div>
+        <p><%= cell.name %></p>
+      </label>
+    <% end %>
+    </div>
+  </div>
+</div></div>
+</div></div>
+

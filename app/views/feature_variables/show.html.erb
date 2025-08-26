@@ -1,0 +1,13 @@
+<% content_for :tab_content do %>
+  <p id="notice"><%= notice %></p>
+  <p>
+    <strong>Attribute:</strong>
+    <%= @feature_variable.name %>
+  </p>
+  <p>
+    <strong>Layer:</strong>
+    <%= @feature_variable.layer_id %>
+  </p>
+  <%= link_to 'Edit', edit_layer_variable_path(@layer, @feature_variable) %> |
+  <%= link_to 'Back', layer_feature_variables_path(@layer) %>
+<% end %>

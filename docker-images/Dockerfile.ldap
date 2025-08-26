@@ -1,0 +1,5 @@
+FROM osixia/openldap
+LABEL maintainer="erwan.jossic@keyros.org"
+ENV LDAP_ORGANISATION="Keyros S.A.S." \
+    LDAP_DOMAIN="keyros.org"
+COPY ./ldap/bootstrap.ldif /container/service/slapd/assets/config/bootstrap/ldif/50-bootstrap.ldif

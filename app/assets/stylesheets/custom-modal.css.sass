@@ -1,0 +1,48 @@
+.custom-modal-backdrop
+  position: fixed
+  top: 0
+  left: 0
+  width: 100vw
+  height: 100vh
+  background-color: rgba(0, 0, 0, 0.5)
+  display: flex
+  justify-content: center
+  align-items: center
+  z-index: 1000
+
+.custom-modal-dialog
+  position: relative
+  background-color: #fff
+  padding: 20px
+  border-radius: 8px
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2)
+  z-index: 1001
+  display: flex
+  flex-direction: column
+  min-width: 200px
+  max-height: 95vh
+
+.custom-modal-icon-button-container
+  position: absolute;
+  right: 8px;
+  top: 8px;
+
+.custom-modal-title
+  padding: 10px
+  margin-top: 10px
+
+.custom-modal-content-container
+  display: flex
+  flex-direction: column
+  flex: 1
+  overflow: hidden
+  margin: 10px
+  
+
+.custom-modal-button-container
+  display: flex
+  justify-content: space-between
+  gap: 10px
+  margin-top: 10px
+  align-self: flex-end
+  width: 200px

@@ -1,0 +1,78 @@
+<div class="card card-medium">
+  <div class="card-header">
+    <h2><%= @forecastable_model.name %>: Bulletin de prévisions</h2>
+  </div>
+  <div class="card-body">
+    <table class="table table-striped table-hover">
+      <thead class="thead-dark">
+        <tr>
+          <th>Analyses</th>
+          <th><%= ForecastBulletin.human_attribute_name :name %></th>
+          <th><%= ForecastBulletin.human_attribute_name :forecast_alternative_id %></th>
+          <th scope="col" colspan="5"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @forecast_bulletins.group_by(&:issued_at).each do |issued_at, forecast_bulletins| %>
+          <tr class="bg-secondary text-white">
+            <td colspan="7" ><%= ForecastBulletin.human_attribute_name :issued_at %> <%=l issued_at %></td>
+          </tr>
+          <% forecast_bulletins.each do |forecast_bulletin| %>
+            <tr>
+              <td>
+                <% if forecast_bulletin.evaluations_complete? %>
+                  <%= link_to raw(%(<span class="fas fa-lg fa-check text-success"></span>)), evaluations_forecastable_model_forecast_bulletin_path(@forecastable_model, forecast_bulletin) %>
+                <% else %>
+                  <%= link_to raw(%(<span class="fas fa-lg fa-times text-danger"></span>)), evaluations_forecastable_model_forecast_bulletin_path(@forecastable_model, forecast_bulletin) %>
+                <% end %>
+              </td>
+              <td><%= forecast_bulletin.name %></td>
+              <td>
+                <% if forecast_bulletin.forecast_alternative.present? %>
+                  <span class='badge badge-pill bg-secondary'>
+                    <%= forecast_bulletin.forecast_alternative.name %>
+                  </span>
+                <% end %>
+              </td>
+              <td><%= link_to raw("<i class='fas fa-eye text-info'></i>"), [@forecastable_model.becomes(ForecastableModel), forecast_bulletin] , title: "Afficher" %></td>
+              <td><%= link_to raw("<i class='fas fa-edit text-warning'></i>"), edit_forecastable_model_forecast_bulletin_path(@forecastable_model.becomes(ForecastableModel), forecast_bulletin) , title: "Éditer" %></td>
+              <td><%= link_to raw("<i class='fas fa-copy text-secondary'></i>"), copy_forecastable_model_forecast_bulletin_path(@forecastable_model.becomes(ForecastableModel), forecast_bulletin) %></td>
+              <td><%= button_to raw("<i class='fas fa-trash text-danger'></i>"), [@forecastable_model.becomes(ForecastableModel), forecast_bulletin], method: :delete, form: { data: { turbo_confirm: t("Are_you_sure"), cancel: t("Cancel"), commit: t("Confirm"), title: t("Confirmation_request") } }, class: 'icon-button' , title: "Supprimer" %></td>
+            </tr>
+          <% end %>
+          <% if @forecastable_model.forecast_alternatives.any? do |forecast_alternative|
+          !forecast_bulletins.none? { |b| b.forecast_alternative_id == forecast_alternative.id } 
+          end
+        %>
+          <tr>
+            <td colspan="8" class="text-right">
+              <% @forecastable_model.forecast_alternatives.each do |forecast_alternative| %>
+                <% if !@forecast_bulletins.any? { |b| b.forecast_alternative_id == forecast_alternative.id }  %>
+                  <%= link_to raw("<i class='fas fa-plus-circle text-success text-sm'> #{forecast_alternative.name}</i>"),
+                    new_forecastable_model_forecast_bulletin_path(@forecastable_model,
+                    forecast_bulletin: {
+                      name: "#{@forecast_bulletins.first.name} - #{forecast_alternative.name}",
+                      forecast_alternative_id: forecast_alternative.id,
+                      issued_at: @forecast_bulletins.first.issued_at
+                      }),
+                      title: "Ajouter une alternative #{forecast_alternative.name.inspect} à cette prévision" %>
+                </span>
+              <% end %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    <% end %>
+  </tbody>
+</table>
+<div class="row">
+  <div class="col-sm-9">
+    <%= page_entries_info @forecast_bulletins %><br />
+    <%= paginate @forecast_bulletins %>
+  </div>
+  <div class="col-sm-3 text-right">
+    <%= link_to t('create'), new_forecastable_model_forecast_bulletin_path(@forecastable_model.becomes(ForecastableModel)), class:"btn btn-primary" %>
+  </div>
+</div>
+</div>
+</div>

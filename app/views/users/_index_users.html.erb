@@ -1,0 +1,71 @@
+ <% if multi_organisation? %>
+   <h3> 
+      Utilisateurs
+    
+      <small class="text-muted pull-right">
+        <b>Quotas</b>
+        <%= t("editors") %> : <%= @organisation.admin_count %> / <%= @organisation.admin_max %>
+        | <%= t("readonly") %> : <%= @organisation.user_count %> / <%= @organisation.user_max %>
+      </small>
+    </h3>
+    <% end %>
+    <table class="table table-striped mb-1">
+      <thead class="thead-dark">
+        <tr>
+          <% if current_user.superadmin? && !@organisation %>
+            <th scope="col">Organisation</th>
+          <% end %>
+          <th scope="col">Prénom</th>
+          <th scope="col">Nom</th>
+          <th scope="col">Nom d'utilisateur</th>
+          <th scope="col">Actif</th>
+          <th scope="col">Rôle</th>
+          <th scope="col">Cellules</th>
+          <th scope="col" colspan="3"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @users.each do |user| %>
+          <tr class="<%= 'table-warning' if user.hidden? %>" title="<%= 'Hidden users except for SuperAdmin'  if user.hidden? %>">
+            <% if current_user.superadmin? && !@organisation  %>
+              <td><%= user.organisation.name %></td>
+            <% end %>
+            <td><%= user.first_name %></td>
+            <td><%= user.last_name %></td>
+            <td><%= user.username %></td>
+            <td>
+              <% if !user.confirmed_at.nil? && !user.encrypted_password.nil? %>
+                <span class="fas fa-lg fa-check text-success"></span>
+              <% else %>
+                <span class="fas fa-lg fa-times text-danger"></span>
+              <% end %>
+            </td>
+            <td><%= t(user.role.name) %></td>
+            <td class="crisis-cell">
+            <div style="width:100%;min-width:150px">
+              <% user.crisis_cells.each do |cell| %>
+                <div title="<%= cell.name %>" class="d-inline-block" style="background-color: <%= cell.color %>;mask-image: url('/crisis_cells/<%= cell.id %>/icon.svg')" >
+                </div>
+              <% end %>
+            </div>
+            </td>
+            <td class="icon-buttons"><%= link_to raw("<i class='fas fa-eye text-info'></i>"), user , title: "Afficher" %></td>
+            <td class="icon-buttons"><%= link_to raw("<i class='fas fa-edit text-warning'></i>"), edit_user_path(user) , title: "Éditer" %></td>
+            <td class="icon-buttons"><%= button_to raw("<i class='fas fa-trash text-danger'></i>"), user, method: :delete, form: { data: { turbo_confirm: t("Are_you_sure"), cancel: t("Cancel"), commit: t("Confirm"), title: t("Confirmation_request") } }, class: 'icon-button' , title: "Supprimer" %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    <div class="actions pull-right">
+      
+      <% if can_act_as_superadmin? @organisation %>
+        <%= link_to t('create_user'), new_organisation_user_path(@organisation), :class => "btn btn-link ", id: "add_station", title: t('create_user') %>
+      <% else %>
+        <%= link_to t('create_user'), new_user_path, :class => "btn btn-link ", id: "add_station", title: t('create_user') %>
+      <% end %>
+    </div>
+  
+<% if params[:organisation_id] && @organisation.allow_api_users %>
+  <%= render 'index_api' %>
+<% end %>
+<div style="clear: both;"></div>

@@ -1,0 +1,76 @@
+.custom-tooltip-container
+  position: relative
+  display: inline-block
+  cursor: pointer
+
+  .custom-tooltip-text
+    visibility: hidden
+    width: max-content
+    background-color: #333
+    color: #fff
+    text-align: center
+    padding: 5px 8px
+    border-radius: 4px
+    position: absolute
+    z-index: 1
+    opacity: 0
+    white-space: nowrap
+    transition: opacity 0.3s ease
+
+    &::after
+      content: ""
+      position: absolute
+      border-style: solid
+      border-width: 5px
+
+  &:hover .custom-tooltip-text
+    visibility: visible
+    opacity: 1
+
+.custom-tooltip-container.top .custom-tooltip-text
+  bottom: 125%
+  left: 50%
+  transform: translateX(-50%)
+
+  &::after
+    top: 100%
+    left: 50%
+    margin-left: -5px
+    border-color: #333 transparent transparent transparent
+
+.custom-tooltip-container.right .custom-tooltip-text
+  top: 50%
+  left: 125%
+  transform: translateY(-50%)
+
+  &::after
+    top: 50%
+    left: 0
+    margin-left: 0
+    margin-top: -5px
+    border-color: transparent #333 transparent transparent
+    border-width: 5px 5px 5px 0
+
+.custom-tooltip-container.bottom .custom-tooltip-text
+  top: 125%
+  left: 50%
+  transform: translateX(-50%)
+
+  &::after
+    bottom: 100%
+    left: 50%
+    margin-left: -5px
+    border-color: transparent transparent #333 transparent
+
+.custom-tooltip-container.left .custom-tooltip-text
+  top: 50%
+  right: 125%
+  transform: translateY(-50%)
+
+  &::after
+    top: 50%
+    right: 0
+    margin-right: 0
+    margin-top: -5px
+    border-color: transparent transparent transparent #333
+    border-width: 5px 0 5px 5px

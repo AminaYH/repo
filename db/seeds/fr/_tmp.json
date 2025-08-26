@@ -1,0 +1,142 @@
+[
+  {
+    "name": "Industriel et commercial",
+    "geometry_type": "fill",
+    "paint": {
+      "fill-color": "lightgray",
+      "fill-opacity": 0.5
+    },
+    "label_format": "%{toponyme} - %{commune}",
+    "parent_filter": "categorie = 'Industriel et commercial' AND nature <> 'Déchèterie' AND nature <> 'Centrale électrique'",
+    "icon": "",
+    "features": []
+  },
+  {
+    "name": "Santé",
+    "geometry_type": "fill",
+    "paint": {
+      "fill-color": "red"
+    },
+    "label_format": "%{toponyme} - %{commune}",
+    "parent_filter": "categorie = 'Santé'",
+    "icon": "",
+    "features": []
+  },
+  {
+    "name": "Enseignement",
+    "geometry_type": "fill",
+    "paint": {
+      "fill-color": "green"
+    },
+    "label_format": "%{toponyme} - %{commune}",
+    "parent_filter": "categorie = 'Science et enseignement'",
+    "icon": "",
+    "features": []
+  },
+  {
+    "name": "Administratif",
+    "geometry_type": "fill",
+    "paint": {
+      "fill-color": "lightblue",
+      "fill-opacity": 0.5
+    },
+    "label_format": "%{toponyme} - %{commune}",
+    "parent_filter": "categorie = 'Administratif ou militaire' AND nature NOT IN ('Borne','Caserne','Caserne de pompiers','Enceinte militaire','Gendarmerie','Ouvrage militaire','Police','Surveillance maritime')",
+    "icon": "",
+    "features": []
+  },
+  {
+    "name": "Culte",
+    "geometry_type": "fill",
+    "paint": {
+      "fill-color": "brown"
+    },
+    "label_format": "%{toponyme} - %{commune}",
+    "parent_filter": "categorie = 'Religieux'",
+    "icon": "",
+    "features": []
+  },
+  {
+    "name": "Culture et loisirs",
+    "geometry_type": "fill",
+    "paint": {
+      "fill-color": "lightgreen"
+    },
+    "label_format": "%{toponyme} - %{commune}",
+    "parent_filter": "categorie = 'Culture et loisirs'",
+    "icon": "",
+    "features": []
+  },
+  {
+    "name": "Sport",
+    "geometry_type": "fill",
+    "paint": {
+      "fill-color": "pink",
+      "fill-opacity": 0.5
+    },
+    "label_format": "%{toponyme} - %{commune}",
+    "parent_filter": "categorie = 'Sport'",
+    "icon": "",
+    "features": []
+  },
+  {
+    "name": "Centrale électrique",
+    "geometry_type": "fill",
+    "paint": {
+      "fill-color": "lightgrey",
+      "fill-opacity": 0.5
+    },
+    "label_format": "%{toponyme} - %{nat_detail}",
+    "parent_filter": "categorie = 'Industriel et commercial' AND nature = 'Centrale électrique'",
+    "icon": "",
+    "features": []
+  },
+  {
+    "name": "Gestion des déchets",
+    "geometry_type": "fill",
+    "paint": {
+      "fill-color": "brown",
+      "fill-opacity": 0.3
+    },
+    "label_format": "%{toponyme} - %{commune}",
+    "parent_filter": "categorie = 'Industriel et commercial' AND nature = 'Déchèterie'",
+    "icon": "",
+    "features": []
+  },
+  {
+    "name": "Gestion des eaux",
+    "geometry_type": "fill",
+    "paint": {
+      "fill-color": "cyan",
+      "fill-opacity": 0.5
+    },
+    "label_format": "%{toponyme} - %{commune}",
+    "parent_filter": "categorie = 'Gestion des eaux'",
+    "icon": "",
+    "features": []
+  },
+  {
+    "name": "Sécurité / Secours",
+    "geometry_type": "fill",
+    "paint": {
+      "fill-color": "darkblue",
+      "fill-opacity": 0.5
+    },
+    "label_format": "%{toponyme} - %{commune}",
+    "parent_filter": "categorie = 'Administratif ou militaire' AND nature IN ('Caserne de pompiers','Gendarmerie','Police','Surveillance maritime')",
+    "icon": "",
+    "features": []
+  },
+  {
+    "name": "Militaire",
+    "geometry_type": "fill",
+    "paint": {
+      "fill-color": "magenta",
+      "fill-opacity": 0.5
+    },
+    "label_format": "%{toponyme} - %{commune}",
+    "parent_filter": "categorie = 'Administratif ou militaire' AND nature IN ('Caserne','Enceinte militaire','Ouvrage militaire')",
+    "icon": "",
+    "features": []
+  }
+]

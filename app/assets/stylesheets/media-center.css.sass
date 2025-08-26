@@ -1,0 +1,229 @@
+
+.media-center
+  .custom-dropdown
+    position: relative
+    display: inline-block
+
+    .icon-button
+      background: transparent
+      border: none
+      padding: 0
+      cursor: pointer
+      color: #333
+      font-size: 14px
+      line-height: 1
+      transition: color 0.2s ease
+
+      &:hover, &:focus
+        color: #000
+
+    .dropdown-menu
+      position: absolute
+      top: 100%
+      left: 0
+      background: #fff
+      border: 1px solid #ddd
+      border-radius: 4px
+      z-index: 10
+      padding: 5px 2px
+      min-width: 150px
+      display: flex
+      flex-direction: column
+      box-shadow: none
+
+      button,
+      a
+        background: none
+        border: none
+        text-align: left
+        padding: 8px 16px
+        cursor: pointer
+        color: #222
+        font-size: 14px
+        text-decoration: none
+        transition: background-color 0.15s ease
+
+
+
+        &:hover, &:focus
+          background-color: #eaeaea
+          outline: none
+
+      &.open-left
+        left: auto
+        right: 0
+
+    .nested-dropdown
+      position: relative
+
+      .nested-menu
+        position: absolute
+        left: 100%
+        top: 0
+        background: #fff
+        border: 1px solid #ddd
+        border-radius: 4px
+        z-index: 20
+        padding: 9px 9px 9px 9px
+        min-width: 160px
+        box-shadow: none
+
+        &.open-left
+          left: auto
+          right: 100%
+
+  .nested-folder-item
+    display: flex
+    align-items: center
+    cursor: pointer
+    padding: 8px 16px
+    transition: background-color 0.2s ease
+
+    &:hover, &:focus
+      background-color: #f0f0f0
+      outline: none
+
+    .folder-icon
+      margin-right: 12px
+      color: #555
+      font-size: 1rem
+
+    .folder-name
+      font-size: 14px
+      color: #333
+
+  .folder-list
+    display: flex
+    flex-wrap: wrap
+    justify-content: flex-start
+    gap: 0.5rem
+    margin-top: 0.5rem
+
+  .folder-item
+    display: flex
+    flex-direction: column
+    align-items: start
+    justify-content: center
+    flex: 1 1 120px
+    max-width: 180px
+    min-width: 90px
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1)
+    padding: 0.4rem
+    cursor: pointer
+    border: none
+    background-color: #fff
+    transition: color 0.3s ease, transform 0.3s ease
+
+    &.parent-folder
+      background-color: #f8f9fa
+    &.hovered-item
+      background-color: rgba(245, 245, 245, 0.77)
+      box-shadow: none
+      transform: translateY(-4px)
+
+      .folder-content
+        i, span
+          color: rgb(0, 51, 255) !important
+
+  .folder-content
+    display: flex
+    align-items: center
+    gap: 0.4rem
+    padding: 0.3rem
+
+  .fas.fa-folder
+    font-size: 1.3rem
+    margin-left: 0
+
+    &.parent-icon
+      margin-left: 0.8rem
+
+  .folder-name
+    font-weight: normal
+    color: #212529
+    max-width: 100px
+    white-space: nowrap
+    overflow: hidden
+    text-overflow: ellipsis
+    font-size: 0.85rem
+    margin-left: 0.4rem
+
+  .parent-arrow
+    margin-left: 3rem
+    font-size: 1rem
+
+
+
+  @media (max-width: 768px)
+    .folder-item
+      flex-basis: 100px
+      max-width: 140px
+      min-width: 80px
+
+    .folder-name
+      max-width: 80px
+      font-size: 0.8rem
+
+  .breadcrumb-item
+    cursor: pointer
+    color: #000000 !important
+    transition: color 0.3s ease, transform 0.3s ease
+    margin-right: 8px
+
+    &.hovered-item
+      color: #0338ff !important
+      background-color: rgba(245, 245, 245, 0.77)
+      box-shadow: none
+      transform: translateY(-4px)
+
+  .card
+    min-height: 90dvh
+
+  .card-body
+    height: 100%
+    overflow-y: auto
+
+  .loader-container
+    display: flex
+    justify-content: center
+    align-items: center
+    margin: 3rem 0
+    height: 60px
+
+  .loader
+    width: 50px
+    height: 50px
+    border: 5px solid #000000
+    border-top: 5px solid transparent
+    border-radius: 50%
+    animation: spin 1s linear infinite
+
+  .progress
+    position: fixed !important
+    top: 120px
+    right: 50px
+    min-width: 200px
+    padding: 24px 10px  !important
+    background-color: #fff
+    box-shadow: 0 2px 10px rgba(27, 27, 27, 0.2)
+    border-radius: 8px
+    display: flex
+    align-items: center
+    gap: 10px
+    z-index: 1000
+
+  .droppedOver
+    position: absolute
+    top: 8px
+    left: 0
+    width: 100%
+    height: 100%
+    border: 3px solid blue
+    border-radius: 10px
+    background-color: rgba(3, 58, 255, 0.27)
+    z-index: 10
+
+    p
+      color: #fff
+      text-align: center
+      margin-top: 40vh

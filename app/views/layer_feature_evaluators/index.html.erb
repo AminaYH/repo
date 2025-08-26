@@ -1,0 +1,43 @@
+<div class="card card-medium">
+  <div class="card-header">
+    <h2><%= t 'LayerFeatureEvaluators' %></h2>
+  </div>
+  <div class="card-body">
+    <table class="table table-striped">
+      <thead class="thead-dark">
+        <tr>
+          <th>Évaluateur</th>
+          <th>Type</th>
+          <th>Point d'API (POST)</th>
+          <% if policy(LayerFeatureEvaluator).manage_disk_usage? %>
+            <th>Espace disque</th>
+          <% end %>
+          <th scope="col" colspan="4"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @layer_feature_evaluators.sort_by {|e| t(e.type) }.each do |layer_feature_evaluator| %>
+          <tr>
+            <td><%=t layer_feature_evaluator.class.to_s %></td>
+            <td><%=t layer_feature_evaluator.original_type %></td>
+            <td><%=link_to layer_feature_evaluator.result_path || 'N/A' %></td>
+            <% if policy(LayerFeatureEvaluator).manage_disk_usage? %>
+              <td><%=number_to_human_size layer_feature_evaluator.disk_usage %></td>
+            <% end %>
+            <td><%= link_to raw("<i class='fas fa-upload text-success'></i>"), new_forecastable_model_layer_feature_evaluator_result_registering_path(@forecastable_model, layer_feature_evaluator) %></td>
+            <td><%= link_to raw("<i class='fas fa-eye text-info'></i>"), forecastable_model_layer_feature_evaluator_path(@forecastable_model, layer_feature_evaluator) , title: "Afficher" %></td>
+            <td><%= link_to raw("<i class='fas fa-edit text-warning'></i>"), edit_forecastable_model_layer_feature_evaluator_path(@forecastable_model, layer_feature_evaluator) , title: "Éditer" %></td>
+            <td><%= button_to raw("<i class='fas fa-trash text-danger'></i>"), forecastable_model_layer_feature_evaluator_path(@forecastable_model, layer_feature_evaluator), method: :delete, form: { data: { turbo_confirm: t("Are_you_sure"), cancel: t("Cancel"), commit: t("Confirm"), title: t("Confirmation_request") } }, class: 'icon-button' , title: "Supprimer" %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    <div class="row">
+      <div class="col-sm-9"></div>
+      <div class="col-sm-3 text-right">
+        <%= button_to( t('purge_old_results'), purge_forecastable_model_path(@forecastable_model),class:"btn btn-warning pull-left", method: 'put') if policy(LayerFeatureEvaluator).manage_disk_usage? %>
+        <%= link_to t('create'), new_forecastable_model_layer_feature_evaluator_path(@forecastable_model),class:"btn btn-primary" %>
+      </div>
+    </div>
+  </div>
+</div>

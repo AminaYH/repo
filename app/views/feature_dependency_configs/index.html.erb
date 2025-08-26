@@ -1,0 +1,28 @@
+<% content_for :tab_content do %>
+  <table class="table table-striped">
+    <thead class="thead-dark">
+      <tr>
+        <th><%= FeatureDependencyConfig.human_attribute_name :layer %></th>
+        <th><%= FeatureDependencyConfig.human_attribute_name :dependency %></th>
+        <th scope="col" colspan="3"></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @feature_dependency_configs.each do |feature_dependency_config| %>
+        <tr>
+          <td><%= feature_dependency_config.layer %></td>
+          <td><%= feature_dependency_config.dependency %></td>
+          <td><%= link_to raw("<i class='fas fa-eye text-info'></i>"), [@layer, feature_dependency_config] , title: "Afficher" %></td>
+          <td><%= link_to raw("<i class='fas fa-edit text-warning'></i>"), edit_layer_feature_dependency_config_path(@layer, feature_dependency_config) , title: "Éditer" %></td>
+          <td><%= button_to raw("<i class='fas fa-trash text-danger'></i>"), [@layer, feature_dependency_config], method: :delete, form: { data: { turbo_confirm: t("Are_you_sure"), cancel: t("Cancel"), commit: t("Confirm"), title: t("Confirmation_request") } }, class: 'icon-button' , title: "Supprimer" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <div class="row">
+    <div class="col-sm-9"></div>
+    <div class="col-sm-3 text-right">
+      <%= link_to t('create'), new_layer_feature_dependency_config_path(@layer), class:"btn btn-primary" %>
+    </div>
+  </div>
+<% end %>

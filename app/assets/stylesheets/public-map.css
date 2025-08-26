@@ -1,0 +1,136 @@
+.table {
+  width: 100%;
+  margin-bottom: 1rem;
+  color: #212529;
+  line-height: 20px;
+}
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+.feature-details.feature-details-small,
+.feature-details.feature-details-small table {
+  font-size: 11px;
+  width: 220px;
+  letter-spacing: -0.02em;
+  box-sizing: border-box;
+}
+.feature-details.feature-details-small h4 {
+  margin: 0;
+  margin-bottom: 6px;
+  margin-left: 5%;
+  font-size: 1.1rem;
+  line-height: 19px;
+  font-weight: 400;
+}
+.feature-details.feature-details-small .feature-img img {
+  max-width: 80%;
+  margin: auto;
+  display: block;
+}
+
+.feature-details.feature-details-small .table-features {
+  margin: 4px 5%;
+  width: 91%;
+}
+
+.badge {
+  box-sizing: border-box;
+  display: inline-block;
+  padding: 0.25em 0.4em;
+  font-size: 75%;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+  border-radius: 0.25rem;
+  -webkit-transition:
+    color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out,
+    -webkit-box-shadow 0.15s ease-in-out;
+  transition:
+    color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out,
+    -webkit-box-shadow 0.15s ease-in-out;
+  transition:
+    color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out,
+    box-shadow 0.15s ease-in-out;
+  transition:
+    color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out,
+    box-shadow 0.15s ease-in-out,
+    -webkit-box-shadow 0.15s ease-in-out;
+}
+.badge-pill {
+  padding-right: 0.6em;
+  padding-left: 0.6em;
+  border-radius: 10rem;
+}
+.feature-details.feature-details-small .table-features .badge.badge-pill {
+  color: black;
+  width: 42px;
+  vertical-align: text-top;
+}
+.feature-details.feature-details-small .table-features .badge.badge-pill.opened {
+  background-color: rgb(0, 200, 0);
+}
+.feature-details.feature-details-small .table-features .badge.badge-pill.closed {
+  background-color: rgb(255, 100, 100);
+}
+.feature-details.feature-details-small .table-features th {
+  font-weight: 400;
+  text-align: left;
+}
+.feature-details.feature-details-small .table-features td,
+.feature-details.feature-details-small .table-features th {
+  padding: 0;
+  border: none;
+  vertical-align: top;
+  border: none;
+}
+.feature-details.feature-details-small .table-features tr.has-weather td,
+.feature-details.feature-details-small .table-features tr.has-weather th {
+  vertical-align: middle;
+  width: unset;
+}
+.feature-details.feature-details-small .table-features .weather {
+  height: 26px;
+  display: inline-block;
+}
+.feature-details.feature-details-small .table-features .weather img {
+  max-height: 32px;
+  display: inline-block;
+  margin-top: -2px;
+  margin-right: -10px;
+  margin-left: 0px;
+  vertical-align: middle;
+}
+.feature-details.feature-details-small .table-features .weather .text {
+  line-height: 9px;
+  font-size: 10px;
+  display: inline-block;
+  margin: 0 8px;
+  vertical-align: middle;
+}
+.feature-details.feature-details-small .table-features .weather .text .line {
+  display: block;
+}
+
+.feature-details.feature-details-small .table-features .weather .text .line.temperature {
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  margin-bottom: 0px;
+}
+.feature-details.feature-details-small .table-features .weather .text .line.rain b {
+  font-size: 8px;
+  font-style: normal;
+  margin-left: -2px;
+  line-height: 12px;
+}

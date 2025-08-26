@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "SLD rules",
+  "description": "Layer style schema to be converted into Geoserver SLD style",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Rule name"
+      },
+      "filters": {
+        "type": "array",
+        "description": "Filter rules",
+        "required": ["sql", "propertyName", "propertyValue", "color"],
+        "items": {
+          "type": "object",
+          "properties": {
+            "sql": {
+              "type": "string",
+              "description": "SQL query to generate property value"
+            },
+            "propertyName": {
+              "type": "string",
+              "description": "Property name"
+            },
+            "propertyValue": {
+              "type": ["string", "number", "boolean"],
+              "description": "Property value"
+            }
+          }
+        }
+      },
+      "color": {
+        "type": "object",
+        "description": "Feature color",
+        "properties": {
+          "stroke": {
+            "type": "string",
+            "description": "Stroke color"
+          },
+          "fill": {
+            "type": "string",
+            "description": "Fill color"
+          },
+          "color": {
+            "type": "string",
+            "description": "Color"
+          }
+        }
+      },
+      "icon": {
+        "type": ["string", "object"],
+        "description": "Icon name"
+      }
+    },
+    "required": ["name"]
+  },
+  "minItems": 0
+}

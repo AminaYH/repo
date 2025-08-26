@@ -1,0 +1,80 @@
+<div class="card card-medium">
+  <div class="card-header">
+    <h2><%= t 'ResultRegisterings' %> - <%=t @layer_feature_evaluator.class.to_s %> (<%= @forecastable_model.name %>)</h2>
+  </div>
+  <div class="card-body">
+    <table class="table table-striped">
+      <thead class="thead-dark">
+        <tr>
+          <th>#</th>
+          <th>Bulletin</th>
+          <th>Alternative</th>
+          <th>Réception</th>
+          <th>Début de traitement</th>
+          <th>Fin de traitement</th>
+          <th>Durée du traitement</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% result_registerings.includes([:forecast_bulletin, result_data_attachment: :blob]).order([id: :desc]).each do |registering| %>
+          <tr class="<%= registering.obsolete? ? 'text-muted font-italic' : '' %>"
+          title="<%= registering.obsolete? ? 'Enregistrement obsolète' : '' %>">
+            <td>
+              <%= link_to registering.id, registering %>
+              <% if registering.obsolete? %>
+                <i class="ml-1 fas fa-ban"></i>
+              <% end %>
+            </td>
+            <td><%= link_to registering.forecast_bulletin.name, registering.forecast_bulletin %></td>
+            <td><%= link_to registering.forecast_bulletin.forecast_alternative.name, registering.forecast_bulletin %></td>
+            <td><%=l registering.created_at, format: :tech %></td>
+            <td><%=registering.started_at && l(registering.started_at, format: :tech) %></td>
+            <td><%=registering.completed_at && l(registering.completed_at, format: :tech) %></td>
+            <td><%=registering.elapsed_time && ActiveSupport::Duration.build(registering.elapsed_time).inspect %></td>
+            <td>
+              <% log_path = forecastable_model_layer_feature_evaluator_result_registering_path(@forecastable_model, @layer_feature_evaluator, registering) %>
+              <%= raw(
+              case registering.status
+              when 'pending' then link_to %(<span id="result_registering_status_#{registering.id}"><span class="text-warning"><i title="Registering queued" class="fas fa-clock-o"></i> En attente</span></span>).html_safe, log_path
+              when 'completed' then link_to '<span class="text-success"><i title="Registering completed" class="fas fa-check"></i> Terminé</span>'.html_safe, log_path
+              when 'completed_with_errors' then 
+                link_to %(
+                  <span class="text-warning">
+                    <i title="Registering completed with errors" class="fas fa-exclamation-triangle"></i> 
+                    Terminé
+                  </span>
+                  <span class="badge badge-warning badge-pill text-white mx-2" title="#{registering.logs.errors.count} erreurs"=>#{registering.logs.errors.count}</span>
+                  
+                  ).html_safe, log_path
+                
+              when 'failed' then link_to '<span class="text-danger"><i title="Registering failed" class="fas fa-times"></i> Echoué</span>'.html_safe, log_path
+              when 'processing' then link_to %(<span id="result_registering_status_#{registering.id}"><span class="text-info"><i title="Registering processing" class="fas fa-spinner fa-pulse fa-cog"></i> En cours </span></span>).html_safe, log_path
+              end)
+            %>
+            </td>
+            <td>
+              <%= link_to raw("<i class='fas fa-download text-primary mx-2'></i>"), rails_blob_path(registering.result_data, disposition: 'preview') if registering.result_data.attached? %>
+              <%= link_to raw("<i class='fas fa-trash text-danger mx-2'></i>"), forecastable_model_layer_feature_evaluator_result_registering_path(@forecastable_model, @layer_feature_evaluator, registering), method: :delete, data: { confirm: t("Are_you_sure") } %></td>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <div class="row">
+    <div class="col-sm-9">
+      <%= page_entries_info result_registerings %><br />
+      <%= paginate result_registerings %>
+    </div>
+    <div class="col-sm-3 text-right">
+      <%= link_to t('add'), new_forecastable_model_layer_feature_evaluator_result_registering_path(@forecastable_model, @layer_feature_evaluator), class:"btn btn-primary" %>
+    </div>
+  </div>
+</div>
+</div>
+<%= javascript_tag do %>
+  document.addEventListener("turbo:load", function() {
+  Keyros.observeResultProcessingChannel()
+  });
+<% end %>

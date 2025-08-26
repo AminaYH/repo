@@ -1,0 +1,37 @@
+services:
+  - docker:24.0.5-dind
+
+".build_target":
+  before_script:
+    - apk add git
+    - docker login -u gitlab-ci-token -p ${CI_JOB_TOKEN} ${CI_REGISTRY}
+    - echo docker build
+      --cache-from ${CI_REGISTRY_IMAGE}/ci:${IMAGE_TAG}
+      --cache-from ${CACHE_FROM}
+      --tag ${CI_REGISTRY_IMAGE}/ci:${IMAGE_TAG}
+      --target ${BUILD_TARGET}
+      --file ./Dockerfile
+      --build-arg BUILDKIT_INLINE_CACHE=1
+      --build-arg RAILS_MASTER_KEY=${RAILS_MASTER_KEY}
+      --build-arg PROJECTIONS_VERSION=${PROJECTIONS_VERSION}
+      --build-arg PROJECTIONS_BUILD_VERSION=${CI_COMMIT_REF_NAME}
+      --build-arg PROJECTIONS_BUILD_DATE=$(date -u +"%Y-%m-%d")
+      --build-arg PROJECTIONS_BUILD_REVISION=${CI_COMMIT_SHORT_SHA}
+      "."
+  script:
+    - docker build
+      --cache-from ${CI_REGISTRY_IMAGE}/ci:${IMAGE_TAG}
+      --cache-from ${CACHE_FROM}
+      --tag ${CI_REGISTRY_IMAGE}/ci:${IMAGE_TAG}
+      --target ${BUILD_TARGET}
+      --file ./Dockerfile
+      --build-arg BUILDKIT_INLINE_CACHE=1
+      --build-arg RAILS_MASTER_KEY=${RAILS_MASTER_KEY}
+      --build-arg PROJECTIONS_VERSION=${PROJECTIONS_VERSION}
+      --build-arg PROJECTIONS_BUILD_VERSION=${CI_COMMIT_REF_NAME}
+      --build-arg PROJECTIONS_BUILD_DATE=$(date -u +"%Y-%m-%d")
+      --build-arg PROJECTIONS_BUILD_REVISION=${CI_COMMIT_SHORT_SHA}
+      "."
+  after_script:
+    - if [[ -n "${CI_MERGE_REQUEST_TARGET_BRANCH_NAME}" ]]; then docker tag ${CI_REGISTRY_IMAGE}/ci:${IMAGE_TAG} ${CI_REGISTRY_IMAGE}/ci:${IMAGE_TAG}-cache; fi
+    - docker push ${CI_REGISTRY_IMAGE}/ci --all-tags

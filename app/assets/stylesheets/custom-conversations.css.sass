@@ -1,0 +1,53 @@
+.custom-conversations-container
+  width: 100%
+  display: flex
+  flex-direction: column
+  flex: 1
+  overflow: hidden
+
+.custom-conversations-panels
+  display: flex
+  flex: 1
+  overflow: hidden
+  width: 200%
+  transform: translateX(0%)
+  transition: transform 0.3s ease-in-out
+
+  &.show-second-panel
+    transform: translateX(-50%)
+
+.custom-conversations-panel
+  width: 50%
+  display: flex
+  flex-direction: column
+  flex: 1
+  align-items: flex-start
+
+.custom-conversations-panel-conversation-header
+  display: flex
+  flex-direction: row
+  align-items: center
+  margin: 1rem 1rem 1rem 0
+
+.custom-conversations-panel-conversation-title-container
+  margin-bottom: 4px
+  margin-right: 10px
+
+.custom-conversations-panel-conversation-title
+  font-weight: bold
+  font-size: 14px
+  line-height: 1rem
+  margin-right: 4px
+
+.custom-conversations-panel-conversation-title-visibility
+  font-weight: semi-bold
+  font-size: 14px
+  font-color: #888
+  font-style: italic
+
+.custom-conversations-panel-conversation-back-button
+  background: none
+  border: none
+  font-size: 12px
+  cursor: pointer
+  color: #212529

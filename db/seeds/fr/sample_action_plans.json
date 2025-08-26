@@ -1,0 +1,1353 @@
+{
+    "Santé": {
+        "name": "Évacuation de l'établissement",
+        "comment": "Évacuation de l'établissement en cas d'urgence",
+        "implementation_time": "PT1H",
+        "validity_time": "P1D",
+        "actions": [
+            {
+                "title": "Alerter le personnel",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "sms",
+                    "message": "Évacuation immédiate de l'hôpital. Veuillez suivre les instructions du personnel de sécurité."
+                },
+                "crisis_cells": [
+                    "Commandement de crise",
+                    "Communication"
+                ]
+            },
+            {
+                "title": "Mobiliser les équipes de sécurité",
+                "action_type": "staff",
+                "specifications": {
+                    "skills": "Sécurité",
+                    "count": 10,
+                    "timeInvolved": "2h"
+                },
+                "crisis_cells": [
+                    "Sécurité"
+                ]
+            },
+            {
+                "title": "Identifier les lieux de refuge",
+                "action_type": "refuge",
+                "specifications": {
+                    "location": "Gymnase municipal",
+                    "timeEfficient": "PT4H",
+                    "seasonFromDoy": 1,
+                    "seasonToDoy": 365,
+                    "capacity": 500,
+                    "hazardLimitation": 0,
+                    "comment": "Lieu de refuge pour les patients et le personnel"
+                },
+                "crisis_cells": [
+                    "Hébergement"
+                ]
+            },
+            {
+                "title": "Transmettre les documents importants",
+                "action_type": "document",
+                "specifications": {
+                    "docCaption": "Dossiers médicaux",
+                    "document": "dossiers_medicaux.pdf"
+                },
+                "crisis_cells": [
+                    "Technique"
+                ]
+            },
+            {
+                "title": "Obtenir les autorisations nécessaires",
+                "action_type": "authorization",
+                "specifications": {
+                    "contact": "Mairie de la ville"
+                },
+                "crisis_cells": [
+                    "Commandement de crise"
+                ]
+            }
+        ]
+    },
+    "Postes de transformation": {
+        "name": "Sécurisation des postes de transformation électriques",
+        "comment": "Plan d'action pour sécuriser les postes de transformation électriques en cas d'urgence",
+        "implementation_time": "PT30M",
+        "validity_time": "P1D",
+        "actions": [
+            {
+                "title": "Vérification des postes de transformation",
+                "action_type": "staff",
+                "specifications": {
+                    "skills": "Électricien",
+                    "count": 2,
+                    "timeInvolved": "2h"
+                },
+                "crisis_cells": [
+                    "Technique"
+                ]
+            },
+            {
+                "title": "Mise en sécurité des postes de transformation",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement de sécurité",
+                    "count": 5
+                },
+                "crisis_cells": [
+                    "Sécurité",
+                    "Technique"
+                ]
+            },
+            {
+                "title": "Surveillance des postes de transformation",
+                "action_type": "staff",
+                "specifications": {
+                    "skills": "Surveillance",
+                    "count": 1,
+                    "timeInvolved": "8h"
+                },
+                "crisis_cells": [
+                    "Sécurité"
+                ]
+            },
+            {
+                "title": "Notification des autorités compétentes",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "email",
+                    "message": "Notification de l'état des postes de transformation électriques"
+                },
+                "crisis_cells": [
+                    "Commandement de crise",
+                    "Communication"
+                ]
+            },
+            {
+                "title": "Mise à jour des plans de maintenance",
+                "action_type": "document",
+                "specifications": {
+                    "docCaption": "Plans de maintenance mis à jour",
+                    "document": "plans_maintenance.pdf"
+                },
+                "crisis_cells": [
+                    "Technique"
+                ]
+            }
+        ]
+    },
+    "Bâti routier": {
+        "name": "Évaluation et sécurisation du bâti routier",
+        "comment": "Plan d'action pour évaluer et sécuriser le bâti routier en cas d'urgence",
+        "implementation_time": "PT1H",
+        "validity_time": "P1D",
+        "actions": [
+            {
+                "title": "Inspection des infrastructures routières",
+                "action_type": "staff",
+                "specifications": {
+                    "skills": "Ingénieur routier",
+                    "count": 2,
+                    "timeInvolved": "4h"
+                },
+                "crisis_cells": [
+                    "Technique"
+                ]
+            },
+            {
+                "title": "Évaluation de l'état des routes",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement d'inspection",
+                    "count": 1
+                },
+                "crisis_cells": [
+                    "Technique"
+                ]
+            },
+            {
+                "title": "Mise en place de mesures de sécurité routière",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement de sécurité routière",
+                    "count": 5
+                },
+                "crisis_cells": [
+                    "Sécurité"
+                ]
+            },
+            {
+                "title": "Coordination avec les autorités routières",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "téléphone",
+                    "message": "Coordination avec les autorités routières"
+                },
+                "crisis_cells": [
+                    "Commandement de crise"
+                ]
+            },
+            {
+                "title": "Mise à jour des plans de maintenance",
+                "action_type": "document",
+                "specifications": {
+                    "docCaption": "Plans de maintenance mis à jour",
+                    "document": "plans_maintenance.pdf"
+                },
+                "crisis_cells": [
+                    "Technique"
+                ]
+            }
+        ]
+    },
+    "Bâti ferroviaire": {
+        "name": "Évaluation et sécurisation du bâti ferroviaire",
+        "comment": "Plan d'action pour évaluer et sécuriser le bâti ferroviaire en cas d'urgence",
+        "implementation_time": "PT1H30M",
+        "validity_time": "P1D",
+        "actions": [
+            {
+                "title": "Inspection des infrastructures ferroviaires",
+                "action_type": "staff",
+                "specifications": {
+                    "skills": "Ingénieur ferroviaire",
+                    "count": 3,
+                    "timeInvolved": "6h"
+                },
+                "crisis_cells": [
+                    "Technique"
+                ]
+            },
+            {
+                "title": "Évaluation de l'état des voies ferrées",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement d'inspection ferroviaire",
+                    "count": 2
+                },
+                "crisis_cells": [
+                    "Technique"
+                ]
+            },
+            {
+                "title": "Mise en place de mesures de sécurité ferroviaire",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement de sécurité ferroviaire",
+                    "count": 4
+                },
+                "crisis_cells": [
+                    "Sécurité"
+                ]
+            },
+            {
+                "title": "Coordination avec les autorités ferroviaires",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "téléphone",
+                    "message": "Coordination avec les autorités ferroviaires"
+                },
+                "crisis_cells": [
+                    "Commandement de crise"
+                ]
+            },
+            {
+                "title": "Mise à jour des plans de maintenance",
+                "action_type": "document",
+                "specifications": {
+                    "docCaption": "Plans de maintenance mis à jour",
+                    "document": "plans_maintenance.pdf"
+                },
+                "crisis_cells": [
+                    "Technique"
+                ]
+            },
+            {
+                "title": "Notification des perturbations du trafic",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "email",
+                    "message": "Notification des perturbations du trafic"
+                },
+                "crisis_cells": [
+                    "Communication"
+                ]
+            }
+        ]
+    },
+    "Aérien": {
+        "name": "Gestion de crise aérienne",
+        "comment": "Plan d'action pour gérer une crise aérienne",
+        "implementation_time": "PT30M",
+        "validity_time": "P1D",
+        "actions": [
+            {
+                "title": "Activation du centre de crise aérienne",
+                "action_type": "staff",
+                "specifications": {
+                    "skills": "Équipe de gestion de crise aérienne",
+                    "count": 5,
+                    "timeInvolved": "2h"
+                },
+                "crisis_cells": [
+                    "Commandement de crise"
+                ]
+            },
+            {
+                "title": "Coordination avec les autorités aériennes",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "téléphone",
+                    "message": "Coordination avec les autorités aériennes"
+                },
+                "crisis_cells": [
+                    "Commandement de crise"
+                ]
+            },
+            {
+                "title": "Évaluation de la situation aérienne",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement de surveillance aérienne",
+                    "count": 2
+                },
+                "crisis_cells": [
+                    "Technique"
+                ]
+            },
+            {
+                "title": "Mise en place de mesures de sécurité aérienne",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement de sécurité aérienne",
+                    "count": 3
+                },
+                "crisis_cells": [
+                    "Sécurité"
+                ]
+            },
+            {
+                "title": "Notification des perturbations du trafic aérien",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "email",
+                    "message": "Notification des perturbations du trafic aérien"
+                },
+                "crisis_cells": [
+                    "Communication"
+                ]
+            },
+            {
+                "title": "Mise à jour des plans de gestion de crise aérienne",
+                "action_type": "document",
+                "specifications": {
+                    "docCaption": "Plans de gestion de crise aérienne mis à jour",
+                    "document": "plans_gestion_crise_aérienne.pdf"
+                },
+                "crisis_cells": [
+                    "Technique"
+                ]
+            }
+        ]
+    },
+    "Fluvial et maritime": {
+        "name": "Gestion de crise fluviale et maritime",
+        "comment": "Plan d'action pour gérer une crise fluviale et maritime",
+        "implementation_time": "PT1H",
+        "validity_time": "P1D",
+        "actions": [
+            {
+                "title": "Coordination avec les autorités fluviales et maritimes",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "téléphone",
+                    "message": "Coordination avec les autorités fluviales et maritimes"
+                },
+                "crisis_cells": [
+                    "Commandement de crise"
+                ]
+            },
+            {
+                "title": "Évaluation de la situation fluviale et maritime",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement de surveillance fluviale et maritime",
+                    "count": 3
+                },
+                "crisis_cells": [
+                    "Technique"
+                ]
+            },
+            {
+                "title": "Mise en place de mesures de sécurité fluviale et maritime",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement de sécurité fluviale et maritime",
+                    "count": 4
+                },
+                "crisis_cells": [
+                    "Sécurité"
+                ]
+            },
+            {
+                "title": "Notification des perturbations du trafic fluvial et maritime",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "email",
+                    "message": "Notification des perturbations du trafic fluvial et maritime"
+                },
+                "crisis_cells": [
+                    "Communication"
+                ]
+            },
+            {
+                "title": "Mise à jour des plans de gestion de crise fluviale et maritime",
+                "action_type": "document",
+                "specifications": {
+                    "docCaption": "Plans de gestion de crise fluviale et maritime mis à jour",
+                    "document": "plans_gestion_crise_fluviale_maritime.pdf"
+                },
+                "crisis_cells": [
+                    "Technique"
+                ]
+            },
+            {
+                "title": "Déploiement de moyens de secours",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Moyens de secours fluviaux et maritimes",
+                    "count": 2
+                },
+                "crisis_cells": [
+                    "Sécurité"
+                ]
+            }
+        ]
+    },
+    "Sécurité / Secours": {
+        "name": "Plan d'urgence pour la sécurité et les secours",
+        "comment": "Plan d'action pour gérer une situation d'urgence nécessitant des mesures de sécurité et de secours",
+        "implementation_time": "PT30M",
+        "validity_time": "P1D",
+        "actions": [
+            {
+                "title": "Déploiement des équipes de secours",
+                "action_type": "staff",
+                "specifications": {
+                    "skills": "Secours",
+                    "count": 2,
+                    "timeInvolved": "1h"
+                },
+                "crisis_cells": [
+                    "Sécurité"
+                ]
+            },
+            {
+                "title": "Mise en place de mesures de sécurité",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement de sécurité",
+                    "count": 4
+                },
+                "crisis_cells": [
+                    "Sécurité"
+                ]
+            },
+            {
+                "title": "Coordination avec les autorités compétentes",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "téléphone",
+                    "message": "Coordination avec les autorités compétentes"
+                },
+                "crisis_cells": [
+                    "Commandement de crise"
+                ]
+            },
+            {
+                "title": "Notification des personnes concernées",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "email",
+                    "message": "Notification des personnes concernées"
+                },
+                "crisis_cells": [
+                    "Communication"
+                ]
+            },
+            {
+                "title": "Mise à jour des plans d'urgence",
+                "action_type": "document",
+                "specifications": {
+                    "docCaption": "Plans d'urgence mis à jour",
+                    "document": "plans_urgence.pdf"
+                },
+                "crisis_cells": [
+                    "Technique"
+                ]
+            },
+            {
+                "title": "Évaluation de la situation",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement d'évaluation",
+                    "count": 2
+                },
+                "crisis_cells": [
+                    "Technique"
+                ]
+            }
+        ]
+    },
+    "Administratif & militaire": {
+        "name": "Plan d'action administratif et militaire",
+        "comment": "Plan d'action pour gérer une situation nécessitant des mesures administratives et militaires",
+        "implementation_time": "PT1H",
+        "validity_time": "P1D",
+        "actions": [
+            {
+                "title": "Déploiement des unités militaires",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Unités militaires",
+                    "count": 2
+                },
+                "crisis_cells": [
+                    "Militaire"
+                ]
+            },
+            {
+                "title": "Mise en place de mesures administratives",
+                "action_type": "document",
+                "specifications": {
+                    "docCaption": "Mesures administratives",
+                    "document": "mesures_administratives.pdf"
+                },
+                "crisis_cells": [
+                    "Administratif"
+                ]
+            },
+            {
+                "title": "Coordination avec les autorités civiles et militaires",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "téléphone",
+                    "message": "Coordination avec les autorités civiles et militaires"
+                },
+                "crisis_cells": [
+                    "Commandement de crise"
+                ]
+            },
+            {
+                "title": "Notification des personnes concernées",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "email",
+                    "message": "Notification des personnes concernées"
+                },
+                "crisis_cells": [
+                    "Communication"
+                ]
+            },
+            {
+                "title": "Mise à jour des plans d'urgence",
+                "action_type": "document",
+                "specifications": {
+                    "docCaption": "Plans d'urgence mis à jour",
+                    "document": "plans_urgence.pdf"
+                },
+                "crisis_cells": [
+                    "Administratif"
+                ]
+            },
+            {
+                "title": "Évaluation de la situation",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement d'évaluation",
+                    "count": 1
+                },
+                "crisis_cells": [
+                    "Militaire"
+                ]
+            }
+        ]
+    },
+    "Enseignement / sciences": {
+        "name": "Gestion de crise dans l'enseignement et les sciences",
+        "comment": "Plan d'action pour gérer une situation de crise dans l'enseignement et les sciences",
+        "implementation_time": "PT2H",
+        "validity_time": "P1D",
+        "actions": [
+            {
+                "title": "Évaluation de la situation",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement d'évaluation",
+                    "count": 2
+                },
+                "crisis_cells": [
+                    "Technique"
+                ]
+            },
+            {
+                "title": "Mise en place de mesures de sécurité pour les étudiants et le personnel",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement de sécurité",
+                    "count": 3
+                },
+                "crisis_cells": [
+                    "Sécurité"
+                ]
+            },
+            {
+                "title": "Coordination avec les autorités académiques et les partenaires",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "téléphone",
+                    "message": "Coordination avec les autorités académiques et les partenaires"
+                },
+                "crisis_cells": [
+                    "Commandement de crise"
+                ]
+            },
+            {
+                "title": "Notification des étudiants et du personnel",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "email",
+                    "message": "Notification des étudiants et du personnel"
+                },
+                "crisis_cells": [
+                    "Communication"
+                ]
+            },
+            {
+                "title": "Mise à jour des plans de gestion de crise",
+                "action_type": "document",
+                "specifications": {
+                    "docCaption": "Plans de gestion de crise mis à jour",
+                    "document": "plans_gestion_crise.pdf"
+                },
+                "crisis_cells": [
+                    "Anticipation"
+                ]
+            },
+            {
+                "title": "Organisation de cours et d'activités alternatives",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Ressources pédagogiques",
+                    "count": 1
+                },
+                "crisis_cells": [
+                    "Technique"
+                ]
+            }
+        ]
+    },
+    "Sport": {
+        "name": "Gestion de crise dans le sport",
+        "comment": "Plan d'action pour gérer une situation de crise dans le sport",
+        "implementation_time": "PT1H",
+        "validity_time": "P1D",
+        "actions": [
+            {
+                "title": "Évaluation de la situation",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement d'évaluation",
+                    "count": 1
+                },
+                "crisis_cells": [
+                    "Technique"
+                ]
+            },
+            {
+                "title": "Mise en place de mesures de sécurité pour les athlètes et les spectateurs",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement de sécurité",
+                    "count": 2
+                },
+                "crisis_cells": [
+                    "Sécurité"
+                ]
+            },
+            {
+                "title": "Coordination avec les organisateurs de l'événement et les autorités",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "téléphone",
+                    "message": "Coordination avec les organisateurs de l'événement et les autorités"
+                },
+                "crisis_cells": [
+                    "Commandement de crise"
+                ]
+            },
+            {
+                "title": "Notification des athlètes, des entraîneurs et des spectateurs",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "email",
+                    "message": "Notification des athlètes, des entraîneurs et des spectateurs"
+                },
+                "crisis_cells": [
+                    "Communication"
+                ]
+            },
+            {
+                "title": "Mise à jour des plans de gestion de crise",
+                "action_type": "document",
+                "specifications": {
+                    "docCaption": "Plans de gestion de crise mis à jour",
+                    "document": "plans_gestion_crise.pdf"
+                },
+                "crisis_cells": [
+                    "Anticipation"
+                ]
+            },
+            {
+                "title": "Organisation de mesures d'urgence pour les athlètes",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement médical",
+                    "count": 1
+                },
+                "crisis_cells": [
+                    "Sécurité"
+                ]
+            }
+        ]
+    },
+    "Culture, loisirs, tourisme": {
+        "name": "Gestion de crise dans le domaine culturel, des loisirs et du tourisme",
+        "comment": "Plan d'action pour gérer une situation de crise dans le domaine culturel, des loisirs et du tourisme",
+        "implementation_time": "PT2H",
+        "validity_time": "P1D",
+        "actions": [
+            {
+                "title": "Évaluation de la situation",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement d'évaluation",
+                    "count": 2
+                },
+                "crisis_cells": [
+                    "Technique"
+                ]
+            },
+            {
+                "title": "Mise en place de mesures de sécurité pour les visiteurs et les employés",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement de sécurité",
+                    "count": 3
+                },
+                "crisis_cells": [
+                    "Sécurité"
+                ]
+            },
+            {
+                "title": "Coordination avec les autorités et les partenaires",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "téléphone",
+                    "message": "Coordination avec les autorités et les partenaires"
+                },
+                "crisis_cells": [
+                    "Commandement de crise"
+                ]
+            },
+            {
+                "title": "Notification des visiteurs et des employés",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "email",
+                    "message": "Notification des visiteurs et des employés"
+                },
+                "crisis_cells": [
+                    "Communication"
+                ]
+            },
+            {
+                "title": "Mise à jour des plans de gestion de crise",
+                "action_type": "document",
+                "specifications": {
+                    "docCaption": "Plans de gestion de crise mis à jour",
+                    "document": "plans_gestion_crise.pdf"
+                },
+                "crisis_cells": [
+                    "Anticipation"
+                ]
+            },
+            {
+                "title": "Organisation de mesures d'urgence pour les visiteurs",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement d'urgence",
+                    "count": 1
+                },
+                "crisis_cells": [
+                    "Sécurité"
+                ]
+            },
+            {
+                "title": "Gestion de l'hébergement des personnes évacuées",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Hébergement d'urgence",
+                    "count": 1
+                },
+                "crisis_cells": [
+                    "Hébergement"
+                ]
+            }
+        ]
+    },
+    "Centrale électrique": {
+        "name": "Sécurisation de la centrale électrique",
+        "comment": "Plan d'action pour gérer une situation de crise dans une centrale électrique",
+        "implementation_time": "PT1H",
+        "validity_time": "P1D",
+        "actions": [
+            {
+                "title": "Évaluation de la situation",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement de diagnostic",
+                    "count": 2
+                },
+                "crisis_cells": [
+                    "Technique"
+                ]
+            },
+            {
+                "title": "Mise en place de mesures de sécurité pour les employés et les installations",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement de sécurité",
+                    "count": 3
+                },
+                "crisis_cells": [
+                    "Sécurité"
+                ]
+            },
+            {
+                "title": "Coordination avec les autorités et les opérateurs du réseau",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "téléphone",
+                    "message": "Coordination avec les autorités et les opérateurs du réseau"
+                },
+                "crisis_cells": [
+                    "Commandement de crise"
+                ]
+            },
+            {
+                "title": "Notification des employés et des parties prenantes",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "email",
+                    "message": "Notification des employés et des parties prenantes"
+                },
+                "crisis_cells": [
+                    "Communication"
+                ]
+            },
+            {
+                "title": "Mise en œuvre de mesures de réparation et de maintenance",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement de réparation",
+                    "count": 2
+                },
+                "crisis_cells": [
+                    "Technique"
+                ]
+            },
+            {
+                "title": "Gestion de la communication avec les médias et le public",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "communiqué de presse",
+                    "message": "Gestion de la communication avec les médias et le public"
+                },
+                "crisis_cells": [
+                    "Communication"
+                ]
+            }
+        ]
+    },
+    "Culte": {
+        "name": "Gestion de crise dans un lieu de culte",
+        "comment": "Plan d'action pour gérer une situation de crise dans un lieu de culte",
+        "implementation_time": "PT2H",
+        "validity_time": "P1D",
+        "actions": [
+            {
+                "title": "Évaluation de la situation",
+                "action_type": "staff",
+                "specifications": {
+                    "skills": "Sécurité",
+                    "count": 2,
+                    "timeInvolved": "1h"
+                },
+                "crisis_cells": [
+                    "Sécurité"
+                ]
+            },
+            {
+                "title": "Mise en place de mesures de sécurité pour les fidèles et les installations",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement de sécurité",
+                    "count": 3
+                },
+                "crisis_cells": [
+                    "Sécurité"
+                ]
+            },
+            {
+                "title": "Coordination avec les autorités et les responsables du culte",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "téléphone",
+                    "message": "Coordination avec les autorités et les responsables du culte"
+                },
+                "crisis_cells": [
+                    "Commandement de crise"
+                ]
+            },
+            {
+                "title": "Notification des fidèles et des responsables du culte",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "email ou SMS",
+                    "message": "Notification des fidèles et des responsables du culte"
+                },
+                "crisis_cells": [
+                    "Communication"
+                ]
+            },
+            {
+                "title": "Mise en place de mesures d'urgence pour les fidèles",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement d'urgence",
+                    "count": 1
+                },
+                "crisis_cells": [
+                    "Sécurité"
+                ]
+            },
+            {
+                "title": "Gestion de la communication avec les médias et le public",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "communiqué de presse",
+                    "message": "Gestion de la communication avec les médias et le public"
+                },
+                "crisis_cells": [
+                    "Communication"
+                ]
+            }
+        ]
+    },
+    "Gestion des eaux": {
+        "name": "Gestion de crise dans le domaine de la gestion des eaux",
+        "comment": "Plan d'action pour gérer une situation de crise dans le domaine de la gestion des eaux",
+        "implementation_time": "PT2H",
+        "validity_time": "P1D",
+        "actions": [
+            {
+                "title": "Évaluation de la situation",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement de mesure de la qualité de l'eau",
+                    "count": 2
+                },
+                "crisis_cells": [
+                    "Technique"
+                ]
+            },
+            {
+                "title": "Mise en place de mesures de sécurité pour les installations et les personnes",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement de sécurité",
+                    "count": 3
+                },
+                "crisis_cells": [
+                    "Sécurité"
+                ]
+            },
+            {
+                "title": "Coordination avec les autorités et les opérateurs du réseau",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "téléphone",
+                    "message": "Coordination avec les autorités et les opérateurs du réseau"
+                },
+                "crisis_cells": [
+                    "Commandement de crise"
+                ]
+            },
+            {
+                "title": "Notification des usagers et des parties prenantes",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "email ou SMS",
+                    "message": "Notification des usagers et des parties prenantes"
+                },
+                "crisis_cells": [
+                    "Communication"
+                ]
+            },
+            {
+                "title": "Mise en œuvre de mesures correctives pour restaurer la qualité de l'eau",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement de traitement de l'eau",
+                    "count": 2
+                },
+                "crisis_cells": [
+                    "Technique"
+                ]
+            },
+            {
+                "title": "Gestion de la communication avec les médias et le public",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "communiqué de presse",
+                    "message": "Gestion de la communication avec les médias et le public"
+                },
+                "crisis_cells": [
+                    "Communication"
+                ]
+            }
+        ]
+    },
+    "Zones industriel, commercial, agricole": {
+        "name": "Gestion de crise dans les zones industrielles, commerciales, agricoles",
+        "comment": "Plan d'action pour gérer une situation de crise dans les zones industrielles, commerciales, agricoles",
+        "implementation_time": "PT2H",
+        "validity_time": "P1D",
+        "actions": [
+            {
+                "title": "Évaluation de la situation",
+                "action_type": "staff",
+                "specifications": {
+                    "skills": "Sécurité",
+                    "count": 2,
+                    "timeInvolved": "2h"
+                },
+                "crisis_cells": [
+                    "Sécurité"
+                ]
+            },
+            {
+                "title": "Mise en place de mesures de sécurité pour les installations et les personnes",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement de sécurité",
+                    "count": 3
+                },
+                "crisis_cells": [
+                    "Sécurité"
+                ]
+            },
+            {
+                "title": "Coordination avec les autorités et les opérateurs du site",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "téléphone",
+                    "message": "Coordination avec les autorités et les opérateurs du site"
+                },
+                "crisis_cells": [
+                    "Commandement de crise"
+                ]
+            },
+            {
+                "title": "Notification des occupants et des parties prenantes",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "email ou SMS",
+                    "message": "Notification des occupants et des parties prenantes"
+                },
+                "crisis_cells": [
+                    "Communication"
+                ]
+            },
+            {
+                "title": "Mise en œuvre de mesures correctives pour minimiser les impacts",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement de réparation",
+                    "count": 2
+                },
+                "crisis_cells": [
+                    "Technique"
+                ]
+            },
+            {
+                "title": "Gestion de la communication avec les médias et le public",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "communiqué de presse",
+                    "message": "Gestion de la communication avec les médias et le public"
+                },
+                "crisis_cells": [
+                    "Communication"
+                ]
+            },
+            {
+                "title": "Évaluation des dommages et mise en place d'un plan de reprise",
+                "action_type": "staff",
+                "specifications": {
+                    "skills": "Équipe d'évaluation",
+                    "count": 1,
+                    "timeInvolved": "12h"
+                },
+                "crisis_cells": [
+                    "Technique"
+                ]
+            }
+        ]
+    },
+    "Gestion des déchets": {
+        "name": "Gestion de crise dans le domaine de la gestion des déchets",
+        "comment": "Plan d'action pour gérer une situation de crise dans le domaine de la gestion des déchets",
+        "implementation_time": "PT2H",
+        "validity_time": "P1D",
+        "actions": [
+            {
+                "title": "Évaluation de la situation",
+                "action_type": "staff",
+                "specifications": {
+                    "skills": "Équipe d'intervention",
+                    "count": 2,
+                    "timeInvolved": "2h"
+                },
+                "crisis_cells": [
+                    "Sécurité"
+                ]
+            },
+            {
+                "title": "Mise en place de mesures de sécurité pour les installations et les personnes",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement de sécurité",
+                    "count": 3
+                },
+                "crisis_cells": [
+                    "Sécurité"
+                ]
+            },
+            {
+                "title": "Coordination avec les autorités et les opérateurs du site",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "téléphone",
+                    "message": "Coordination avec les autorités et les opérateurs du site"
+                },
+                "crisis_cells": [
+                    "Commandement de crise"
+                ]
+            },
+            {
+                "title": "Notification des occupants et des parties prenantes",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "email ou SMS",
+                    "message": "Notification des occupants et des parties prenantes"
+                },
+                "crisis_cells": [
+                    "Communication"
+                ]
+            },
+            {
+                "title": "Mise en œuvre de mesures correctives pour minimiser les impacts environnementaux",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement de traitement des déchets",
+                    "count": 2
+                },
+                "crisis_cells": [
+                    "Technique"
+                ]
+            },
+            {
+                "title": "Gestion de la communication avec les médias et le public",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "communiqué de presse",
+                    "message": "Gestion de la communication avec les médias et le public"
+                },
+                "crisis_cells": [
+                    "Communication"
+                ]
+            },
+            {
+                "title": "Évaluation des risques sanitaires et environnementaux",
+                "action_type": "staff",
+                "specifications": {
+                    "skills": "Équipe d'évaluation des risques",
+                    "count": 1,
+                    "timeInvolved": "3 jr"
+                },
+                "crisis_cells": [
+                    "Santé et Environnement"
+                ]
+            }
+        ]
+    },
+    "Quartier d'habitation": {
+        "name": "Plan d'évacuation pour un quartier d'habitation",
+        "comment": "Plan d'évacuation pour un quartier d'habitation en cas de crise",
+        "implementation_time": "PT1H",
+        "validity_time": "P1D",
+        "actions": [
+            {
+                "title": "Alerte des habitants",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "SMS ou haut-parleur",
+                    "message": "Alerte d'évacuation immédiate"
+                },
+                "crisis_cells": [
+                    "Communication"
+                ]
+            },
+            {
+                "title": "Évacuation des habitants",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Véhicules d'évacuation",
+                    "count": 5
+                },
+                "crisis_cells": [
+                    "Sécurité"
+                ]
+            },
+            {
+                "title": "Mise en place de points de rassemblement",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Tentes ou abris",
+                    "count": 3
+                },
+                "crisis_cells": [
+                    "Logistique"
+                ]
+            },
+            {
+                "title": "Coordination avec les services d'urgence",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "téléphone",
+                    "message": "Coordination avec les services d'urgence"
+                },
+                "crisis_cells": [
+                    "Commandement de crise"
+                ]
+            },
+            {
+                "title": "Soutien aux personnes évacuées",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipes de soutien psychosocial",
+                    "count": 2
+                },
+                "crisis_cells": [
+                    "Santé"
+                ]
+            },
+            {
+                "title": "Gestion de la communication avec les médias et le public",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "communiqué de presse",
+                    "message": "Gestion de la communication avec les médias et le public"
+                },
+                "crisis_cells": [
+                    "Communication"
+                ]
+            }
+        ]
+    },
+    "Axes routiers": {
+        "name": "Fermeture de l'axe routier",
+        "comment": "Plan d'action pour gérer une situation de crise sur les axes routiers",
+        "implementation_time": "PT2H",
+        "validity_time": "P1D",
+        "actions": [
+            {
+                "title": "Fermeture de l'axe routier",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Barrières de sécurité",
+                    "count": 4
+                },
+                "crisis_cells": [
+                    "Sécurité"
+                ]
+            },
+            {
+                "title": "Déviation du trafic",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Panneaux de signalisation",
+                    "count": 6
+                },
+                "crisis_cells": [
+                    "Sécurité"
+                ]
+            },
+            {
+                "title": "Coordination avec les autorités et les opérateurs de transport",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "téléphone",
+                    "message": "Coordination avec les autorités et les opérateurs de transport"
+                },
+                "crisis_cells": [
+                    "Commandement de crise"
+                ]
+            },
+            {
+                "title": "Notification des usagers de la route",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "radio ou SMS",
+                    "message": "Notification des usagers de la route"
+                },
+                "crisis_cells": [
+                    "Communication"
+                ]
+            },
+            {
+                "title": "Mise en place de mesures de sécurité pour les intervenants",
+                "action_type": "asset",
+                "specifications": {
+                    "asset": "Équipement de sécurité",
+                    "count": 3
+                },
+                "crisis_cells": [
+                    "Sécurité"
+                ]
+            },
+            {
+                "title": "Gestion de la communication avec les médias et le public",
+                "action_type": "message",
+                "specifications": {
+                    "mediaType": "communiqué de presse",
+                    "message": "Gestion de la communication avec les médias et le public"
+                },
+                "crisis_cells": [
+                    "Communication"
+                ]
+            }
+        ]
+    }
+}

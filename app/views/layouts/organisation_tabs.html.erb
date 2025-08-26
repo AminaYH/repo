@@ -1,0 +1,60 @@
+<% content_for :stylesheets do %>
+  #top_menu {display: none}
+  #right_menu {float: right; background-color: yellow; color: black}
+<% end %>
+<% content_for :content do %>
+  <div class="card card-medium">
+    <div class="card-header">
+    <% if @organisation != current_user.organisation %>
+        <%= back_button current_user.superadmin? ? (!@organisation.parent ? organisations_path : children_organisation_path(@organisation.parent)) : children_organisations_path %>
+    <% end %>
+      <h2>
+        <% if @organisation.logo.attached? %>
+            <%= image_tag @organisation.logo, class: "img-header-logo" %>
+        <% end %>
+        <%= @organisation.name %>
+      </h2>
+    </div>
+    <div class="card-body">
+      <ul class="nav nav-tabs nav-justified tabs-org" id="myTab" role="tablist">
+        <% if policy(@organisation).edit? %>
+          <li class="nav-item">
+            <%= link_to current_user.superadmin? ? "License" : "Quotas", [:edit, @organisation], class: "nav-link #{current_page?([:edit, @organisation]) ? 'active' : ''}" %>
+          </li>
+        <% end %>
+        <% if policy(@organisation).settings? %>
+        <% settings_link = can_act_as_superadmin?(@organisation) ? settings_organisation_path(@organisation) : settings_organisations_path %>
+        <li class="nav-item">
+          <%= link_to "Paramètres", settings_link, 
+            class: "nav-link #{current_page?(settings_link) ? 'active' : ''}" %>
+        </li>
+        <% end %>
+        <% if policy(@organisation).users_list? %>
+        <% users_link = can_act_as_superadmin?(@organisation) ? users_list_organisation_path(@organisation) : users_list_organisations_path %>
+        <li class="nav-item">
+          <%= link_to "Utilisateurs", users_link, 
+            class: "nav-link #{current_page?(users_link) ? 'active' : ''}" %>
+        </li>
+        <% end %>
+        <% if policy(@organisation).crisis_cells? %>
+        <% cells_link = can_act_as_superadmin?(@organisation) ? crisis_cells_organisation_path(@organisation) : crisis_cells_organisations_path %>
+        <li class="nav-item">
+          <%= link_to "Cellules de crise", cells_link, 
+            class: "nav-link #{current_page?(cells_link) ? 'active' : ''}" %>
+        </li>
+        <% end %>
+        <% if policy(@organisation).children? %>
+        <% children_link = can_act_as_superadmin?(@organisation) ? children_organisation_path(@organisation) : children_organisations_path %>
+        <% if policy(@organisation).children? && !@organisation.parent %>
+          <li class="nav-item">
+            <%= link_to "Organisations filles", children_link,
+                class: "nav-link #{current_page?(children_link) ? 'active' : ''}"%>
+          </li>
+          <% end %>
+        <% end %>
+      </ul>
+      <%= yield :tab_content %>
+    </div>
+  </div>
+<% end %>
+<%= render template: "layouts/application" %>

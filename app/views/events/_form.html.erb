@@ -1,0 +1,21 @@
+<%= bootstrap_form_with(model:  event, local: true,
+                        layout: :horizontal,
+                        
+                        label_col: "col-sm-2", control_col: "col-sm-4") do |form| %>
+  <% if event.errors.any? %>
+    <div class="row">
+      <div class="col-12">
+        <%= errors_for(event) %>
+      </div>
+    </div>
+  <% end %>
+  <%= form.text_field :title, id: :title ,class:"form-control"%>
+  <%= form.datetime_field :occured_at, id: :occured_at ,class:"form-control"%>
+  <%= form.text_field :type, id: :type ,class:"form-control"%>
+  <%= form.text_field :details, id: :detail ,class:"form-control"%>
+  <%= form.text_field :created_by_id, id: :created_by ,class:"form-control"%>
+  <div class="actions text-right">
+    <%= link_to I18n.t('cancel'), events_path, class:"btn btn-warning" %>
+    <%= form.submit I18n.t(event.new_record? ? "create" : "save"), class:"btn btn-success" %>
+  </div>
+<% end %>

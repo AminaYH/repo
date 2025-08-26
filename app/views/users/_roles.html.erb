@@ -1,0 +1,28 @@
+<table class="table table-striped compact">
+  <thead class="thead-dark">
+    <tr>
+      <th scope="col" class="text-center">Role</th>
+      <th scope="col" class="text-center">Membre</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% roles = if current_user.admin?
+                 Role.visible_by(current_user, @organisation).order(:name).all
+               else
+                 current_user.roles
+               end
+      %>
+    <% roles.each do |role| %>
+      <tr>
+        <th scope="row"><%=t role.name %></th>
+        <td class="text-center">
+          <% if @user.has_role? role.name %>
+            <span class="fas fa-lg fa-check text-success"></span>
+          <% else %>
+            <span class="fas fa-lg fa-times text-danger"></span>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

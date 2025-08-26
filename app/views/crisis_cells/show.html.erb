@@ -1,0 +1,7 @@
+<p style="color: green"><%= notice %></p>
+<%= render @crisis_cell %>
+<div>
+  <%= link_to "Edit this crisis cell", edit_crisis_cell_path(@crisis_cell) %> |
+  <%= link_to "Back to crisis cells", crisis_cells_path %>
+  <%= button_to "Destroy this crisis cell", @crisis_cell, method: :delete %>
+</div>

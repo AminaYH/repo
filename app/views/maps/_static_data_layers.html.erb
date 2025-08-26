@@ -1,0 +1,11 @@
+<li class="menu-item-has-children dropdown">
+  <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    <i class="fas fa-image menu-icon"></i> Données statiques
+  </a>
+  <ul class="sub-menu children dropdown-menu">
+    <% ["Bâti", "Bus", "CPCU Réseau (statique)", "Ville de Paris"].each do |layer| %>
+      <%= render "layer_options", layer: layer %>
+    <% end %>
+    <%= render "zich_layers" %>
+  </ul>
+</li>

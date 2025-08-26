@@ -1,0 +1,94 @@
+<script type="application/javascript">
+  function watchProgress(layer_id){
+    $.ajax('/layers/' + layer_id +'/progress.json').done((res) => { $('#layer_loader_label_'+layer_id).html(res.p + '%')});
+    setTimeout(()=>watchProgress(layer_id), 5000);
+  }
+  setTimeout(()=>{
+    <% @layers.each do |layer| %>
+      <% if layer.import_running? %>
+      watchProgress(<%= layer.id %>);
+      <% end %>
+    <% end %>
+  },1200);
+</script>
+<div class="card card-medium">
+  <div class="card-header">
+
+    <div class="actions pull-right d-flex">
+      <% if current_user.superadmin? %>
+      <select onchange="location=this.options[this.selectedIndex].value">
+        <% @organisations.each do |o| %>
+          <option value="<%= request.path() +"?oid=" + o.id.to_s %>" <% if @organisation && o.id == @organisation.id %> selected <% end %>><%= o.name %></option>
+          <% end %>
+        </select>
+      <% end %>
+      <%= add_button 'Ajouter une couche', new_layer_path + (@organisation ? "?oid=" + @organisation.id.to_s : "") %>
+    </div>
+        <h2>
+      <% if request.path.ends_with? "scenarios" %>
+        Scénarios
+      <% else %>
+        Couches cartographiques
+      <% end %>
+    </h2>
+    
+    </div>
+    <div class="card-body">
+      <p id="notice"><%= notice %></p>
+      <table class="table table-striped">
+        <thead class="thead-dark">
+          <tr>
+            <th></th>
+            <% if current_user.superadmin? %>
+              <th scope="col">Organisation</th>
+            <% end %>
+            <th>Nom</th>
+            <th>Type</th>
+            <th>Dérivée de</th>
+            <th>Utilisée dans</th>
+            <th class="text-center">Visible par défaut</th>
+            <th colspan="3"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @layers.each do |layer| %>
+            <% ready = layer.ready? %>
+            <% link_class = ready ? "" : "btn disabled"%>
+            <tr class="<%= 'text-secondary' unless ready %>">
+              <td>
+                <img class="layer-icon" src="/layers/<%= layer.id %>/icon.svg">
+              </td>
+              <% if current_user.superadmin? %>
+                <td><%= layer.organisation.name %></td>
+              <% end %>
+              <td>
+                <% if layer.import_running? %>
+                  <i id="layer_loader_<%= layer.id %>" title="Processing layer import" class="fas fa-spinner fa-pulse fa-fw text-primary"></i>
+                  <span id="layer_loader_label_<%= layer.id %>"></span>
+                <% elsif layer.import_queued? %>
+                  <i id="layer_loader_<%= layer.id %>" title="Layer import queued" class="fas fa-clock-o text-warning"></i>
+                <% end %>
+                <%= layer.name %>
+              </td>
+              <td><%= I18n.t("layer_types.#{layer.layer_type.name}") %></td>
+              <td> <% if layer.child? %> <%=layer.original_layer.name%><% end %> </td>
+              <td> <%=layer.maps.filter{|map| @organisation.authorized_maps.include? map}.map(&:name).join ", "%></td>
+              <td class="text-center"><%= layer.is_visible_by_default ? 
+          '<span class="fas fa-lg fa-check text-success"></span>'.html_safe
+        : '<span class="fas fa-lg fa-times text-danger"></span>'.html_safe
+         %></td>
+              <td class="icon-buttons"><%= link_to raw("<i class='fas fa-edit text-warning'></i>"), edit_layer_path(layer), title: "Éditer" %></td>
+              <td class="icon-buttons">
+                <%= button_to raw("<i class='fas fa-trash text-danger'></i>"), layer_path(layer), method: :delete, form: { data: { turbo_confirm: t("Are_you_sure"), cancel: t("Cancel"), commit: t("Confirm"), title: t("Confirmation_request") } }, class: 'icon-button' , title: "Supprimer" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <script>
+    document.addEventListener('turbo:load', () => {
+      Keyros.observeLayerChannel();
+    });
+  </script>

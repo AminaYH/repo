@@ -1,0 +1,148 @@
+# Concept et codage -  développé et réalisé par Servane GUEBEN-VENIERE -
+# visant à produire un système d’information géographique utilisable
+# en temps réel en situation de crise.
+# Ce concept utilise le temps comme unité de référence et
+# rend visible sur la carte le temps disponible restant avant
+# que le dysfonctionnement d'une infrastructure ne survienne.
+# Il s'agit d'un outil nouveau et innovant d'aide à la décision en situation de crise.
+#
+# Date de réalisation : /// 2018.
+
+volumes:
+  pgsql:
+  redis:
+  public:
+  shapefiles:
+  feature-icons:
+  rails-storage:
+  geoserver-data:
+networks:
+  keyros:
+  public:
+
+services:
+  ui:
+    image: registry.gitlab.com/keyros.org/projections/web
+    build:
+      context: .
+      cache_from:
+        - registry.gitlab.com/keyros.org/projections/web
+      args:
+        - RAILS_MASTER_KEY=adbaf79e8a0e8ba8303711a59f86b49c
+        - BUILDKIT_INLINE_CACHE=1
+    env_file:
+      - "docker-env/projections.production.env"
+    depends_on:
+      postgis:
+        condition: service_started
+      redis:
+        condition: service_started
+      worker:
+        condition: service_started
+      layer-importer:
+        condition: service_started
+    healthcheck:
+      test: wget http://localhost:3000/health -q -t 1 --spider
+      interval: 1m30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    # ports:
+    #   - 3035:3035
+    environment:
+      - PROJECTIONS_VERSION=1
+    volumes:
+      - shapefiles:/opt/shapefiles:rw
+      - pgsql:/var/run/postgresql
+      - rails-storage:/app/storage
+    networks:
+      - keyros
+      - public
+
+  worker:
+    image: registry.gitlab.com/keyros.org/projections/web
+    depends_on:
+      redis:
+        condition: service_started
+      postgis:
+        condition: service_started
+    command: bash -c "rails resque:work"
+    env_file:
+      - "docker-env/projections.production.env"
+    environment:
+      - QUEUE=*
+    volumes:
+      - shapefiles:/opt/shapefiles:rw
+      - rails-storage:/app/storage
+    networks:
+      - keyros
+
+  redis:
+    image: "redis:5-alpine"
+    command: redis-server --requirepass yourpassword
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    volumes:
+      - "redis:/data"
+    networks:
+      - keyros
+
+  layer-importer:
+    env_file:
+      - "docker-env/projections.production.env"
+    image: registry.gitlab.com/keyros.org/projections/layer-importer:master
+    depends_on:
+      postgis:
+        condition: service_started
+    volumes:
+      - shapefiles:/opt/shapefiles:rw
+    networks:
+      - keyros
+
+  postgis:
+    image: postgis/postgis:15-3.3
+    env_file:
+      - "docker-env/projections.production.env"
+    ports:
+      - 5432:5432
+    volumes:
+      - pgsql:/var/run/postgresql
+    networks:
+      - keyros
+    command: >
+      bash -c "
+      apt-get update && apt-get install -y postgresql-15-pgrouting &&
+      docker-entrypoint.sh postgres
+      "
+
+  geoserver:
+    image: kartoza/geoserver:2.23.0
+    env_file:
+      - docker-env/geoserver.env
+    depends_on:
+      postgis:
+        condition: service_started
+    volumes:
+      - geoserver-data:/opt/geoserver/data_dir
+      - feature-icons:/feature-icons
+    networks:
+      - keyros
+
+  proxy:
+    image: nginx
+    ports:
+      - 8080:80
+    depends_on:
+      geoserver:
+        condition: service_started
+      ui:
+        condition: service_healthy
+        #- osm
+    env_file:
+      - "docker-env/projections.production.env"
+    networks:
+      - keyros
+      - public

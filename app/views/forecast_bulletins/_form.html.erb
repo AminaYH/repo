@@ -1,0 +1,66 @@
+<%= bootstrap_form_with(model:  [@forecastable_model.becomes(ForecastableModel), @forecast_bulletin], local: true,
+                        layout: :horizontal,
+                        
+                        label_col: "col-sm-2", control_col: "col-sm-6") do |form| %>
+  <% if @forecast_bulletin.errors.any? %>
+    <div class="row">
+      <div class="col-12">
+        <%= errors_for(@forecast_bulletin) %>
+      </div>
+    </div>
+  <% end %>
+  <%= form.text_field :name, id: :name, class:"form-control" %>
+  <%= form.select :forecast_alternative_id, 
+                  [].push(*forecastable_model.forecast_alternatives.map do |alternative| 
+                    [alternative.name, alternative.id]
+                  end),
+                  disabled: @forecast_bulletin.existing_alternatives.map(&:id),
+                  id: :forecast_alternative_id,
+                  class:"form-control" %>
+  <%= form.text_field :feature_variable_name, id: :feature_variable_name, class:"form-control", readonly: true, name: nil %>
+  <%= form.datetime_field :issued_at, id: :issued_at ,class:"form-control", step: 60 %>
+  <%
+  gradient = LayerStyle.color_gradient(0, @forecastable_model.time_intervals.size - 1)
+  %>
+  <div class="forecast-table-container">
+    <table class="table table-striped">
+      <thead class="thead-dark" style="position:sticky">
+        <tr>
+          <th scope="col"><%= @forecastable_model.identifier %></th>
+          <% @forecastable_model.time_intervals.each_with_index do |interval, index| %>
+            <th scope="col"
+              style="<%= "background-color: #{gradient.get_color(index).html}" %>;"
+            >
+              <span class="badge badge-secondary"
+              style="color: #FFF; font-size: 1em; text-align: center"
+            >
+                <%= interval.from == 0 ? 'Act.' : "#{interval.from}H" %>
+              </span>
+            </th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% @forecastable_model.sources.each_with_index do |source, row_index| %>
+          <tr>
+            <td class="font-weight-bold"><%= source.name %></td>
+            <% forecast_bulletin.forecast_values_for(source).each_with_index do |forecast_value, col_index| %>
+              <td class="no-label">
+                <% if forecast_value.id %>
+                  <%= form.hidden_field "forecast_values_attributes][][id", value: forecast_value.id %>
+                <% end %>
+                <%= form.hidden_field "forecast_values_attributes][][time_interval", value: forecast_value.time_interval %>
+                <%= form.hidden_field "forecast_values_attributes][][feature_id", value: forecast_value.feature_id %>
+                <%= form.number_field "forecast_values_attributes][][value", value: forecast_value.value, id: "forecast_value_#{col_index}", step: 'any', control_col: "col-12" %>
+              </td>
+            <% end %>
+            <tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      <div class="actions text-right">
+        <%= link_to I18n.t('cancel'), forecastable_model_forecast_bulletins_path(forecastable_model), class:"btn btn-warning" %>
+        <%= form.submit I18n.t(forecast_bulletin.new_record? ? "create" : "save"), class:"btn btn-success" %>
+      </div>
+    <% end %>

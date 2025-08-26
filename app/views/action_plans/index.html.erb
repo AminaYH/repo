@@ -1,0 +1,284 @@
+<script type="application/javascript">
+  function filterPlans(event){
+    const q = event ? event.target.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                  : document.getElementById('plans-filter').value;
+    const cards = document.getElementsByClassName('action-plan');
+    for(let card of cards)
+    {
+      card.style["display"] = (card.innerText && card.innerText.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").indexOf(q)>=0) ? 'inline-block':'none'
+    }
+    document.getElementById('plans-filter-clear').style['display']=(q.length>0?'block':'none');
+  }
+
+  function filterCells(event){
+    const filters = $(".action-crisis-cells input").filter((i,e)=>{ return $(e).is(":checked")}).map((i,e)=> $(e).attr("value")).toArray();
+    const cards = document.getElementsByClassName('action-plan');
+    for(let card of cards)
+    {
+      card.style["display"] = ($(card).find(".action-crisis-cells label").length===0 || $(card).find(".action-crisis-cells label").filter((i,c)=>filters.indexOf(c.id.replace("c-",""))>=0).length>0) ? 'inline-block':'none'
+    }
+  }
+
+  function openPlan(id){
+    ReactOnRails.render("ActionPlanShow", {id: id, showStakes: true} || {}, 'action-plan-modal');
+  }
+</script>
+<style>
+  /* Tooltip container */
+  .plan-tooltip {
+    position: relative;
+    display: inline-block;
+    cursor: default;
+  }
+
+  /* plan-tooltip text */
+  .plan-tooltip .plan-tooltiptext
+  {
+    visibility: hidden;
+    min-width: 120px;
+    background-color: black;
+    color: #fff;
+    text-align: center;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 16px;
+    pointer-events: none;
+
+    /* Position the plan-tooltip text - see examples below! */
+    position: absolute;
+    z-index: 1;
+  }
+
+  .plan-tooltip.long .plan-tooltiptext {
+    width: 240px;
+    padding: 10px 20px;
+    white-space: pre-wrap;
+    /* text-align: left; */
+    line-height: 21px;
+  }
+
+  .plan-tooltip .plan-tooltiptext {
+    top: 50%;
+    transform: translateY(-50%);
+    left: calc(100% + 10px);
+  }
+
+  .plan-tooltip:hover .plan-tooltiptext:not(:empty) {
+    visibility: visible;
+  }
+
+  .plan-tooltip.plan-tooltip-bottom .plan-tooltiptext {
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%); /* Use half of the width (120/2 = 60), to center the plan-tooltip */
+  }
+
+  .plan-tooltip:not(.plan-tooltip-bottom) .plan-tooltiptext::after {
+    content: " ";
+    white-space: normal;
+    position: absolute;
+    top: 50%;
+    right: 100%; /* To the left of the plan-tooltip */
+    margin-top: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent black transparent transparent;
+  }
+
+
+  .plan-tooltip.plan-tooltip-bottom .plan-tooltiptext::after {
+    content: " ";
+    position: absolute;
+    bottom: 100%;  /* At the top of the plan-tooltip */
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent transparent black transparent;
+  }
+
+  .plan-tooltip .plan-tooltiptext {
+      opacity: 0;
+      transition: opacity 1.5s;
+    }
+
+    .plan-tooltip:hover .plan-tooltiptext {
+      opacity: 1;
+    }
+</style>
+<div class="card action-plans-list">
+  <div class="card-header">
+    <div class="row">
+      <h2 class="col-xl-2 col-md-3 col-sm-4 col-6">Plans d'action</h2>
+      <div class="d-sm-none col-6">
+        <% if current_user.admin? %>
+          <a class="btn btn-dark d-block md-1 mr-1"
+            href="<%= new_action_plan_path + (@plans_organisation ? '?oid='+@plans_organisation.id.to_s : '') + (@plans_organisation && @plans_organisation.maps.first ? ("&map=" + @plans_organisation.maps.first.id.to_s) : '') %>">
+            <i class="fas fa-plus"></i>&nbsp;Nouveau plan</a>
+        <% end %>
+      </div>
+      <div class="action-crisis-cells inline col-xl-3 col-md-3 col-sm-4 col-xs-12 offset-xl-2 position-relative">
+        <i class="d-none d-lg-inline-block" style="align-content:center;min-width:105px">Filtrer par cellule</i>
+        <% (@plans_organisation || current_user.organisation).crisis_cells.each do |cell| %>
+          <label onclick="filterCells(event)">
+            <input type="checkbox" checked="checked" value="<%= cell.id %>" style='display: "none"' />
+            <div style="background-color: <%= cell.color %>;mask-image: url('/crisis_cells/<%= cell.id %>/icon.svg')" >
+            </div>
+          </label>
+        <% end %>
+      </div>
+      <div class="col-xl-3 col-md-3 col-sm-4 col-xs-12 position-relative">
+        <input class=" form-control " id="plans-filter"  type="text" placeholder="Filtrer..." onKeyUp="filterPlans(event)"/>
+        <a class="clear-btn" style="display:none" role="button" id='plans-filter-clear' onclick="document.getElementById('plans-filter').value='';filterPlans()">
+          <i class="fas fa-times-circle"></i>
+        </a>
+      </div>
+      <div class="d-none d-sm-block col-xl-2 col-md-3 col-sm-4 col-xs-6">
+        <% if current_user.admin? %>
+          <a class="btn btn-dark d-block mb-1 mr-1"
+            href="<%= new_action_plan_path + (@plans_organisation ? '?oid='+@plans_organisation.id.to_s : '') + (@plans_organisation && @plans_organisation.maps.first ? ("&map=" + @plans_organisation.maps.first.id.to_s) : '') %>">
+            <i class="fas fa-plus"></i>&nbsp;Nouveau plan</a>
+        <% end %>
+      </div>
+      <% if false and current_user.superadmin? %>
+        <div class="col-xl-2 col-md-3 col-sm-4 col-6">
+          <select onchange="localStorage['currentOrg']=this.options[this.selectedIndex].value.split('=').reverse()[0]; location=this.options[this.selectedIndex].value">
+            <option value="">Toutes les organisations</option>
+            <% @organisations.each do |o| %>
+              <option value="<%= "/action_plans?oid=" + o.id.to_s %>" <% if @plans_organisation && o.id == @plans_organisation.id %> selected <% end %>><%= o.name %></option>
+              <% end %>
+            </select>
+          </div>
+        <% end %>
+      </div>
+    </div>
+    <p id="notice"><%= notice %></p>
+    <div class="card-body" style="text-align:center">
+      <% @action_plans.each do |action_plan| %>
+        <div class="action-plan">
+          <div class="action-plan-title-wrapper">
+            <h2 class="action-plan-title" onclick="openPlan(<%= action_plan.id %>)"><%= action_plan.name %></h2>
+            <% if current_user.admin? %>
+              <%= link_to raw("<i class='fas fa-edit action-plan-edit'></i>"), edit_action_plan_path(action_plan) + '?map='+action_plan.organisation.maps.first.id.to_s %>
+            <% end %>
+          </div>
+          <table class="table-features">
+            <tbody>
+              <tr>
+                <th>Durée de mise en place</th>
+                <td><%= time_spent_in_words(action_plan.implementation_time) %></td>
+              </tr>
+              <tr>
+                <th>Durée de validité</th>
+                <td><%= time_spent_in_words(action_plan.validity_time) %></td>
+              </tr>
+              <% if !action_plan.stakes_relation.empty? or action_plan.impacted_features.any? %>
+                <tr>
+                  <th>
+                    <%= action_plan.stakes_relation == "apply_to" ? "Applicable aux enjeux" :  action_plan.stakes_relation == "protect" ? "Enjeux protégés" : "Enjeux affectés" %>
+                    <span class="badge bg-secondary"><%= action_plan.impacted_features.count %> </span>
+                  </th>
+                  <td>
+                    <div class="plan-tooltip long">
+                      <div class="plan-tooltiptext"><%= action_plan.impacted_features.map{|ft| ft[:label]}.join "\n" %></div>
+                      <div class="comments">
+                        <span>
+                          <%= action_plan.impacted_features.map{|ft| ft[:label]}.join ", " %>
+                        </span>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              <% end %>
+              <tr>
+                <th>Seuil de déclenchement</th>
+                <td>
+                  <div class="comments short">
+                    <span>
+                      <% if action_plan.triggers.count.positive? %>
+                        <%= action_plan.triggers.map(&:name).join ", " %>
+                      <% else %>
+                        <i>Indéfini</i>
+                      <% end %>
+                    </span>
+                  </div>
+                </td>
+              </tr>
+              <% if action_plan.hazard_limitation %>
+                <tr>
+                  <th>Seuil de validité</th>
+                  <td><%= (action_plan.hazard_limitation.to_s + "cm d'eau") %></td>
+                </tr>
+              <% end %>
+              <% if action_plan.comment_plain %>
+                <tr>
+                  <th>Commentaire</th>
+                  <td>
+                    <div class="plan-tooltip long">
+                      <div class="plan-tooltiptext"><%= action_plan.comment_plain %></div>
+                      <div class="comments pre"><%= action_plan.comment_plain %></div>
+                    </div>
+                  </td>
+                </tr>
+              <% end %>
+              <% if action_plan.cost %>
+                <tr>
+                  <th>Coût de la mise en oeuvre</th>
+                  <td><%= action_plan.cost %><%= action_plan.cost_unit %></td>
+                </tr>
+              <% end %>
+              <tr>
+                <td colspan="2">
+                  <div style="display:flex">
+                    <div class="requirements">
+                      <% if action_plan.actions.any? %>
+                        <div class="plan-tooltip"><i class="fas fa-clipboard-check" style="font-size:14px"></i><span class="badge bg-secondary"><%= action_plan.actions.count %></span>
+                          <div class="plan-tooltiptext"><%= action_plan.actions.count %> action<%= action_plan.actions.count > 1 ? "s" : "" %></div>
+                        </div>
+                      <% end %>
+                      <% if action_plan.staff.positive? %>
+                        <div class="plan-tooltip"><i class="fas fa-user"></i><span class="badge bg-secondary"><%= action_plan.staff %></span>
+                          <div class="plan-tooltiptext"><%= action_plan.staff %> personne<%= action_plan.staff > 1 ? "s" : "" %> à mobiliser</div>
+                        </div>
+                      <% end %>
+                      <% if action_plan.skills %><span class="badge bg-light text-dark"><%= action_plan.skills %></span><% end %>
+                      <% action_plan.assets.each do |k| %>
+                        <div class="plan-tooltip">
+                          <div class="plan-tooltiptext"><%= k[1] %> <%= k[0] %><%= (k[1].to_i>1 ? "s" : "") %></div>
+                          <span class="badge bg-info text-dark">
+                            <%= k[1] %> <%= k[0] %><%= (k[1].to_i>1 ? "s" : "") %>
+                          </span>
+                        </div>
+                      <% end %>
+                      <% if action_plan.crisis_cells.any? %>
+                        <div class="action-crisis-cells read-only inline">
+                          <% action_plan.crisis_cells.each do |cell| %>
+                            <div class="plan-tooltip">
+                              <div class="plan-tooltiptext">Cellule <%= cell[:name] %></div>
+                              <label id="c-<%= cell[:id] %>">
+                                <div class="show" style="background-color: <%= cell[:color] %>; mask-image: url('/crisis_cells/<%= cell[:id] %>/icon.svg')" ></div>
+                              </label>
+                            </div>
+                          <% end %>
+                        </div>
+                      <% end %>
+                    </div>
+                    <% if current_user.admin? %>
+                      <div class="plan-tooltip plan-tooltip-bottom">
+                        <div class="plan-tooltiptext">Cloner</div>
+                        <%= link_to raw("<i class='fas fa-clone'></i>"), new_action_plan_path + "?clone=" + action_plan.id.to_s + '&map=' + action_plan.organisation.maps.first.id.to_s, class: 'icon-button action-plan-dup' %>
+                      </div>
+                      <div class="plan-tooltip plan-tooltip-bottom">
+                        <div class="plan-tooltiptext">Supprimer</div>
+                        <%= button_to raw("<i class='fas fa-trash'></i>"), action_plan, method: :delete, form: { data: { turbo_confirm: t("Are_you_sure"), cancel: t("Cancel"), commit: t("Confirm"), title: t("Confirmation_request") } }, class: 'icon-button action-plan-trash' %>
+                      </div>
+                    <% end %>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        <% end %>
+      </div>
+    </div>
+    <div id="action-plan-modal" />

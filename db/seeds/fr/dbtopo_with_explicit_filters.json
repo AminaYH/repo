@@ -1,0 +1,1208 @@
+{
+  "BATIMENT": {
+    "name": "Bâtiments",
+    "type": "dynamic",
+    "icon": "building",
+    "geometry_type": "fill-extrusion",
+    "paint": {
+      "fill-extrusion-color": "#f8e2cf",
+      "fill-extrusion-opacity": 0.75,
+      "fill-extrusion-height": [
+        "interpolate",
+        ["linear"],
+        ["zoom"],
+        14,
+        0,
+        16,
+        ["get", "hauteur"]
+      ],
+      "fill-extrusion-base": [
+        "case",
+        [">=", ["get", "zoom"], 16],
+        ["get", "hauteur"],
+        0
+      ]
+    },
+    "features": [
+      {
+        "public_name": "Nature",
+        "attribute_name": "nature"
+      },
+      {
+        "public_name": "Hauteur",
+        "attribute_name": "hauteur",
+        "feature_type": "float"
+      },
+      {
+        "public_name": "Nombre d'étages",
+        "attribute_name": "nb_etages"
+      },
+      {
+        "public_name": "Nombre de logements",
+        "attribute_name": "nb_logts"
+      }
+    ]
+  },
+  "POSTE_DE_TRANSFORMATION": {
+    "name": "Postes de transformation",
+    "icon": "bolt",
+    "type": "stake",
+    "geometry_type": "fill",
+    "paint": {
+      "fill-color": "#575656",
+      "fill-opacity": 0.5
+    },
+    "features": [
+      {
+        "public_name": "Nom",
+        "attribute_name": "toponyme",
+        "searchable": true
+      }
+    ],
+    "groupped_in": "Réseaux électriques"
+  },
+  "ZONE_D_ACTIVITE_OU_D_INTERET": {
+    "name": "Zones d'activité ou d'intérêt",
+    "icon": "map-signs",
+    "geometry_type": "fill",
+    "type": "static",
+    "label_format": "%{toponyme} - %{commune}",
+    "post_import": "toponyme=COALESCE(nat_detail,nature) WHERE toponyme IS NULL",
+    "children": [
+      {
+        "name": "Santé",
+        "type": "stake",
+        "geometry_type": "fill",
+        "paint": {
+          "fill-color": "#D43772",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "categorie = 'Santé'",
+        "icon": "hospital",
+        "features": [
+          {
+            "public_name": "Nature",
+            "attribute_name": "nature",
+            "searchable": true
+          },
+          {
+            "public_name": "Détail",
+            "attribute_name": "nat_detail",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune"
+          }
+        ],
+        "group_options": [
+          {
+            "name": "Hôpital",
+            "filter": ["==", "nature", "Hôpital"]
+          },
+          {
+            "name": "Maison de retraite",
+            "filter": ["==", "nature", "Maison de retraite"]
+          },
+          {
+            "name": "Etablissement hospitalier",
+            "filter": [
+              "all",
+              ["==", "nature", "Etablissement hospitalier"],
+              [
+                "any",
+                ["==", "nat_detail", null],
+                [
+                  "!",
+                  [
+                    "in",
+                    "nat_detail",
+                    [
+                      "literal",
+                      [
+                        "Centre médico-social",
+                        "Foyer d'accueil médicalisé",
+                        "Maison de santé pour maladies mentales"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "name": "Structure d'hébergements et de soin pour personnes handicapées",
+            "filter": [
+              "all",
+              ["==", "nature", "Etablissement hospitalier"],
+              [
+                "in",
+                "nat_detail",
+                [
+                  "Foyer d'accueil médicalisé",
+                  "Maison de santé pour maladies mentales"
+                ]
+              ]
+            ]
+          },
+          {
+            "name": "Centre médico-social",
+            "filter": [
+              "all",
+              ["==", "nature", "Etablissement hospitalier"],
+              ["in", "nat_detail", ["literal", ["Centre médico-social"]]]
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Sécurité / Secours",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "#967EB3",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "categorie = 'Administratif ou militaire' AND nature IN ('Caserne de pompiers','Gendarmerie','Police')",
+        "icon": "shield-alt",
+        "features": [
+          {
+            "public_name": "Nature",
+            "attribute_name": "nature",
+            "searchable": true
+          },
+          {
+            "public_name": "Détail",
+            "attribute_name": "nat_detail",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune"
+          }
+        ],
+        "group_options": [
+          {
+            "name": "Caserne pompiers",
+            "filter": ["==", "nature", "Caserne pompiers"]
+          },
+          {
+            "name": "Police",
+            "filter": ["==", "nature", "Police"]
+          },
+          {
+            "name": "Gendarmerie",
+            "filter": ["==", "nature", "Gendarmerie"]
+          },
+          {
+            "name": "Postes de secours",
+            "filter": ["==", "nature", "Postes de secours"]
+          }
+        ]
+      },
+      {
+        "name": "Administratif & militaire",
+        "type": "stake",
+        "geometry_type": "fill",
+        "paint": {
+          "fill-color": "#24529C",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "categorie = 'Administratif ou militaire' AND nature NOT IN ('Borne','Caserne de pompiers','Gendarmerie','Police')",
+        "icon": "dharmachakra",
+        "features": [
+          {
+            "public_name": "Nature",
+            "attribute_name": "nature",
+            "searchable": true
+          },
+          {
+            "public_name": "Détail",
+            "attribute_name": "nat_detail",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune"
+          }
+        ],
+        "group_options": [
+          {
+            "name": "Mairie",
+            "filter": ["==", "nature", "Mairie"]
+          },
+          {
+            "name": "Poste",
+            "filter": ["==", "nature", "Poste"]
+          },
+          {
+            "name": "Siège EPCI",
+            "filter": ["==", "nature", "Siège EPCI"]
+          },
+          {
+            "name": "Sous-Préfecture",
+            "filter": ["==", "nature", "Sous-Préfecture"]
+          },
+          {
+            "name": "Préfecture",
+            "filter": ["==", "nature", "Préfecture"]
+          },
+          {
+            "name": "Préfecture de région",
+            "filter": ["==", "nature", "Préfecture de région"]
+          },
+          {
+            "name": "Palais de justice",
+            "filter": ["==", "nature", "Palais de justice"]
+          },
+          {
+            "name": "Hôtel de département / de région",
+            "filter": [
+              "in",
+              "nature",
+              [
+                "literal",
+                ["Hôtel de département / de région", "Hôtel de région"]
+              ]
+            ]
+          },
+          {
+            "name": "Capitainerie",
+            "filter": ["==", "nature", "Capitainerie"]
+          },
+          {
+            "name": "Zone militaire",
+            "filter": [
+              "in",
+              "nature",
+              ["Enceinte militaire", "Ouvrage militaire", "Caserne"]
+            ]
+          },
+          {
+            "name": "Hôpital militaire",
+            "filter": ["==", "nature", "Hôpital militaire"]
+          },
+          {
+            "name": "Etablissement pénitentiaire",
+            "filter": ["==", "nature", "Etablissement pénitentiaire"]
+          },
+          {
+            "name": "Aire d'accueil des gens du voyage",
+            "filter": ["==", "nature", "Aire d'accueil des gens du voyage"]
+          },
+          {
+            "name": "Autre",
+            "filter": [
+              "in",
+              "nature",
+              [
+                "Maison forestière",
+                "Divers public ou administratif",
+                "Autre service déconcentré de l'Etat",
+                "Surveillance maritime"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Enseignement / sciences",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "#327441",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "categorie = 'Science et enseignement'",
+        "icon": "school",
+        "features": [
+          {
+            "public_name": "Nature",
+            "attribute_name": "nature",
+            "searchable": true
+          },
+          {
+            "public_name": "Détail",
+            "attribute_name": "nat_detail",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune"
+          }
+        ],
+        "group_options": [
+          {
+            "name": "École maternelle",
+            "filter": [
+              "all",
+              ["==", "nature", "Enseignement primaire"],
+              ["in", "nat_detail", ["Ecole maternelle"]]
+            ]
+          },
+          {
+            "name": "École primaire",
+            "filter": [
+              "all",
+              ["==", "nature", "Enseignement primaire"],
+              [
+                "in",
+                "nat_detail",
+                ["Ecole primaire", "Ecole élémentaire", "Groupe scolaire"]
+              ]
+            ]
+          },
+          {
+            "name": "Collège",
+            "filter": ["==", "nature", "Collège"]
+          },
+          {
+            "name": "Lycée / Classe préparatoire",
+            "filter": ["==", "nature", "Lycée"]
+          },
+          {
+            "name": "Université",
+            "filter": ["==", "nature", "Enseignement supérieur"]
+          },
+          {
+            "name": "Ecole enseignement supérieur",
+            "filter": ["==", "nature", "Enseignement supérieur"]
+          },
+          {
+            "name": "Structure d'accueil pour personnes handicapées",
+            "filter": [
+              "==",
+              "nature",
+              "Structure d'accueil pour personnes handicapées"
+            ]
+          },
+          {
+            "name": "Autre",
+            "filter": [
+              "in",
+              "nature",
+              ["Science", "Autre établissement d'enseignement"]
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Sport",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "#EDBBC8",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "categorie = 'Sport'",
+        "icon": "running",
+        "features": [
+          {
+            "public_name": "Nature",
+            "attribute_name": "nature",
+            "searchable": true
+          },
+          {
+            "public_name": "Détail",
+            "attribute_name": "nat_detail",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune"
+          }
+        ],
+        "group_options": [
+          {
+            "name": "Piscine",
+            "filter": ["==", "nature", "Piscine"]
+          },
+          {
+            "name": "Stade",
+            "filter": ["==", "nature", "Stade"]
+          },
+          {
+            "name": "Autre complexe sportif couvert",
+            "filter": [
+              "in",
+              "nature",
+              [
+                "Autre complexe sportif couvert",
+                "Complexe sportif couvert",
+                "Patinoire"
+              ]
+            ]
+          },
+          {
+            "name": "Golf",
+            "filter": ["==", "nature", "Golf"]
+          },
+          {
+            "name": "Hippodrome",
+            "filter": ["==", "nature", "Hippodrome"]
+          },
+          {
+            "name": "Stand de tir",
+            "filter": ["==", "nature", "Stand de tir"]
+          },
+          {
+            "name": "Centre équestre",
+            "filter": ["==", "nature", "Centre équestre"]
+          },
+          {
+            "name": "Autre équipement sportif",
+            "filter": [
+              "in",
+              "nature",
+              [
+                "Autre équipement sportif",
+                "Sports nautiques",
+                "Sports mécaniques",
+                "Site d'escalade",
+                "Site de vol libre"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Culture et loisirs",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "#6FAE47",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "categorie = 'Culture et loisirs'",
+        "icon": "umbrella-beach",
+        "features": [
+          {
+            "public_name": "Nature",
+            "attribute_name": "nature",
+            "searchable": true
+          },
+          {
+            "public_name": "Détail",
+            "attribute_name": "nat_detail",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune"
+          }
+        ],
+        "group_options": [
+          {
+            "name": "Monument",
+            "filter": ["==", "nature", "Monument"]
+          },
+          {
+            "name": "Musée",
+            "filter": ["in", "nature", ["Musée", "Ecomusée"]]
+          },
+          {
+            "name": "Salle de spectacle ou conférence",
+            "filter": [
+              "in",
+              "nature",
+              [
+                "Salle de spectacle ou conférence",
+                "Salle de spectacle ou conférence",
+                "Salle de danse ou de jeux"
+              ]
+            ]
+          },
+          {
+            "name": "Espace public",
+            "filter": [
+              "in",
+              "nature",
+              ["Espace public", "Parc", "Jardin Public"]
+            ]
+          },
+          {
+            "name": "Office de tourisme",
+            "filter": ["==", "nature", "Office de tourisme"]
+          },
+          {
+            "name": "Parc zoologique",
+            "filter": ["==", "nature", "Parc zoologique"]
+          },
+          {
+            "name": "Parc de loisirs",
+            "filter": ["==", "nature", "Parc de loisirs"]
+          },
+          {
+            "name": "Parc des expositions",
+            "filter": ["==", "nature", "Parc des expositions"]
+          },
+          {
+            "name": "Camping",
+            "filter": ["in", "nature", ["Camping", "Hébergement de loisirs"]]
+          },
+          {
+            "name": "Médiathèque",
+            "filter": [
+              "in",
+              "nature",
+              ["Médiathèque", "Centre de documentation"]
+            ]
+          },
+          {
+            "name": "Autre site à forte concentration estivale",
+            "filter": [
+              "==",
+              "nature",
+              "Autre site à forte concentration estivale"
+            ]
+          },
+          {
+            "name": "Autre",
+            "filter": [
+              "in",
+              "nature",
+              [
+                "Autre",
+                "Construction",
+                "Refuge",
+                "Maison du parc",
+                "Habitation troglodytique",
+                "Aire de détente"
+              ]
+            ]
+          },
+          {
+            "name": "Divers Association",
+            "filter": ["==", "nature", "Divers Association"]
+          }
+        ]
+      },
+      {
+        "name": "Culte",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "#A98152",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "categorie = 'Religieux'",
+        "icon": "church",
+        "features": [
+          {
+            "public_name": "Nature",
+            "attribute_name": "nature",
+            "searchable": true
+          },
+          {
+            "public_name": "Détail",
+            "attribute_name": "nat_detail",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune"
+          }
+        ],
+        "group_options": [
+          {
+            "name": "Cimetière",
+            "filter": ["!", ["in", "nature", ["Cimetière", "Tombeau"]]]
+          },
+          {
+            "name": "Culte chrétien",
+            "filter": ["==", "nature", "Culte chrétien"]
+          },
+          {
+            "name": "Culte musulman",
+            "filter": ["==", "nature", "Culte musulman"]
+          },
+          {
+            "name": "Culte israélite",
+            "filter": ["==", "nature", "Culte israélite"]
+          },
+          {
+            "name": "Autre culte",
+            "filter": [
+              "!",
+              [
+                "in",
+                "nature",
+                ["Culte israélite", "Culte chrétien", "Culte musulman"]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Industriel et commercial",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "#A3A2A2",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "categorie = 'Industriel et commercial' AND nature NOT IN ('Déchèterie','Usine d''incinération', 'Centrale électrique')",
+        "icon": "industry",
+        "features": [
+          {
+            "public_name": "Nature",
+            "attribute_name": "nature",
+            "searchable": true
+          },
+          {
+            "public_name": "Détail",
+            "attribute_name": "nat_detail",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune"
+          }
+        ],
+        "group_options": [
+          {
+            "name": "Zone commerciale",
+            "filter": ["==", "nature", "Zone commerciale"]
+          },
+          {
+            "name": "Zone industrielle",
+            "filter": ["==", "nature", "Zone industrielle"]
+          },
+          {
+            "name": "Divers commercial",
+            "filter": ["==", "nature", "Divers commercial"]
+          },
+          {
+            "name": "Commerce Alimentaire",
+            "filter": ["==", "nature", "Commerce Alimentaire"]
+          },
+          {
+            "name": "Marché",
+            "filter": ["==", "nature", "Marché"]
+          },
+          {
+            "name": "Divers industriel",
+            "filter": ["==", "nature", "Divers industriel"]
+          },
+          {
+            "name": "Divers agricole",
+            "filter": ["==", "nature", "Divers agricole"]
+          },
+          {
+            "name": "Etablissement SEVESO",
+            "filter": ["==", "nature", "Etablissement SEVESO"]
+          },
+          {
+            "name": "Centrale nucléaire",
+            "filter": ["==", "nature", "Centrale nucléaire"]
+          },
+          {
+            "name": "Usine",
+            "filter": ["==", "nature", "Usine"]
+          },
+          {
+            "name": "Elevage",
+            "filter": ["in", "nature", ["Elevage", "Haras", "Aquaculture"]]
+          }
+        ]
+      },
+      {
+        "name": "Centrale électrique",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "#575756",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{nat_detail}",
+        "parent_filter": "categorie = 'Industriel et commercial' AND nature = 'Centrale électrique'",
+        "icon": "bolt",
+        "features": [
+          {
+            "public_name": "Nature",
+            "attribute_name": "nature",
+            "searchable": true
+          },
+          {
+            "public_name": "Détail",
+            "attribute_name": "nat_detail",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune"
+          }
+        ],
+        "groupped_in": "Réseaux électriques"
+      },
+      {
+        "name": "Gestion des eaux",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "#0FCFEF",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "categorie = 'Gestion des eaux'",
+        "icon": "hand-holding-water",
+        "features": [
+          {
+            "public_name": "Nature",
+            "attribute_name": "nature",
+            "searchable": true
+          },
+          {
+            "public_name": "Détail",
+            "attribute_name": "nat_detail",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune"
+          }
+        ],
+        "group_options": [
+          {
+            "name": "Station de pompage",
+            "filter": ["==", "nature", "Station de pompage"]
+          },
+          {
+            "name": "Station d'épuration",
+            "filter": ["==", "nature", "Station d'épuration"]
+          },
+          {
+            "name": "Usine de production d'eau potable",
+            "filter": ["==", "nature", "Usine de production d'eau potable"]
+          }
+        ]
+      },
+      {
+        "name": "Gestion des déchets",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "#409E99",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "categorie = 'Industriel et commercial' AND nature IN ('Déchèterie','Usine d''incinération')",
+        "icon": "trash",
+        "features": [
+          {
+            "public_name": "Nature",
+            "attribute_name": "nature",
+            "searchable": true
+          },
+          {
+            "public_name": "Détail",
+            "attribute_name": "nat_detail",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune"
+          }
+        ],
+        "group_options": [
+          {
+            "name": "Déchèterie",
+            "filter": ["==", "nature", "Déchèterie"]
+          },
+          {
+            "name": "Usine d'incinération",
+            "filter": ["==", "nature", "Usine d'incinération"]
+          }
+        ]
+      }
+    ]
+  },
+  "EQUIPEMENT_DE_TRANSPORT": {
+    "name": "Équipements de transport",
+    "include": ["AERODROME"],
+    "icon": "tram",
+    "geometry_type": "fill",
+    "type": "static",
+    "label_format": "%{toponyme} - %{commune}",
+    "post_import": "toponyme=COALESCE(nat_detail,nature) WHERE toponyme IS NULL",
+    "children": [
+      {
+        "name": "Bâti routiers",
+        "icon": "bus",
+        "type": "stake",
+        "geometry_type": "fill",
+        "label_format": "%{toponyme} %{nature}",
+        "parent_filter": "nature NOT IN ('Gare fret uniquement','Gare voyageurs et fret','Gare funiculaire','Gare touristique saisonnière','Gare voyageurs uniquement','Station de métro','Station de tramway','Port','Gare maritime','Heliport','Aérodrome','Aérogare','Tour de contrôle aérien')",
+        "paint": {
+          "fill-color": "#2D2E7E",
+          "fill-opacity": 0.5
+        },
+        "features": [
+          {
+            "public_name": "Nature",
+            "attribute_name": "nature",
+            "searchable": true
+          },
+          {
+            "public_name": "Détail",
+            "attribute_name": "nat_detail",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune"
+          }
+        ],
+        "group_options": [
+          {
+            "name": "Gare routière / péage",
+            "filter": ["in", "nature", ["Gare routière", "Péage"]]
+          },
+          {
+            "name": "Aires diverses",
+            "filter": [
+              "any",
+              ["==", "nature", "Aire de repos ou de service"],
+              [
+                "all",
+                ["==", "nature", "Parking"],
+                [
+                  "in",
+                  "nat_detail",
+                  ["literal", ["Aire de camping-cars", "Aire de covoiturage"]]
+                ]
+              ]
+            ]
+          },
+          {
+            "name": "Parkings",
+            "filter": [
+              "all",
+              ["==", "nature", "Parking"],
+              [
+                "any",
+                ["==", "nat_detail", null],
+                [
+                  "in",
+                  "nat_detail",
+                  [
+                    "Parking couvert",
+                    "Parking relais",
+                    "Parking souterrain",
+                    "Parking touristique isolé"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "name": "Bornes de recharge électrique",
+            "filter": ["==", "nat_detail", "Borne de rechargement électrique"]
+          },
+          {
+            "name": "Arrêt voyageurs",
+            "filter": ["==", "nature", "Arrêt voyageurs"]
+          },
+          {
+            "name": "Carrefour",
+            "filter": [
+              "all",
+              ["==", "nature", "Carrefour"],
+              ["!=", "nat_detail", "Rond-point"]
+            ]
+          },
+          {
+            "name": "Rond-Point",
+            "filter": [
+              "all",
+              ["==", "nature", "Carrefour"],
+              ["==", "nat_detail", "Rond-point"]
+            ]
+          },
+          {
+            "name": "Autre",
+            "filter": ["==", "nature", "Autre équipement"]
+          }
+        ],
+        "groupped_in": "Transports"
+      },
+      {
+        "name": "Bâti ferroviaire",
+        "icon": "train",
+        "type": "stake",
+        "geometry_type": "fill",
+        "label_format": "%{toponyme} %{nature}",
+        "parent_filter": "nature IN ('Gare fret uniquement','Gare voyageurs et fret','Gare funiculaire','Gare touristique saisonnière','Gare voyageurs uniquement','Station de métro','Station de tramway')",
+        "paint": {
+          "fill-color": "#2D2E7E",
+          "fill-opacity": 0.5
+        },
+        "features": [
+          {
+            "public_name": "Nature",
+            "attribute_name": "nature",
+            "searchable": true
+          },
+          {
+            "public_name": "Détail",
+            "attribute_name": "nat_detail",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune"
+          }
+        ],
+        "group_options": [
+          {
+            "name": "Gare",
+            "filter": [
+              "in",
+              "nature",
+              [
+                "Gare",
+                "Gare fret uniquement",
+                "Gare voyageurs et fret",
+                "Gare funiculaire",
+                "Gare touristique saisonnière",
+                "Gare voyageurs uniquement"
+              ]
+            ]
+          },
+          {
+            "name": "Station de métro",
+            "filter": ["==", "nature", "Station de métro"]
+          },
+          {
+            "name": "Station de tramway",
+            "filter": ["==", "nature", "Station de tramway"]
+          }
+        ],
+        "groupped_in": "Transports"
+      },
+      {
+        "name": "Aérien",
+        "icon": "plane",
+        "type": "stake",
+        "geometry_type": "fill",
+        "label_format": "%{toponyme} %{nature}",
+        "parent_filter": "nature IN ('Heliport','Aérodrome','Aérogare','Tour de contrôle aérien')",
+        "paint": {
+          "fill-color": "#2D2E7E",
+          "fill-opacity": 0.5
+        },
+        "features": [
+          {
+            "public_name": "Nature",
+            "attribute_name": "nature",
+            "searchable": true
+          },
+          {
+            "public_name": "Détail",
+            "attribute_name": "nat_detail",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune"
+          }
+        ],
+        "group_options": [
+          {
+            "name": "Aéroport",
+            "filter": ["==", "nature", "Aérogare"]
+          },
+          {
+            "name": "Aérodrome",
+            "filter": ["==", "nature", "Aérodrome"]
+          },
+          {
+            "name": "Heliport",
+            "filter": ["==", "nature", "Heliport"]
+          },
+          {
+            "name": "Tour de contrôle aérien",
+            "filter": ["==", "nature", "Tour de contrôle aérien"]
+          }
+        ],
+        "groupped_in": "Transports"
+      },
+      {
+        "name": "Fluvial et maritime",
+        "icon": "ship",
+        "type": "stake",
+        "geometry_type": "fill",
+        "label_format": "%{toponyme} %{nature}",
+        "parent_filter": "nature IN ('Port','Gare maritime')",
+        "paint": {
+          "fill-color": "#2D2E7E",
+          "fill-opacity": 0.5
+        },
+        "features": [
+          {
+            "public_name": "Nature",
+            "attribute_name": "nature",
+            "searchable": true
+          },
+          {
+            "public_name": "Détail",
+            "attribute_name": "nat_detail",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune"
+          }
+        ],
+        "group_options": [
+          {
+            "name": "Port de commerce",
+            "filter": ["==", "nat_detail", "Port de commerce"]
+          },
+          {
+            "name": "Port de pêche",
+            "filter": ["==", "nat_detail", "Port de pêche"]
+          },
+          {
+            "name": "Port de plaisance",
+            "filter": ["==", "nat_detail", "Port de plaisance"]
+          },
+          {
+            "name": "Autre port",
+            "filter": [
+              "all",
+              ["==", "nature", "Gare maritime"],
+              ["==", "nat_detail", null]
+            ]
+          },
+          {
+            "name": "Gare maritime",
+            "filter": ["==", "nature", "Gare maritime"]
+          },
+          {
+            "name": "Bassin",
+            "filter": ["==", "nat_detail", "Bassin"]
+          }
+        ],
+        "groupped_in": "Transports"
+      }
+    ]
+  },
+  "TRONCON_DE_ROUTE": {
+    "name": "Tronçons de route",
+    "icon": "road",
+    "type": "dynamic",
+    "geometry_type": "line",
+    "paint": {
+      "line-width": ["get", "largeur"],
+      "line-color": "rgba(255,255,255)",
+      "line-opacity": 0.15
+    },
+    "features": [
+      {
+        "public_name": "Largeur",
+        "attribute_name": "largeur",
+        "feature_type": "float"
+      },
+      {
+        "public_name": "Classification",
+        "attribute_name": "cl_admin"
+      },
+      {
+        "public_name": "Numéro",
+        "attribute_name": "numero"
+      },
+      {
+        "public_name": "Nom",
+        "attribute_name": "nom_ban_g"
+      }
+    ],
+    "derive": [
+      {
+        "columns": "TRIM(COALESCE(numero,TRIM(nom_ban_g) ||' - '|| TRIM(commune))) as toponyme, CASE WHEN nature = 'Rond-point' THEN 'Rond-point' WHEN cl_admin LIKE 'Autoroute%' THEN 'Autoroute' WHEN cl_admin LIKE 'Nationale%' THEN 'Nationale' WHEN cl_admin LIKE 'Départementale%' THEN 'Départementale' WHEN nature IN ('Chemin','Sentier','Route empierrée','Escalier') THEN 'Piéton / Empierrée' ELSE 'Rue' END AS categorie",
+        "groupped_by": "TRIM(COALESCE(numero,TRIM(nom_ban_g) ||' - '|| TRIM(commune))), categorie",
+        "where": "TRIM(COALESCE(numero,TRIM(nom_ban_g) ||' - '|| TRIM(commune))) IS NOT NULL",
+        "name": "Axes routiers",
+        "icon": "road",
+        "type": "stake",
+        "geometry_type": "line",
+        "label_format": "%{toponyme}",
+        "paint": {},
+        "features": [
+          {
+            "public_name": "Nom",
+            "attribute_name": "toponyme",
+            "searchable": true
+          },
+          {
+            "public_name": "Catégorie",
+            "attribute_name": "categorie",
+            "searchable": true
+          }
+        ],
+        "group_options": [
+          {
+            "name": "Autoroute",
+            "filter": ["==", "categorie", "Autoroute"]
+          },
+          {
+            "name": "Départementale",
+            "filter": ["==", "categorie", "Départementale"]
+          },
+          {
+            "name": "Nationale",
+            "filter": ["==", "categorie", "Nationale"]
+          },
+          {
+            "name": "Piéton / Empierrée",
+            "filter": ["==", "categorie", "Piéton / Empierrée"]
+          },
+          {
+            "name": "Rond-point",
+            "filter": ["==", "categorie", "Rond-point"]
+          },
+          {
+            "name": "Rue",
+            "filter": ["==", "categorie", "Rue"]
+          }
+        ],
+        "groupped_in": "Transports"
+      }
+    ]
+  },
+  "TRONCON_DE_VOIE_FERREE": {
+    "name": "Tronçons de voie ferrée",
+    "icon": "train",
+    "type": "stake",
+    "geometry_type": "line",
+    "paint": {
+      "line-dasharray": [0.8, 0.1, 0.1, 0.1],
+      "line-width": 2.5,
+      "line-color": "#444"
+    },
+    "label_format": "%{nature}",
+    "features": [
+      {
+        "public_name": "Nature",
+        "attribute_name": "nature"
+      },
+      {
+        "public_name": "Commune",
+        "attribute_name": "commune"
+      },
+      {
+        "public_name": "ID VFN",
+        "attribute_name": "id_vfn"
+      }
+    ],
+    "groupped_in": "Transports"
+  }
+}

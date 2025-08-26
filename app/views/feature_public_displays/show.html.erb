@@ -1,0 +1,23 @@
+<p id="notice"><%= notice %></p>
+<p>
+  <strong>Layer:</strong>
+  <%= @feature_public_display.layer_id %>
+</p>
+<p>
+  <strong>Attribute:</strong>
+  <%= @feature_public_display.attribute_name %>
+</p>
+<p>
+  <strong>Position:</strong>
+  <%= @feature_public_display.position %>
+</p>
+<p>
+  <strong>Include path:</strong>
+  <%= @feature_public_display.include_path %>
+</p>
+<p>
+  <strong>Column:</strong>
+  <%= @feature_public_display.column_name %>
+</p>
+<%= link_to 'Edit', edit_feature_public_display_path(@feature_public_display) %> |
+<%= link_to 'Back', feature_public_displays_path %>

@@ -1,0 +1,101 @@
+.custom-form
+  font-size: small;
+  background: $lightyellow
+  width: 100%;
+  max-width: calc(714px + 60px + 60px);
+  top: 60px
+  left: calc(50vw - (714px + 60px) / 2);
+  position: absolute
+
+  .custom-form-container
+    margin: 40px auto;
+    padding: 0 20px;
+    width: 714px
+
+    .btn-back 
+      display: block
+      margin-bottom: -30px
+      margin-left: -30px
+      color: black
+
+    h2:not(.form-header), h3:not(.form-header)
+      margin-top: 3rem
+      margin-bottom: 0.5rem
+      border-bottom: 1px solid grey
+      font-size: 24px
+      line-height: 29px
+
+      small
+        font-weight: 300
+
+    .card 
+      background: transparent 
+      border: none
+      .card-header
+        background: transparent 
+        
+
+      .card-body
+
+    .row
+      margin-top: 20px;
+      margin-bottom: 20px;
+      padding-top: 20px;
+      margin-right: 0;
+      margin-left: 0;
+      position: relative;
+
+      &:not(:first-of-type)
+        border-top: 1px solid black;
+      
+      label
+        font-size: 16px;
+        line-height: 28px;
+        letter-spacing: -0.02em;
+        padding: 0
+
+    .form-control
+      font-size: small;
+
+    .form-check-input:checked
+      background-color: black;
+
+    input, select
+      border: none;
+      border-radius: 0
+
+    textarea
+      height: 75px;
+      border: none;
+      border-radius: 0
+
+.compact
+  margin: 20px auto;
+  width: 90%;
+
+  @media(min-width: 768px)
+    width: 50%;
+    min-width: 300px;
+
+
+.custom-form .custom-form-container, .custom-container
+
+  .table-striped > tbody > tr:nth-of-type(odd)
+    background: $lightyellow2
+    --bs-table-accent-bg: none
+
+  .table-striped > tbody > tr:nth-of-type(even)
+    background: $white
+    --bs-table-accent-bg: none
+
+  .btn-dark
+    width: 100%
+
+.custom-container
+  .table-striped > tbody > tr:nth-of-type(even)
+    background: $lightyellow
+    --bs-table-accent-bg: none
+
+
+.custom-container
+  padding-top: 20px

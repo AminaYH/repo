@@ -1,0 +1,18 @@
+# frozen_string_literal: true
+
+class CreateContacts < ActiveRecord::Migration[7.1]
+  def change
+    create_table :contacts do |t|
+      t.string :title
+      t.string :first_name
+      t.string :last_name
+      t.string :phone
+      t.string :alt_phone
+      t.string :email
+      t.jsonb :tags
+      t.references :organisation, null: false, foreign_key: true
+
+      t.timestamps
+    end
+  end
+end

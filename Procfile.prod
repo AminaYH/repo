@@ -1,0 +1,2 @@
+web: bundle exec puma -C config/puma.rb -p 3000
+#cron: bundle exec whenever --update-crontab && supercronic /var/spool/cron/crontabs/$(whoami)

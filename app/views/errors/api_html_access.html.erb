@@ -1,0 +1,14 @@
+<div class="fullpage-error alert alert-danger alert-keep">
+  <h5 class="alert-heading pb-4"><%=t('not_authorized')%></h5>
+  <p><%=t :api_account_only %></p>
+  <hr>
+  <p>
+    <%= t :api_ends_with_json_format %>
+  </p>
+  <p>
+    <%= t :example %>
+    <pre>
+    <%= url_for(controller: 'users', action: 'me', format: 'json', only_path: false) %>
+    </pre>
+  </p>
+</div>

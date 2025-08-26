@@ -1,0 +1,26 @@
+<%= bootstrap_form_with(model:  [forecastable_model, layer_feature_evaluator.becomes(LayerFeatureEvaluator), result_registering], local: true,
+                        layout: :horizontal,
+                        
+                        label_col: "col-sm-2", control_col: "col-sm-4") do |form| %>
+  <% if result_registering.errors.any? %>
+    <div class="row">
+      <div class="col-12">
+        <%= errors_for(result_registering) %>
+      </div>
+    </div>
+  <% end %>
+  <%= form.select :forecast_bulletin_id, 
+                  [].push(*ForecastBulletin.order('created_at DESC').limit(10).map do |bulletin| 
+                    ["#{bulletin.name} (#{bulletin.forecast_alternative&.name})", bulletin.id]
+                  end),
+                  id: :forecast_bulletin_id, 
+                  class:"form-control" %>
+  <%= form.file_field :result_data %>
+  <div class="actions text-right">
+    <%= link_to I18n.t('cancel'), forecastable_model_layer_feature_evaluator_result_registerings_path(
+      forecastable_model, 
+      layer_feature_evaluator.becomes(LayerFeatureEvaluator)
+      ), class:"btn btn-warning" %>
+    <%= form.submit I18n.t(result_registering.new_record? ? "create" : "save"), class:"btn btn-success" %>
+  </div>
+<% end %>

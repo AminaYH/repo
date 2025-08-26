@@ -1,0 +1,80 @@
+<%= bootstrap_form_with(model:  organisation, local: true,
+                        layout: :horizontal,
+                        label_col: "col-sm-6", 
+                        control_col: "col-sm-6") do |form| %>
+  <% if organisation.errors.any? %>
+    <%= errors_for(organisation) %>
+  <% end %>
+  <% if organisation.new_record? && organisation.parent && @communes %>
+    <%= form.hidden_field :parent_id, value: organisation.parent.id %>
+    <script type="application/javascript">
+      const switchType = (e)=>{
+        $('.btn-org-type').removeClass('btn-dark')
+        $(e.target).addClass('btn-dark')
+        $(".div-org-type").hide()
+        $('#name').val('')
+        const type = e.target.id.replace('btn-','')
+        $('#'+type).show()
+        if(type=="commune")
+          setName()
+      }
+
+      const setName = ()=>{
+          $('#name').val($('#organisation_filter option:selected').text())
+        }
+    </script>
+    <div class="row mb-3">
+      <div class="col-sm-6 col-form-label">Type d'organisation</div>
+      <div class="col-sm-6 text-center">
+        <div class="btn-group" role="group">
+          <button type="button" class="btn btn-outline-dark btn-org-type" id="btn-commune" onclick="switchType(event)">Commune</button>
+          <button type="button" class="btn btn-outline-dark btn-org-type" id="btn-other" onclick="switchType(event)">Autre</button>
+        </div>
+      </div>
+    </div>
+    <div id="commune" class="div-org-type" style="display:none">
+      <%= form.select :filter,
+                        @communes.map { |t| [t, "commune='#{t.to_s}'"] },  
+                       {}, { class: "form-control", onchange: "setName()" } %>
+    </div>
+    <div id="other" class="div-org-type" style="display:none">
+      <%= form.text_field :name, id: :name ,class:"form-control", readonly: !organisation.new_record? %>
+    </div>
+  <% else %>
+    <%= form.text_field :name, id: :name ,class:"form-control", readonly: !organisation.new_record? %>
+  <% end %>
+  <% if current_user.superadmin? %>
+    <%= form.select :license, [['Standard'], ['Premium']], {include_blank: true}, id: :license ,class:"form-control"%>
+  <% end %>
+  <%= form.number_field :nb_users, id: :nb_user ,class:"form-control"%>
+  <%= form.number_field :nb_admins, id: :nb_admins ,class:"form-control"%>
+  <% if current_user.superadmin? %>
+    <%= form.date_field :expire_at, id: :expire_at ,class:"form-control"%>
+  <% end %>
+  <% if @epcis %>
+    <h2>Initialisation</h2>
+    <script type="application/javascript">
+      const switchSeed = (e)=>{
+        $(this).next().attr('disabled', (e.val==='checked'?'false':'disabled'))
+      }
+    </script>
+    <div >
+      <label  onclick="switchSeed">
+        <input type="checkbox" class="sm-checkbox" <% if @epci  %> checked="checked"<% end %>
+          />
+        <h6 style="display:inline-block;margin-left: 10px;margin-bottom: 12px;vertical-align: super;">Initialiser avec la BD Topo</h6>
+      </label>
+    </div>
+    <%= form.select :epci,
+                        @epcis.map { |t| [t.nom, t.id] },  
+                        selected: @epci,
+                        disabled: !@epci,
+                        class:"form-control"  %>
+  <% end %>
+  <div class="actions text-center">
+    <%= form.submit class:"btn btn-dark" do %>
+      <i class="fas fa-save"></i>
+      <%= t(organisation.new_record? ? "create" : "save") %>
+    <% end %>
+  </div>
+<% end %>

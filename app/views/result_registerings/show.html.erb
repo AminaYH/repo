@@ -1,0 +1,73 @@
+<div class="card card-medium">
+  <div class="card-header">
+    <h2>
+      <%= t @result_registering.layer_feature_evaluator.class.name %>
+      <small class="text-muted pull-right">
+        <%= @result_registering.forecast_bulletin.forecast_alternative.name %>
+        -
+        <%=l @result_registering.forecast_bulletin.issued_at %>
+      </small>
+    </h2>
+    <small class="text-muted">
+      <%= t 'started_at' %>
+      <%=l @result_registering.created_at %>
+    </small>
+    <span class="pull-right">
+      <% log_path = forecastable_model_layer_feature_evaluator_result_registering_path(@forecastable_model, @layer_feature_evaluator, @result_registering) %>
+      <%= raw(
+              case @result_registering.status
+              when 'pending' then link_to %(<span id="result_registering_status_#{@result_registering.id}"><span class="text-warning"><i title="Registering queued" class="fas fa-clock-o"></i> En attente</span></span>).html_safe, log_path
+              when 'completed' then link_to '<span class="text-success"><i title="Registering completed" class="fas fa-check"></i> Terminé</span>'.html_safe, log_path
+              when 'completed_with_errors' then 
+                link_to %(
+                  <span class="text-warning">
+                    <i title="Registering completed with errors" class="fas fa-exclamation-triangle"></i> 
+                    Terminé
+                  </span>
+                  <span class="badge badge-warning badge-pill text-white mx-2" title="#{@result_registering.logs.errors.count} erreurs"=>#{@result_registering.logs.errors.count}</span>
+                  
+                  ).html_safe, log_path
+                
+              when 'failed' then link_to '<span class="text-danger"><i title="Registering failed" class="fas fa-times"></i> Echoué</span>'.html_safe, @result_registering
+              when 'processing' then link_to %(<span id="result_registering_status_#{@result_registering.id}"><span class="text-info"><i title="Registering processing" class="fas fa-spinner fa-pulse fa-cog"></i> En cours </span></span>).html_safe, @result_registering
+              end)
+            %>
+    </span>
+  </div>
+  <div class="card-body">
+    <%= search_form_for @q, url: log_path do |f| %>
+      <%= f.label :message_cont %>
+      <%= f.search_field :message_cont %>
+      <%= f.label :level_eq %>
+      <%= f.select :level_eq, [nil] + ResultRegisteringLog.log_levels %>
+      <%= f.submit %>
+    <% end %>
+    <table class="table table-striped">
+      <thead class="thead-dark">
+        <tr>
+          <th>#</th>
+          <th>Date</th>
+          <th>Niveau</th>
+          <th>Message</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @result_registering_logs.each do |log| %>
+          <tr>
+            <td><%= log.id %></td>
+            <td><%= log.created_at %></td>
+            <td><span class="badge badge-<%= log.bootstrap_color %>"><%= log.level %></span></td>
+            <td><%= log.message %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    <%= paginate @result_registering_logs %>
+    <%= page_entries_info @result_registering_logs %>
+    <div class="row">
+      <div class="col-sm-9"></div>
+      <div class="col-sm-3 text-right">
+      </div>
+    </div>
+  </div>
+</div>

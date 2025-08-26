@@ -1,0 +1,66 @@
+<div class="card card-medium">
+  <div class="card-header">
+    <h2><%=t('forecastable_models').pluralize %></h2>
+  </div>
+  <div class="card-body">
+    <%= link_to t('visual_editor'), editor_forecastable_models_path, class: 'btn btn-secondary pull-right mb-3' %>
+    <table class="table table-striped">
+      <thead class="thead-dark">
+        <tr>
+          <th></th>
+          <% if current_user.superadmin? %>
+            <th scope="col">Organisation</th>
+          <% end %>
+          <th><%= ForecastableModel.human_attribute_name :name %></th>
+          <th><%= ForecastableModel.human_attribute_name :time_intervals %></th>
+          <th><%= ForecastableModel.human_attribute_name :forecast_alternatives %></th>
+          <th><%= t :last_bulletin %></th>
+          <th></th>
+          <% if current_user.admin? %>
+            <th scope="col" colspan="4"></th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% @forecastable_models.all.each do |forecastable_model| %>
+          <tr>
+            <td><%= link_to raw('<i class="fas fa-code"></i>'), forecastable_model_forecast_bulletins_path(forecastable_model) %></td>
+            <% if current_user.superadmin? %>
+              <td><%= forecastable_model.organisation.name %></td>
+            <% end %>
+            <td><%= forecastable_model.name %></td>
+            <td>
+              <% forecastable_model.time_intervals.map do |interval|  %>
+                <span class='badge badge-pill bg-primary'>
+                  <%= interval.to %><%=t "abbreviation.#{forecastable_model.interval_type}" %>
+                </span>
+              <% end %>
+            </td>
+            <td>
+              <% forecastable_model.forecast_alternatives.map do |alternative|  %>
+                <span class='badge badge-pill bg-secondary'>
+                  <%= alternative.name %>
+                </span>
+              <% end %>
+            </td>
+            <td><%=link_to l(forecastable_model.last_bulletin.issued_at), forecastable_model.last_bulletin if forecastable_model.last_bulletin.present? %>
+              <% if current_user.admin? %>
+                <td><%= link_to t('forecast_bulletins'), forecastable_model_forecast_bulletins_path(forecastable_model) %></td>
+              <% end %>
+              <td>
+                <%= link_to raw("<i class='fas fa-plus-circle text-success'> #{t :new_forecast_bulletin}</i>"),
+                    new_forecastable_model_forecast_bulletin_path(forecastable_model, ForecastBulletin.new(issued_at: Time.now)),
+                    id: "forecast-#{forecastable_model.id}-add-bulletin" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+      <div class="row">
+        <div class="col-sm-9"></div>
+        <div class="col-sm-3 text-right">
+          <%= link_to t('create'), new_forecastable_model_path,class:"btn btn-primary" %>
+        </div>
+      </div>
+    </div>
+  </div>

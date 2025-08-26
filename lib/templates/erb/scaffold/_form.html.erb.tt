@@ -1,0 +1,26 @@
+<%%= bootstrap_form_with(model:  <%= singular_table_name %>, local: true,
+                        layout: :horizontal,
+                        label_errors: true,
+                        label_col: "col-sm-2", control_col: "col-sm-4") do |form| %>
+  <%% if <%= singular_table_name %>.errors.any? %>
+    <div class="row">
+      <div class="col-12">
+        <%%= errors_for(<%= singular_table_name %>) %>
+      </div>
+    </div>
+  <%% end %>
+  <% attributes.each do |attribute| -%>
+    <% if attribute.password_digest? -%>
+      <%%= form.password_field :password, id: :<%= attribute.singular_name %>,class:"form-control"%>
+      <%%= form.password_field :password_confirmation, id: :<%= attribute.singular_name %> ,class:"form-control" %>
+    <% elsif attribute.type == :boolean -%>
+      <%%= form.label :<%= attribute.column_name %>, class:"form-check-label"%>
+    <% else -%>
+      <%%= form.<%= attribute.field_type %> :<%= attribute.column_name %>, id: :<%= attribute.singular_name %> ,class:"form-control"%>
+    <% end -%>
+  <% end -%>
+  <div class="actions text-right">
+    <%%= link_to I18n.t('cancel'), <%= plural_table_name %>_path, class:"btn btn-warning" %>
+    <%%= form.submit I18n.t(<%= singular_table_name %>.new_record? ? "create" : "save"), class:"btn btn-success" %>
+  </div>
+<%% end %>

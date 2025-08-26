@@ -1,0 +1,284 @@
+{
+  "ARRONDISSEMENT": {
+    "name": "Arrondissements",
+    "icon": "draw-polygon"
+  },
+  "ARRONDISSEMENT_MUNICIPAL": {
+    "name": "Arrondissements municipaux",
+    "icon": "draw-polygon"
+  },
+  "COLLECTIVITE_TERRITORIALE": {
+    "name": "Collectivités territoriales",
+    "icon": "draw-polygon"
+  },
+  "COMMUNE": {
+    "name": "Communes",
+    "icon": "crosshairs"
+  },
+  "COMMUNE_ASSOCIEE_OU_DELEGUEE": {
+    "name": "Communes associées ou déleguées",
+    "icon": "crosshairs"
+  },
+  "DEPARTEMENT": {
+    "name": "Départements",
+    "icon": "map"
+  },
+  "EPCI": {
+    "name": "EPCI",
+    "icon": "draw-polygon"
+  },
+  "REGION": {
+    "name": "Régions",
+    "icon": "map"
+  },
+  "BATIMENT": {
+    "name": "Bâtiments",
+    "icon": "building",
+    "geometry_type": "fill-extrusion",
+    "paint": {
+      "fill-extrusion-color": "#f8e2cf",
+      "fill-extrusion-opacity": 0.75,
+      "fill-extrusion-height": [
+        "interpolate",
+        ["linear"],
+        ["zoom"],
+        14,
+        0,
+        16,
+        ["get", "hauteur"]
+      ],
+      "fill-extrusion-base": [
+        "case",
+        [">=", ["get", "zoom"], 16],
+        ["get", "hauteur"],
+        0
+      ]
+    }
+  },
+  "CIMETIERE": {
+    "name": "Cimetières",
+    "icon": "cross"
+  },
+  "CONSTRUCTION_LINEAIRE": {
+    "name": "Constructions lineaires",
+    "icon": "grip-lines-vertical"
+  },
+  "CONSTRUCTION_PONCTUELLE": {
+    "name": "Constructions ponctuelles",
+    "icon": "dot-circle"
+  },
+  "CONSTRUCTION_SURFACIQUE": {
+    "name": "Constructions surfaciques",
+    "icon": "square"
+  },
+  "LIGNE_OROGRAPHIQUE": {
+    "name": "Lignes orographiques",
+    "icon": "bezier-curve"
+  },
+  "PYLONE": {
+    "name": "Pylônes",
+    "icon": "broadcast-tower"
+  },
+  "RESERVOIR": {
+    "name": "Réservoirs",
+    "icon": "box"
+  },
+  "TERRAIN_DE_SPORT": {
+    "name": "Terrains de sport",
+    "icon": "running"
+  },
+  "TOPONYMIE_BATI": {
+    "name": "Toponymies bâtis",
+    "icon": "house-user"
+  },
+  "BASSIN_VERSANT_TOPOGRAPHIQUE": {
+    "name": "Bassins versants topographique",
+    "icon": "water"
+  },
+  "COURS_D_EAU": {
+    "name": "Cours d'eau",
+    "icon": "water"
+  },
+  "DETAIL_HYDROGRAPHIQUE": {
+    "name": "Détails hydrographiques",
+    "icon": "water"
+  },
+  "NOEUD_HYDROGRAPHIQUE": {
+    "name": "Noeuds hydrographiques",
+    "icon": "sitemap"
+  },
+  "PLAN_D_EAU": {
+    "name": "Plans d'eau",
+    "icon": "water"
+  },
+  "SURFACE_HYDROGRAPHIQUE": {
+    "name": "Surfaces hydrographiques",
+    "icon": "water"
+  },
+  "TOPONYMIE_HYDROGRAPHIE": {
+    "name": "Toponymies hydrographies",
+    "icon": "water"
+  },
+  "TRONCON_HYDROGRAPHIQUE": {
+    "name": "Tronçons hydrographiques",
+    "icon": "water"
+  },
+  "DETAIL_OROGRAPHIQUE": {
+    "name": "Détails orographiques",
+    "icon": "mountain"
+  },
+  "LIEU_DIT_NON_HABITE": {
+    "name": "Lieux-dits non habités",
+    "icon": "map-pin"
+  },
+  "TOPONYMIE_LIEUX_NOMMES": {
+    "name": "Toponymies lieux nommes",
+    "icon": "map-marker-alt"
+  },
+  "ZONE_D_HABITATION": {
+    "name": "Zones d'habitation",
+    "icon": "house-user"
+  },
+  "HAIE": {
+    "name": "Haies",
+    "icon": "leaf"
+  },
+  "ZONE_DE_VEGETATION": {
+    "name": "Zones de végétation",
+    "icon": "tree"
+  },
+  "CANALISATION": {
+    "name": "Canalisation",
+    "icon": "faucet"
+  },
+  "ERP": {
+    "name": "ERP",
+    "icon": "water"
+  },
+  "LIGNE_ELECTRIQUE": {
+    "name": "Lignes éléctriques",
+    "icon": "bolt"
+  },
+  "POSTE_DE_TRANSFORMATION": {
+    "name": "Postes de transformation",
+    "icon": "bolt",
+    "geometry_type": "fill",
+    "paint": {
+      "fill-color": "#DFE8D5",
+      "fill-outline-color": "#CFD8C5"
+    }
+  },
+  "TOPONYMIE_SERVICES_ET_ACTIVITES": {
+    "name": "Toponymies services et activités",
+    "icon": "shopping-cart"
+  },
+  "ZONE_D_ACTIVITE_OU_D_INTERET": {
+    "name": "Zones d'activité ou d'intérêt",
+    "icon": "map-signs"
+  },
+  "AERODROME": {
+    "name": "Aérodromes",
+    "icon": "plane-departure"
+  },
+  "EQUIPEMENT_DE_TRANSPORT": {
+    "name": "Equipements de transport",
+    "icon": "bus",
+    // "geometry_type": "circle",
+    "paint": {
+      "circle-radius": 5,
+      "circle-color": "#E2A52A",
+      "circle-stroke-width": 1,
+      "circle-stroke-color": "#808080"
+    }
+  },
+  "ITINERAIRE_AUTRE": {
+    "name": "Itineraires autre",
+    "icon": "road"
+  },
+  "NON_COMMUNICATION": {
+    "name": "Non communication",
+    "icon": "question-circle"
+  },
+  "PISTE_D_AERODROME": {
+    "name": "Pistes d'aérodrome",
+    "icon": "plane-arrival"
+  },
+  "POINT_DE_REPERE": {
+    "name": "Points de repère",
+    "icon": "crosshairs"
+  },
+  "POINT_DU_RESEAU": {
+    "name": "Points du réseau",
+    "icon": "network-wired",
+    // "geometry_type": "circle",
+    "paint": {
+      "circle-radius": 5,
+      "circle-color": "#1C62A6",
+      "circle-stroke-width": 1,
+      "circle-stroke-color": "#808080"
+    }
+  },
+  "ROUTE_NUMEROTEE_OU_NOMMEE": {
+    "name": "Routes numerotée ou nommée",
+    "icon": "road"
+  },
+  "SECTION_DE_POINTS_DE_REPERE": {
+    "name": "Sections de points de repère",
+    "icon": "circle-notch"
+  },
+  "TOPONYMIE_TRANSPORT": {
+    "name": "Toponymies transport",
+    "icon": "bus-alt"
+  },
+  "TRANSPORT_PAR_CABLE": {
+    "name": "Transports par cable",
+    "icon": "caravan"
+  },
+  "TRONCON_DE_ROUTE": {
+    "name": "Tronçons de route",
+    "icon": "road",
+    "geometry_type": "line",
+    "paint": {
+      "line-width": ["get", "largeur"],
+      "line-color": "rgba(255,255,255,0.15)"
+    }
+  },
+  "TRONCON_DE_VOIE_FERREE": {
+    "name": "Tronçons de voie ferrée",
+    "icon": "train",
+    "geometry_type": "line",
+    "paint": {
+      "line-dasharray": [0.8, 0.1, 0.1, 0.1],
+      "line-width": 2.5,
+      "line-color": "#444"
+    }
+  },
+  "VOIE_FERREE_NOMMEE": {
+    "name": "Voies ferrés nommées",
+    "icon": "train"
+  },
+  "VOIE_NOMMEE": {
+    "name": "Voies nommées",
+    "icon": "road"
+  },
+  "VOIE_NOMMEE_BETA": {
+    "name": "Voies nommées beta",
+    "icon": "road"
+  },
+  "FORET_PUBLIQUE": {
+    "name": "Forêts publiques",
+    "icon": "tree"
+  },
+  "PARC_OU_RESERVE": {
+    "name": "Parcs ou réserves",
+    "icon": "tree"
+  },
+  "TOPONYMIE_ZONES_REGLEMENTEES": {
+    "name": "Toponymies zones réglementées",
+    "icon": "map-signs"
+  },
+  "EMPRISE": {
+    "name": "Emprises",
+    "icon": "square"
+  }
+}

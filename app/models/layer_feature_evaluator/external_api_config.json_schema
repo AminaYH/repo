@@ -1,0 +1,60 @@
+{
+  "type": "object",
+  "$id": "http://json-schema.org/draft-04/schema#",
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "properties": {
+    "api": {
+      "properties": {
+        "method": {
+          "name": "method",
+          "title": "Method",
+          "type": "string",
+          "enum": [
+            "GET",
+            "POST",
+            "PUT"
+          ]
+        },
+        "endpoint": {
+          "name": "endpoint",
+          "title": "Endpoint",
+          "type": "string",
+          "pattern": "http[s]?://(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\\(\\),]|(?:%[0-9a-fA-F][0-9a-fA-F]))+",
+          "message": {
+              "required": "Date of Birth is Required Property",
+              "pattern": "Correct format of Date Of Birth is dd-mmm-yyyy"
+          }
+        },
+        "authentication": {
+          "name": "authentication",
+          "title": "Authentication",
+          "type": "object",
+          "properties": {
+            "username": {
+              "name": "username",
+              "title": "Username",
+              "type": "string"
+            },
+            "password": {
+              "name": "password",
+              "title": "Password",
+              "type": "string"
+            }
+          },
+          "dependencies": {
+            "username": [
+              "password"
+            ],
+            "password": [
+              "username"
+            ]
+          }
+        }
+      },
+      "required": [
+        "method",
+        "endpoint"
+      ]
+    }
+  }
+}

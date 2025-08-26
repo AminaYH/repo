@@ -1,0 +1,447 @@
+{
+  "BATIMENT": {
+    "name": "Bâtiments",
+    "icon": "building",
+    "geometry_type": "fill-extrusion",
+    "paint": {
+      "fill-extrusion-color": "#f8e2cf",
+      "fill-extrusion-opacity": 0.75,
+      "fill-extrusion-height": [
+        "interpolate",
+        ["linear"],
+        ["zoom"],
+        14,
+        0,
+        16,
+        ["get", "hauteur"]
+      ],
+      "fill-extrusion-base": [
+        "case",
+        [">=", ["get", "zoom"], 16],
+        ["get", "hauteur"],
+        0
+      ]
+    }
+  },
+  "POSTE_DE_TRANSFORMATION": {
+    "name": "Postes de transformation",
+    "icon": "bolt",
+    "type": "stake",
+    "geometry_type": "fill",
+    "paint": {
+      "fill-color": "#DFE8D5",
+      "fill-outline-color": "#CFD8C5"
+    }
+  },
+  "ZONE_D_ACTIVITE_OU_D_INTERET": {
+    "name": "Zones d'activité ou d'intérêt",
+    "icon": "map-signs",
+    "geometry_type": "fill",
+    "type": "static",
+    "children": [
+      {
+        "name": "Santé",
+        "type": "stake",
+        "geometry_type": "fill",
+        "paint": {
+          "fill-color": "red",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "categorie = 'Santé'",
+        "icon": "hospital",
+        "features": [
+          {
+            "public_name": "Nature",
+            "attribute_name": "nature",
+            "searchable": true
+          },
+          {
+            "public_name": "Nom",
+            "attribute_name": "toponyme",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune"
+          }
+        ]
+      },
+      {
+        "name": "Sécurité / Secours",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "darkblue",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "categorie = 'Administratif ou militaire' AND nature IN ('Caserne de pompiers','Gendarmerie','Police','Surveillance maritime')",
+        "icon": "shield-alt",
+        "features": [
+          {
+            "public_name": "Nature",
+            "attribute_name": "nature",
+            "searchable": true
+          },
+          {
+            "public_name": "Nom",
+            "attribute_name": "toponyme",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune"
+          }
+        ]
+      },
+      {
+        "name": "Administratif",
+        "geometry_type": "fill",
+        "paint": {
+          "fill-color": "lightblue",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "categorie = 'Administratif ou militaire' AND nature NOT IN ('Borne','Caserne','Caserne de pompiers','Enceinte militaire','Gendarmerie','Ouvrage militaire','Police','Surveillance maritime')",
+        "icon": "dharmachakra",
+        "features": [
+          {
+            "public_name": "Nature",
+            "attribute_name": "nature",
+            "searchable": true
+          },
+          {
+            "public_name": "Nom",
+            "attribute_name": "toponyme",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune"
+          }
+        ]
+      },
+      {
+        "name": "Militaire",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "magenta",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "categorie = 'Administratif ou militaire' AND nature IN ('Caserne','Enceinte militaire','Ouvrage militaire')",
+        "icon": "fighter-jet",
+        "features": [
+          {
+            "public_name": "Nature",
+            "attribute_name": "nature",
+            "searchable": true
+          },
+          {
+            "public_name": "Nom",
+            "attribute_name": "toponyme",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune"
+          }
+        ]
+      },
+      {
+        "name": "Enseignement / sciences",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "green",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "categorie = 'Science et enseignement'",
+        "icon": "school",
+        "features": [
+          {
+            "public_name": "Nature",
+            "attribute_name": "nature",
+            "searchable": true
+          },
+          {
+            "public_name": "Nom",
+            "attribute_name": "toponyme",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune"
+          }
+        ]
+      },
+      {
+        "name": "Sport",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "pink",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "categorie = 'Sport'",
+        "icon": "running",
+        "features": [
+          {
+            "public_name": "Nature",
+            "attribute_name": "nature",
+            "searchable": true
+          },
+          {
+            "public_name": "Nom",
+            "attribute_name": "toponyme",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune"
+          }
+        ]
+      },
+      {
+        "name": "Culture et loisirs",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "lightgreen",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "categorie = 'Culture et loisirs'",
+        "icon": "umbrella-beach",
+        "features": [
+          {
+            "public_name": "Nature",
+            "attribute_name": "nature",
+            "searchable": true
+          },
+          {
+            "public_name": "Nom",
+            "attribute_name": "toponyme",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune"
+          }
+        ]
+      },
+      {
+        "name": "Culte",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "burlywood",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "categorie = 'Religieux'",
+        "icon": "church",
+        "features": [
+          {
+            "public_name": "Nature",
+            "attribute_name": "nature",
+            "searchable": true
+          },
+          {
+            "public_name": "Nom",
+            "attribute_name": "toponyme",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune"
+          }
+        ]
+      },
+      {
+        "name": "Industriel et commercial",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "lightgray",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "categorie = 'Industriel et commercial' AND nature <> 'Déchèterie' AND nature <> 'Centrale électrique'",
+        "icon": "industry",
+        "features": [
+          {
+            "public_name": "Nature",
+            "attribute_name": "nature",
+            "searchable": true
+          },
+          {
+            "public_name": "Nom",
+            "attribute_name": "toponyme",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune"
+          }
+        ]
+      },
+      {
+        "name": "Centrale électrique",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "grey",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{nat_detail}",
+        "parent_filter": "categorie = 'Industriel et commercial' AND nature = 'Centrale électrique'",
+        "icon": "bolt",
+        "features": [
+          {
+            "public_name": "Nature",
+            "attribute_name": "nature",
+            "searchable": true
+          },
+          {
+            "public_name": "Nom",
+            "attribute_name": "toponyme",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune"
+          }
+        ]
+      },
+      {
+        "name": "Gestion des eaux",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "cyan",
+          "fill-opacity": 0.5
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "categorie = 'Gestion des eaux'",
+        "icon": "hand-holding-water",
+        "features": [
+          {
+            "public_name": "Nature",
+            "attribute_name": "nature",
+            "searchable": true
+          },
+          {
+            "public_name": "Nom",
+            "attribute_name": "toponyme",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune"
+          }
+        ]
+      },
+      {
+        "name": "Gestion des déchets",
+        "geometry_type": "fill",
+        "type": "stake",
+        "paint": {
+          "fill-color": "brown",
+          "fill-opacity": 0.3
+        },
+        "label_format": "%{toponyme} - %{commune}",
+        "parent_filter": "categorie = 'Industriel et commercial' AND nature = 'Déchèterie'",
+        "icon": "trash",
+        "features": [
+          {
+            "public_name": "Nature",
+            "attribute_name": "nature",
+            "searchable": true
+          },
+          {
+            "public_name": "Nom",
+            "attribute_name": "toponyme",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune"
+          }
+        ]
+      }
+    ]
+  },
+  "EQUIPEMENT_DE_TRANSPORT": {
+    "name": "Equipements de transport",
+    "icon": "bus",
+    "type": "stake",
+    "geometry_type": "fill",
+    "paint": {
+      "fill-color": "pink",
+      "fill-opacity": 0.5
+    },
+    "label_format": "%{toponyme} %{nature}",
+    "features": [
+      {
+        "public_name": "Nom",
+        "attribute_name": "toponyme",
+        "searchable": true
+      },
+      {
+        "public_name": "Nature",
+        "attribute_name": "nature",
+        "searchable": true
+      }
+    ]
+  },
+  "TRONCON_DE_ROUTE": {
+    "name": "Tronçons de route",
+    "icon": "road",
+    "type": "dynamic",
+    "geometry_type": "line",
+    "paint": {
+      "line-width": ["get", "largeur"],
+      "line-color": "rgba(255,255,255,0.15)"
+    },
+    "features": [
+      {
+        "public_name": "Largeur",
+        "attribute_name": "largeur"
+      },
+      {
+        "public_name": "Classification",
+        "attribute_name": "cl_admin"
+      },
+      {
+        "public_name": "Numéro",
+        "attribute_name": "numero"
+      },
+      {
+        "public_name": "Nom",
+        "attribute_name": "nom_ban_g"
+      }
+    ]
+  },
+  "TRONCON_DE_VOIE_FERREE": {
+    "name": "Tronçons de voie ferrée",
+    "icon": "train",
+    "type": "dynamic",
+    "geometry_type": "line",
+    "paint": {
+      "line-dasharray": [0.8, 0.1, 0.1, 0.1],
+      "line-width": 2.5,
+      "line-color": "#444"
+    },
+    "features": [
+      {
+        "public_name": "ID VFN",
+        "attribute_name": "id_vfn"
+      }
+    ]
+  }
+}

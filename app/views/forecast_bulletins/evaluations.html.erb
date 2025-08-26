@@ -1,0 +1,72 @@
+<div class="card card-medium">
+  <div class="card-header">
+    <h2><%= t 'LayerFeatureEvaluators' %> - <%= @forecast_bulletin.name %> @ <%= @forecast_bulletin.forecast_alternative.name %> (<%= @forecast_bulletin.forecastable_model.name %>)</h2>
+  </div>
+  <div class="card-body">
+    <table class="table table-striped">
+      <thead class="thead-dark">
+        <tr>
+          <th>Évaluateur</th>
+          <th>Réception</th>
+          <th>Début de traitement</th>
+          <th>Fin de traitement</th>
+          <th>Durée du traitement</th>
+          <th>Statut</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @layer_feature_evaluators.each do |evaluator| %>
+          <% last_result_registering = @forecast_bulletin.last_evaluation(evaluator) %>
+          <tr>
+            <td><%= link_to t(evaluator.type), forecastable_model_layer_feature_evaluator_path(@forecastable_model, evaluator) %></td>
+            <% if last_result_registering.present? %>
+              <td><%=l last_result_registering.created_at, format: :tech %></td>
+              <td><%= last_result_registering.started_at && l(last_result_registering.started_at, format: :tech) %></td>
+              <td><%= last_result_registering.completed_at && l(last_result_registering.completed_at, format: :tech) %></td>
+              <td><%= last_result_registering.elapsed_time && ActiveSupport::Duration.build(last_result_registering.elapsed_time).inspect %></td>
+              <td>
+                <% log_path = forecastable_model_layer_feature_evaluator_result_registering_path(@forecast_bulletin.forecastable_model, evaluator, last_result_registering) %>
+                <%= raw(
+                case last_result_registering.status
+                when 'pending' then link_to %(<span id="result_registering_status_#{last_result_registering.id}"><span class="text-warning"><i title="Registering queued" class="fas fa-clock-o"></i> En attente</span></span>).html_safe, log_path
+                when 'completed' then link_to '<span class="text-success"><i title="Registering completed" class="fas fa-check"></i> Terminé</span>'.html_safe, log_path
+                when 'completed_with_errors' then 
+                  link_to %(
+                    <span class="text-warning">
+                      <i title="Registering completed with errors" class="fas fa-exclamation-triangle"></i> 
+                      Terminé
+                    </span>
+                    <span class="badge badge-warning badge-pill text-white mx-2" title="#{last_result_registering.logs.errors.count} erreurs"=>#{last_result_registering.logs.errors.count}</span>
+                    
+                    ).html_safe, log_path
+                  
+                when 'failed' then link_to '<span class="text-danger"><i title="Registering failed" class="fas fa-times"></i> Echoué</span>'.html_safe, log_path
+                when 'processing' then link_to %(<span id="result_registering_status_#{last_result_registering.id}"><span class="text-info"><i title="Registering processing" class="fas fa-spinner fa-pulse fa-cog"></i> En cours </span></span>).html_safe, log_path
+                end)
+              %>
+              </td>
+              <td class="text-right">
+                <%= link_to raw("<i class='fas fa-download text-primary mx-2'></i>"), rails_blob_path(last_result_registering.result_data, disposition: 'preview') if last_result_registering.result_data.attached? %>
+                <%= link_to raw("<i class='fas fa-trash text-danger mx-2'></i>"), forecastable_model_layer_feature_evaluator_result_registering_path(@forecast_bulletin.forecastable_model, evaluator, last_result_registering), method: :delete, data: { confirm: t("Are_you_sure") } %></td>
+            </td>
+          <% else %>
+            <td colspan=7 class="text-secondary text-center">Aucune évaluation effectuée</td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <div class="row">
+    <div class="col-sm-9"></div>
+    <div class="col-sm-3 text-right">
+      <%= link_to t('Back'), "javascript:history.back()", class:"btn btn-primary" %>
+    </div>
+  </div>
+</div>
+</div>
+<%= javascript_tag do %>
+  document.addEventListener("turbo:load", function() {
+  Keyros.observeResultProcessingChannel()
+  });
+<% end %>

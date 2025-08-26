@@ -1,0 +1,10 @@
+<li class="menu-item-has-children dropdown">
+  <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    <i class="fas fa-globe menu-icon"></i> Fonds de carte
+  </a>
+  <ul class="sub-menu children dropdown-menu">
+    <% %w(OSM Sombre Ortho).each do |layer| %>
+      <%= render "layer_options", layer: layer %>
+    <% end %>
+  </ul>
+</li>

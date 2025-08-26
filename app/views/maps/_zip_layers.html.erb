@@ -1,0 +1,23 @@
+<h3 class="menu-title"><i class="fas fa-water"></i> Couches ZIP</h3>
+<% %W(Alfortville Chatou Paris-Austerlitz).each do |station| %>
+  <li class="menu-item-has-children dropdown">
+    <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+      <%= station %>
+    </a>
+    <ul class="sub-menu children dropdown-menu">
+      <% %W(0.6 0.7 0.8 0.85 0.9 1.0 1.05 1.15).each do |scenario| %>
+        <li class="row">
+          <% layer = scenario %>
+          <div class="col-5">
+            <a href="#" class="visible-layer" data-layer="<%= layer %>">
+              <i class="far fa-eye-slash"> <%= layer %></i>
+            </a>
+          </div>
+          <div class="col-7">
+            <input style="width: 80px" class="slider layer-opacity" type="text" data-layer="<%= layer %>" data-slider-min="0" data-slider-max="1" data-slider-step="0.1" data-slider-value="1"/>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  </li>
+<% end %>

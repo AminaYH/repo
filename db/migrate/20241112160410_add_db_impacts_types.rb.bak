@@ -1,0 +1,13 @@
+class AddDbImpactsTypes < ActiveRecord::Migration[7.1]
+  def up
+    execute "CREATE TYPE public.num_impact AS (impacted integer, total integer);"
+    execute "CREATE TYPE public.feature_impacts AS (areas public.area_impact, lengths public.length_impact, buildings public.num_impact, roads public.num_impact)"
+    execute "UPDATE \"feature_threats\" SET impact=('{\"areas\":' || impact::varchar || '}')::jsonb WHERE (feature_type NOT LIKE '%BatimentsFeatures%' AND feature_type NOT LIKE '%TronconsDeRouteFeatures%')"
+  end
+
+  def down
+    execute "DROP TYPE public.feature_impacts;"
+    execute "DROP TYPE public.num_impact;"
+    execute "UPDATE \"feature_threats\" SET impact=impact->>'areas' WHERE (feature_type NOT LIKE '%BatimentsFeatures%' AND feature_type NOT LIKE '%TronconsDeRouteFeatures%')"
+  end
+end

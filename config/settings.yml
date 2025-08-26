@@ -1,0 +1,104 @@
+host: <%= ENV.fetch("HOST", "localhost:3000") %>
+extra_hosts: <%= ENV.fetch("EXTRA_HOSTS", '').split(',') %>
+keyros_documentation_url: <%= ENV.fetch("KEYROS_DOCUMENTATION_URL", "http://localhost:8000") %>
+
+mailer_email: <%= Rails.application.credentials.dig(:mailer, :email) || ENV.fetch("MAILER_EMAIL", "no-reply@keyros.org") %>
+mailer_password: <%= Rails.application.credentials.dig(:mailer, :password) || ENV.fetch("MAILER_PASSWORD", nil) %>
+mailer_replyto: <%= ENV.fetch("MAILER_REPLYTO", nil) %>
+mailer_server: <%= Rails.application.credentials.dig(:mailer, :server) || ENV.fetch("MAILER_SERVER", "ssl0.ovh.net") %>
+mailer_port: <%= Rails.application.credentials.dig(:mailer, :port) || ENV.fetch("MAILER_PORT", "587") %>
+mailer_disabled: <%= ENV.fetch("MAILER_DISABLED", false) %>
+
+# Backup settings
+backup_storage: <%= ENV.fetch("BACKUP_STORAGE", 's3') %>
+backup_local_path: <%= ENV.fetch("BACKUP_LOCAL_PATH", '/opt/backups') %>
+backup_s3_access_key_id: <%= ENV.fetch("BACKUP_S3_ACCESS_KEY_ID", nil) %>
+backup_s3_secret_access_key: <%= ENV.fetch("BACKUP_S3_SECRET_ACCESS_KEY", nil) %>
+backup_s3_region: <%= ENV.fetch("BACKUP_S3_REGION", 'eu-west-1') %>
+backup_s3_bucket: <%= ENV.fetch("BACKUP_S3_BUCKET", 'projections-backups') %>
+backup_at: <%= ENV.fetch("BACKUP_TIME", "03:00") %>
+
+# Only display connexion test page
+connexion_test_mode: <%= ENV.fetch('CONNEXION_TEST_MODE', false) %>
+
+# Redis
+redis_host: <%= ENV.fetch("REDIS_HOST", 'redis') %>
+redis_password: <%= ENV.fetch("REDIS_PASSWORD", nil) %>
+
+# Geoserver & layers
+geoserver_host: <%= ENV.fetch("GEOSERVER_HOST", 'geoserver') %>
+geoserver_port: <%= ENV.fetch("GEOSERVER_PORT", '8080') %>
+geoserver_username: <%= ENV.fetch("GEOSERVER_ADMIN_USER", 'admin') %>
+geoserver_password: <%= ENV.fetch("GEOSERVER_ADMIN_PASSWORD", 'geoserver') %>
+map_icons_magnification: <%= ENV.fetch('MAP_ICONS_MAGNIFICATION', 1)%>
+shapefiles_folder: <%= ENV.fetch('SHAPEFILES_FOLDER', '/opt/shapefiles') %>
+default_layer_workspace: <%= ENV.fetch("LAYERS_WORKSPACE", 'topp') %>
+layers_schema: <%= ENV.fetch("LAYERS_SCHEMA", 'layers') %>
+layer_importer_url: <%= ENV.fetch("LAYER_IMPORTER_URL", 'http://layer-importer:10000') %>
+tegola_url: <%= ENV.fetch("TEGOLA_URL", "http://tegola:8080/tegola") %>
+api_key: <%= ENV.fetch("API_KEY", 'f5434151-d4af-4b3e-829b-89c22b3f391c') %>
+
+# ArangoDB
+arango_url: <%= ENV.fetch("ARANGO_URL", 'arangodb:8529') %>
+arango_user: <%= ENV.fetch("ARANGO_USER", 'keyros') %>
+arango_password: <%= ENV.fetch("ARANGO_PASSWORD", 'yourpassword') %>
+arango_database: <%= ENV.fetch("ARANGO_DATABASE", 'projections') %>
+
+# Proejctions version
+version: <%= Integer(ENV.fetch("PROJECTIONS_VERSION", '1')) %>
+v1: <%= Integer(ENV.fetch("PROJECTIONS_VERSION", '1')) == 1 %>
+v2: <%= Integer(ENV.fetch("PROJECTIONS_VERSION", '1')) == 2 %>
+projections_version: <%= ENV.fetch("PROJECTIONS_BUILD_VERSION", '1.0') %>
+projections_build_date: <%= ENV.fetch("PROJECTIONS_BUILD_DATE", '2020-01-01') %>
+projections_build_revision: <%= ENV.fetch("PROJECTIONS_BUILD_REVISION", '---') %>
+projections_environment: <%= ENV.fetch("PROJECTIONS_ENVIRONMENT", ENV.fetch("HOSTNAME", 'unknown')) %>
+
+# Client customizations
+client_logo: <%= ENV.fetch("CLIENT_LOGO", nil) %>
+license:
+  expiration_date: <%= Rails.application.credentials.dig :license, :expiration_date %>
+  users:
+    total: <%= Integer(Rails.application.credentials.dig(:license, :users, :total) || ENV.fetch('PROJECTIONS_MAX_USERS', 10)) %>
+    admin: <%= Integer(Rails.application.credentials.dig(:license, :users, :admin) || ENV.fetch('PROJECTIONS_MAX_ADMINS', 2)) %>
+
+# Keyros tools
+track_coverage: <%= ActiveModel::Type::Boolean.new.cast(ENV.fetch('TRACK_COVERAGE', Rails.env.development?)) %>
+
+# AWS
+aws_access_key_id: <%= ENV.fetch("AWS_ACCESS_KEY_ID", nil) %>
+aws_secret_access_key: <%= ENV.fetch("AWS_SECRET_ACCESS_KEY", nil) %>
+aws_s3_bucket: <%= ENV.fetch("AWS_S3_BUCKET", nil) %>
+aws_s3_region: <%= ENV.fetch("AWS_S3_REGION", nil) %>
+aws_http_wire_trace: <%= ActiveModel::Type::Boolean.new.cast(ENV.fetch('AWS_HTTP_WIRE_TRACE', Rails.env.development?)) %>
+
+# SCW
+scw_access_key_id: <%= ENV.fetch("SCW_ACCESS_KEY_ID", nil) %>
+scw_secret_access_key: <%= ENV.fetch("SCW_SECRET_ACCESS_KEY", nil) %>
+scw_s3_bucket: <%= ENV.fetch("SCW_S3_BUCKET", nil) %>
+scw_s3_region: <%= ENV.fetch("SCW_S3_REGION", nil) %>
+scw_http_wire_trace: <%= ActiveModel::Type::Boolean.new.cast(ENV.fetch('SCW_HTTP_WIRE_TRACE', Rails.env.development?)) %>
+
+# Authentification
+ldap_authenticatable: <%= ENV['LDAP_HOST'].present? %>
+saml_authenticatable: <%= ENV['IDP_NAME'].present? %>
+idp:
+  name: <%= ENV.fetch("IDP_NAME", nil) %>
+  sp_entity_id: <%= ENV.fetch("SP_ENTITY_ID", nil) %>
+  idp_entity_id: <%= ENV.fetch("IDP_ENTITY_ID", nil) %>
+  sso_service_url: <%= ENV.fetch("IDP_SSO_URL", nil) %>
+  sso_binding: <%= ENV.fetch("IDP_SSO_BINDING", "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect") %>
+  slo_service_url: <%= ENV.fetch("IDP_SLO_URL", nil) %>
+  authn_context: <%= ENV.fetch("IDP_AUTHN_CONTEXT", "") %>
+  cert_fingerprint: <%= ENV.fetch("IDP_CERT_FINGERPRINT", nil) %>
+  cert_fingerprint_algorithm: <%= ENV.fetch("IDP_CERT_FINGERPRINT_ALGORITHM", "http://www.w3.org/2000/09/xmldsig#sha1") %>
+  name_identifier_format: <%= ENV.fetch("IDP_NAME_IDENTIFIER_FORMAT", "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress") %>
+  assertion_consumer_service_binding: <%= ENV.fetch("IDP_ASSERTION_CONSUMER_SERVICE_BINDING", "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST") %>
+
+# Feature flags
+features:
+  v1:
+    - features#search
+  v2:
+    - dependencies
+    - features#search
+    - events

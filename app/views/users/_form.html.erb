@@ -1,0 +1,104 @@
+<%= bootstrap_form_with(model: user, local: true,
+                        layout: :horizontal,
+                        
+                        label_col: "col-sm-4", control_col: "col-sm-8") do |form| %>
+  <% if user.errors.any? %>
+    <%= errors_for(user) %>
+  <% end %>
+  <% unless user.is_ad? %>
+  <div class="card card-inner">
+    <div class="card-header">
+      Informations
+    </div>
+    <div class="card-body">
+    <% if @organisation.allow_api_users %>
+      <div class="form-group row">
+        <label class="col-form-label col-sm-2" for="user[api_only]"><%= User.human_attribute_name :api_only %> ?</label>
+        <div class="col-sm-4">
+          <label class="switch switch-success switch-3d">
+            <%= hidden_field_tag "user[api_only]", false %>
+            <%= check_box_tag "user[api_only]", true,
+                                              user.api_only?,
+                                              class: "switch-input form-control form-check-input" %>
+            <span data-on="Oui" data-off="Non" class="switch-label"></span>
+            <span class="switch-handle"></span>
+          </label>
+        </div>
+      </div>
+    <% end %>
+    <% if current_user.superadmin? %>
+      <% unless @organisation && @organisation.workspace != "public" %>
+        <%= form.select :organisation_id,
+                        Organisation.all.map { |t| [t.name, t.id] },
+                        id: :organisation_id,
+                        class: "form-control"  %>
+      <% else %>
+        <%= form.hidden_field :organisation_id, value: @organisation.id %>
+      <% end%>
+    <% elsif current_user.organisation != @organisation %>
+      <%= form.hidden_field :organisation_id, value: @organisation.id %>
+    <% end %>
+    <%# <%= form.text_field :username %> 
+    <%= form.email_field :email %>
+    <% if policy(user).edit_password? %>
+      <%= form.password_field :password, autocomplete: false, placeholder: t(:leave_blank_if_you_dont_want_to_change_it), readonly:"readonly", onfocus:"javascript: this.removeAttribute('readonly')", class: "form-control" %>
+      <%= form.password_field :password_confirmation %>
+    <% end %>
+    <%= form.text_field :first_name %>
+    <%= form.text_field :last_name %>
+  <% end %>
+</div></div>
+<div class="card card-inner">
+  <div class="card-header">Droits d'accès</div>
+  <div class="card-body">
+    <%= form.select :role_id,
+                        Role.visible_by(current_user, @organisation).by_precedence.map { |role| [t(role.name), role.id] },
+                        id: "user-role",
+                        class: "form-control"  %>
+    <% Role.visible_by(current_user, @organisation).by_precedence.map do |role| %>
+    <div id="role-desc-<%= role.id %>" class="alert-role <%= user.has_role?(role, strict: true) ? "" : "d-none" %>">
+          <p><%= t(role.name+"_desc") %></p>
+          <p><b>Exemple d'utilisateur type : </b><%= t(role.name+"_ex") %></p>
+    </div>
+    <% end %>
+  </div>
+</div>
+<div class="card card-inner">
+  <div class="card-header">Cellule(s)</div>
+  <div class="card-body">
+    
+ 
+  <div class="action-crisis-cells">
+    <% (@organisation || current_user.organisation).crisis_cells.each do |cell| %>
+      <label>
+        <%= check_box_tag "user[crisis_cell_ids][]", cell.id, @user.crisis_cells.include?(cell), style: "display: none" %>
+        <div style="background-color: <%= cell.color %>;mask-image: url('/crisis_cells/<%= cell.id %>/icon.svg')" >
+        </div>
+        <p><%= cell.name %></p>
+      </label>
+    <% end %>
+    </div>
+  </div>
+</div>
+<div class="text-center">
+  <%= form.submit "Enregistrer", :class => "btn btn-dark" %>
+</div>
+
+<% end %>
+
+<script type="application/javascript">
+  function initRoleDesc() {
+  if(!document.getElementById('user_role_id'))
+    return;
+  document.getElementById('user_role_id').addEventListener("change", function () {
+    var selectedValue = this.value;
+    var alerts = document.getElementsByClassName("alert-role");
+    Array.from(alerts).forEach(function(e){
+      e.classList.add('d-none');
+    })
+    document.getElementById('role-desc-'+selectedValue).classList.remove('d-none');
+  })
+}
+document.addEventListener("turbo:load", initRoleDesc);
+document.addEventListener("DOMContentLoaded", initRoleDesc);
+</script>

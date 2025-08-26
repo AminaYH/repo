@@ -1,0 +1,32 @@
+{
+  "name": "Adresses",
+  "type": "adress",
+  "icon": "dot-circle",
+  "geometry_type": "circle",
+  "paint": {},
+  "features": [
+    {
+      "public_name": "Numéro",
+      "attribute_name": "numero",
+      "searchable": true
+    },
+    {
+      "public_name": "Rep",
+      "attribute_name": "rep"
+    },
+    {
+      "public_name": "Voie",
+      "attribute_name": "nom_voie",
+      "searchable": true
+    },
+    {
+      "public_name": "Commune",
+      "attribute_name": "nom_com"
+    },
+    {
+      "public_name": "ZIP",
+      "attribute_name": "insee_com"
+    }
+  ],
+  "label_format": "%{numero}%{rep} %{nom_voie} - %{nom_com} %{insee_com}"
+}

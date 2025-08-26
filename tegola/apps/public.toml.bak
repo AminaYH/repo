@@ -1,0 +1,88 @@
+[[providers]]
+name = "topp"
+type = "mvt_postgis"
+uri = "postgres://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_NAME}?sslmode=${TEGOLA_POSTGIS_SSL}" # PostGIS connection string (required)
+srid = 3857         
+
+  [[providers.layers]]
+  name = "routes"
+  geometry_fieldname = "wkb_geometry"
+  geometry_type="multipolygon"
+  id_fieldname = "ogc_fid"
+  sql = "SELECT ST_AsMVTGeom(wkb_geometry, !BBOX!) AS wkb_geometry, id, CAST(nature AS varchar) AS nature, CAST(CONCAT(largeur, 'm') AS varchar) AS largeur, ogc_fid FROM layers.routes_features WHERE wkb_geometry && !BBOX!"
+
+  [[providers.layers]]
+  name = "reseau_electrique"
+  geometry_fieldname = "wkb_geometry"
+  geometry_type="multipolygon"
+  id_fieldname = "ogc_fid"
+  sql = "SELECT ST_AsMVTGeom(wkb_geometry, !BBOX!) AS wkb_geometry, CAST(nature AS varchar) AS nature, name, ogc_fid FROM layers.reseau_electrique_features WHERE wkb_geometry && !BBOX!"
+
+  [[providers.layers]]
+  name = "reseau_telecom"
+  geometry_fieldname = "wkb_geometry"
+  geometry_type="multipolygon"
+  id_fieldname = "ogc_fid"
+  sql = "SELECT ST_AsMVTGeom(wkb_geometry, !BBOX!) AS wkb_geometry, name, CAST(psrtype AS varchar) AS psrtype, ogc_fid FROM layers.reseau_telecom_features WHERE wkb_geometry && !BBOX!"
+
+
+  [[providers.layers]]
+  name = "chaufferies"
+  geometry_fieldname = "wkb_geometry"
+  geometry_type="point"
+  id_fieldname = "ogc_fid"
+  sql = "SELECT ST_AsMVTGeom(wkb_geometry, !BBOX!) AS wkb_geometry, name, ogc_fid FROM layers.chaufferies_features WHERE wkb_geometry && !BBOX!"
+
+
+  [[providers.layers]]
+  name = "zich"
+  geometry_fieldname = "wkb_geometry"
+  geometry_type="multipolygon"
+  id_fieldname = "ogc_fid"
+  sql = "SELECT ST_AsMVTGeom(wkb_geometry, !BBOX!) AS wkb_geometry, zone, ogc_fid FROM layers.zich_features WHERE wkb_geometry && !BBOX!"
+
+
+  [[providers.layers]]
+  name = "stations_assainissement"
+  geometry_fieldname = "wkb_geometry"
+  geometry_type="point"
+  id_fieldname = "ogc_fid"
+  sql = "SELECT ST_AsMVTGeom(wkb_geometry, !BBOX!) AS wkb_geometry, name, ogc_fid FROM layers.stations_assainissement_features WHERE wkb_geometry && !BBOX!"
+
+
+[[maps]]
+name = "topp"
+center = [2.34, 48.85, 11.0] # set the center of the map so the user is auto navigated to topp
+
+  [[maps.layers]]
+  provider_layer = "topp.routes"
+  min_zoom = 5
+  max_zoom = 20
+
+  [[maps.layers]]
+  provider_layer = "topp.reseau_electrique"
+  min_zoom = 5
+  max_zoom = 20
+
+  [[maps.layers]]
+  provider_layer = "topp.reseau_telecom"
+  min_zoom = 5
+  max_zoom = 20
+
+
+  [[maps.layers]]
+  provider_layer = "topp.chaufferies"
+  min_zoom = 5
+  max_zoom = 20
+
+
+  [[maps.layers]]
+  provider_layer = "topp.zich"
+  min_zoom = 5
+  max_zoom = 20
+
+
+  [[maps.layers]]
+  provider_layer = "topp.stations_assainissement"
+  min_zoom = 5
+  max_zoom = 20

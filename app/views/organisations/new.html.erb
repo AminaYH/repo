@@ -1,0 +1,10 @@
+<div class="card card-small">
+  <div class="card-header">
+    <%= back_button "javascript:history.back()" %>
+    <h2 class="form-header">Nouvelle <%= I18n.t "organisation" %></h2>
+  </div>
+  <div class="card-body">
+    <p id="notice"><%= notice %></p>
+    <%= render 'form', organisation: @organisation %>
+  </div>
+</div>

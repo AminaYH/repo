@@ -1,0 +1,2 @@
+class RoutesPolicy < ApplicationPolicy
+end

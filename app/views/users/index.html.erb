@@ -1,0 +1,16 @@
+<div class="card card-medium">
+  <div class="card-header">
+    <div class="actions pull-right d-flez">
+      <%= add_button t('create_user'), (can_act_as_superadmin?(@organisation) ? new_organisation_user_path : new_user_path) %>
+    </div>
+    <h2>
+      <% if multi_organisation? %>
+        <%= @organisation.name %>
+      <% else %>
+        Tous les utilisateurs
+      <% end %>
+    </h2>
+  </div>
+  <div class="card-body">
+    <%= render "index_users" %></div>
+</div>

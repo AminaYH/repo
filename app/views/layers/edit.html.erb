@@ -1,0 +1,3 @@
+<%- content_for :tab_content do %>
+  <%= react_component('LayersForm', props: {layerId: @layer.id, organisations: @organisations, geometryTypes: @geometry_types}) %>
+<%- end %>

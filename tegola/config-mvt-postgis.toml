@@ -1,0 +1,23 @@
+[webserver]
+port = ":8080"
+hostname = "localhost:8081"
+uri_prefix = "/tegola"
+
+[webserver.headers]
+Cache-Control = "s-maxage=3600"
+Access-Control-Allow-Origin = "*"
+
+[cache]
+type = "redis"
+address = "${REDIS_HOST_WITH_PORT}"
+password = "${REDIS_PASSWORD}"
+ttl = 10
+max_zoom = 18
+ssl = "${TEGOLA_REDIS_SSL}"
+db = 1
+
+[app_config_source]
+type = "file"  # could also be "s3" or "redis" or any other source type someone wants to implement
+dir = "/data/apps" # if relative, this path is relative to the location of the regular config file
+
+

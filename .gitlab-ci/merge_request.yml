@@ -1,0 +1,36 @@
+include:
+  - template: Jobs/Dependency-Scanning.gitlab-ci.yml
+  - template: Jobs/SAST.gitlab-ci.yml
+  - template: Jobs/Secret-Detection.gitlab-ci.yml
+
+semgrep-sast:
+  stage: test
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TITLE !~ "/^\[?(wip|draft)\]?.+$/i"'
+
+secret_detection:
+  stage: test
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TITLE !~ "/^\[?(wip|draft)\]?.+$/i"'
+
+".mr-rules":
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TITLE !~ "/^\[?(wip|draft)\]?.+$/i"'
+
+"build:dev":
+  stage: build
+  extends:
+    - ".build_target"
+    - ".mr-rules"
+
+"test:dev":
+  stage: test
+  extends:
+    - ".test"
+    - ".mr-rules"
+
+licenses:
+  stage: test
+  extends:
+    - ".licenses"
+    - ".mr-rules"

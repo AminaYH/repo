@@ -1,0 +1,34 @@
+default: &default
+  adapter: postgis
+  encoding: unicode
+  username: <%= ENV["POSTGRES_USER"] %>
+  password: <%= ENV["POSTGRES_PASSWORD"] %>
+  host: <%= ENV.fetch("POSTGRES_HOST") { 'postgis' } %>
+  port: <%= ENV.fetch("POSTGRES_PORT") { 5432 } %>
+  database: <%= ENV.fetch("POSTGRES_DB") { "projections_#{ENV.fetch('RAILS_ENV'){ 'development' } }" } %>
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  schema_search_path: projections,layers,public
+  reconnect: true
+
+# layer:
+#   <<: *default
+#   schema_search_path: layers,public
+
+development:
+  <<: *default
+  min_messages: log
+
+production:
+  <<: *default
+  database: projections_production
+  min_messages: log
+  connect_timeout: 2
+  checkout_timeout: 5
+  variables:
+    statement_timeout: 5000 # ms
+test: &test
+  <<: *default
+  database: projections_test<%= ENV['TEST_ENV_NUMBER'] %>
+
+cucumber:
+  <<: *test

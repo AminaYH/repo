@@ -1,0 +1,57 @@
+<!doctype html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang=""> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8" lang=""> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9" lang=""> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang=""> <!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Projections</title>
+    <meta name="description" content="Projections - Outil d'aide à la gestion de crise">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <%#= favicon_link_tag 'apple-touch-icon.png', rel: 'apple-touch-icon', type: 'image/png'  %>
+    <%= favicon_link_tag %>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= action_cable_meta_tag %>
+    <%= stylesheet_link_tag    'application', media: 'all', 'data-turbo-track': 'reload' %>
+    <%= javascript_pack_tag 'application' %>
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800' rel='stylesheet' type='text/css'>
+    <!-- <script type="text/javascript" src="https://cdn.jsdelivr.net/html5shiv/3.7.3/html5shiv.min.js"></script> -->
+  </head>
+  <body>
+    <%= render_flash_messages  dismissible: true  %>
+    <%= render 'users/session_validator' %>
+    <%= react_component('NavigationBar', props: {map_displayed: false}, html_options: { class: 'left-panel', tag: 'aside', id: 'left-panel' }) %>
+    <!-- Right Panel -->
+    <div id="right-panel" class="server-page">
+      <%#= render partial: "/layouts/header" %>
+      <div class="content">
+        <nav aria-label="breadcrumb">
+          <ol class='breadcrumb'>
+            <% breadcrumb_trail do |crumb| %>
+              <li class="breadcrumb-item <%= crumb.current? ? 'active' : '' %>">
+                <%= link_to crumb.name, crumb.url, (crumb.current? ? {'aria-current' => 'page'} : {}) %>
+              </li>
+            <% end %>
+          </ol>
+        </nav>
+        <div class="card card-medium">
+          <div class="card-header">
+            <h1>Documentation</h1>
+          </div>
+          <div class="card-body" id="documentation-content">
+            <%= content_for?(:content) ? yield(:content) : yield %>
+          </div>
+        </div>
+      </div>
+      <!-- .content -->
+    </div>
+    <!-- /#right-panel -->
+    <!-- Right Panel -->
+    <%= javascript_tag do %>
+      I18n.defaultLocale = "<%= I18n.default_locale %>";
+      I18n.locale = "<%= I18n.locale %>";
+    <% end %>
+  </body <%= "data-turbo='false'".html_safe if controller_name=="maps" %> >
+</html>

@@ -1,0 +1,46 @@
+site_name: Keyros Projections
+site_url: https://keyros.org
+dev_addr: 0.0.0.0:8000
+extra_css:
+  - stylesheets/extra.css
+plugins:
+  - search
+copyright: Copyright &copy; 2019-2024 Keyros S.A.S.
+repo_url: https://gitlab.com/keyros.org/projections
+repo_name: Projections
+theme:
+  name: material
+  logo: assets/logo.png
+
+  icon:
+    repo: fontawesome/brands/gitlab
+
+  features:
+    - navigation.instant
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.path
+    - toc.integrate
+    - navigation.top
+    - navigation.footer
+
+  palette:
+    # Palette toggle for light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+
+    # Palette toggle for dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+markdown_extensions:
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format

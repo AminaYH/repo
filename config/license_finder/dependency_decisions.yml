@@ -1,0 +1,402 @@
+---
+- - :permit
+  - MIT
+  - :who:
+    :why:
+    :versions: []
+    :when: 2020-04-13 21:56:52.267456089 Z
+- - :permit
+  - ISC
+  - :who:
+    :why:
+    :versions: []
+    :when: 2020-04-13 21:58:27.791172074 Z
+- - :permit
+  - pemrouz.mit-license.org
+  - :who:
+    :why:
+    :versions: []
+    :when: 2020-04-13 21:59:39.196918922 Z
+- - :permit
+  - Apache 2.0
+  - :who:
+    :why:
+    :versions: []
+    :when: 2020-04-13 22:01:42.403605140 Z
+- - :permit
+  - New BSD
+  - :who:
+    :why:
+    :versions: []
+    :when: 2020-04-13 22:03:48.823444843 Z
+- - :permit
+  - Simplified BSD
+  - :who:
+    :why:
+    :versions: []
+    :when: 2020-04-13 22:04:39.561862813 Z
+- - :permit
+  - CC0-1.0
+  - :who:
+    :why:
+    :versions: []
+    :when: 2020-04-13 22:06:19.765762377 Z
+- - :permit
+  - CC-BY-3.0
+  - &1
+    :who:
+    :why:
+    :versions: []
+    :when: 2020-04-13 22:07:30.503477593 Z
+- - :permit
+  - "(MIT AND BSD-3-Clause)"
+  - *1
+- - :permit
+  - UNKNOWN
+  - *1
+- - :permit
+  - Unlicense
+  - *1
+- - :permit
+  - "(MIT OR Apache-2.0)"
+  - &2
+    :who:
+    :why:
+    :versions: []
+    :when: 2020-04-13 22:08:16.774286280 Z
+- - :permit
+  - BSD-3-Clause OR MIT
+  - *2
+- - :permit
+  - MIT*
+  - *2
+- - :permit
+  - "(MIT OR Apache-2.0)"
+  - *2
+- - :permit
+  - CC-BY-4.0
+  - *2
+- - :permit
+  - Mozilla Public License 2.0
+  - &3
+    :who:
+    :why:
+    :versions: []
+    :when: 2020-04-13 22:09:25.801759165 Z
+- - :permit
+  - unknown
+  - *3
+- - :permit
+  - Public Domain
+  - *3
+- - :permit
+  - BSD*
+  - *3
+- - :permit
+  - "(BSD-3-Clause OR GPL-2.0)"
+  - *3
+- - :permit
+  - MIT (http://mootools.net/license.txt)
+  - *3
+- - :permit
+  - 2-clause BSDL
+  - *3
+- - :permit
+  - Mozilla Public License 2.0
+  - &4
+    :who:
+    :why:
+    :versions: []
+    :when: 2020-04-13 22:11:32.413664563 Z
+- - :permit
+  - unknown
+  - *4
+- - :permit
+  - Public Domain
+  - *4
+- - :permit
+  - BSD*
+  - *4
+- - :permit
+  - "(BSD-3-Clause OR GPL-2.0)"
+  - *4
+- - :permit
+  - MIT (http://mootools.net/license.txt)
+  - *4
+- - :permit
+  - 2-clause BSDL
+  - *4
+- - :permit
+  - ruby
+  - *4
+- - :permit
+  - Mozilla Public License 2.0
+  - &5
+    :who:
+    :why:
+    :versions: []
+    :when: 2020-04-13 22:11:59.869930583 Z
+- - :permit
+  - unknown
+  - *5
+- - :permit
+  - Public Domain
+  - *5
+- - :permit
+  - BSD*
+  - *5
+- - :permit
+  - "(BSD-3-Clause OR GPL-2.0)"
+  - *5
+- - :permit
+  - MIT (http://mootools.net/license.txt)
+  - *5
+- - :permit
+  - 2-clause BSDL
+  - *5
+- - :permit
+  - ruby
+  - *5
+- - :permit
+  - Zlib
+  - *5
+- - :permit
+  - "(MIT AND Zlib)"
+  - &6
+    :who:
+    :why:
+    :versions: []
+    :when: 2020-04-13 22:13:04.003730690 Z
+- - :permit
+  - WTFPL
+  - *6
+- - :approve
+  - tv4
+  - :who:
+    :why:
+    :versions: []
+    :when: 2020-04-13 22:14:17.895450159 Z
+- - :permit
+  - "(WTFPL OR MIT)"
+  - :who:
+    :why:
+    :versions: []
+    :when: 2020-04-13 22:14:49.853524787 Z
+- - :permit
+  - "(WTFPL OR MIT)"
+  - &7
+    :who:
+    :why:
+    :versions: []
+    :when: 2020-04-13 22:20:45.125344573 Z
+- - :permit
+  - "(MIT OR GPL-3.0)"
+  - *7
+- - :name_project
+  - Projections
+  - :who:
+    :why:
+    :versions: []
+    :when: 2020-04-13 22:26:31.351485327 Z
+- - :restrict
+  - AGPL-3.0
+  - :who:
+    :why:
+    :versions: []
+    :when: 2020-04-13 22:27:23.059130188 Z
+- - :restrict
+  - AGPL-3.0
+  - &8
+    :who:
+    :why:
+    :versions: []
+    :when: 2020-04-13 22:28:17.263257539 Z
+- - :restrict
+  - unknown
+  - *8
+- - :add_package
+  - fsevents
+  - 2.1.2
+  - &9
+    :who:
+    :why:
+    :versions: []
+    :when: 2020-04-13 22:31:36.558289099 Z
+- - :license
+  - fsevents
+  - MIT
+  - *9
+- - :homepage
+  - fsevents
+  - https://github.com/fsevents/fsevents/blob/master/LICENSE
+  - *9
+- - :approve
+  - fsevents
+  - *9
+- - :add_package
+  - fsevents
+  - 1.2.12
+  - &10
+    :who:
+    :why:
+    :versions: []
+    :when: 2020-04-13 22:31:47.179557532 Z
+- - :license
+  - fsevents
+  - MIT
+  - *10
+- - :homepage
+  - fsevents
+  - https://github.com/fsevents/fsevents/blob/master/LICENSE
+  - *10
+- - :approve
+  - fsevents
+  - *10
+- - :add_package
+  - fsevents
+  - 1.2.12
+  - &11
+    :who:
+    :why:
+    :versions: []
+    :when: 2020-04-13 22:31:57.804068136 Z
+- - :license
+  - fsevents
+  - MIT
+  - *11
+- - :homepage
+  - fsevents
+  - https://github.com/fsevents/fsevents/blob/master/LICENSE
+  - *11
+- - :approve
+  - fsevents
+  - *11
+- - :ignore_group
+  - test
+  - :who:
+    :why:
+    :versions: []
+    :when: 2020-05-06 21:52:03.345237713 Z
+- - :ignore_group
+  - development
+  - :who:
+    :why:
+    :versions: []
+    :when: 2020-05-06 21:52:09.741607043 Z
+- - :permit
+  - "(MIT OR CC0-1.0)"
+  - :who:
+    :why:
+    :versions: []
+    :when: 2020-05-06 23:29:58.637961961 Z
+- - :permit
+  - BSD
+  - :who:
+    :why:
+    :versions: []
+    :when: 2020-05-06 23:30:07.923887612 Z
+- - :approve
+  - rgeo-activerecord
+  - :who:
+    :why:
+    :versions: []
+    :when: 2020-05-06 23:34:49.258397895 Z
+- - :approve
+  - rgeo-activerecord
+  - :who:
+    :why:
+    :versions:
+    - 6.2.1
+    :when: 2020-05-06 23:37:12.116634068 Z
+- - :approve
+  - rgeo
+  - :who:
+    :why:
+    :versions:
+    - 2.1.1
+    :when: 2020-05-06 23:37:43.767832894 Z
+- - :unrestrict
+  - unknown
+  - :who:
+    :why:
+    :versions: []
+    :when: 2020-05-06 23:40:03.212710415 Z
+- - :ignore_group
+  - devDependencies
+  - :who:
+    :why:
+    :versions: []
+    :when: 2020-05-07 00:42:34.313939672 Z
+- - :permit
+  - BSD-3-Clause OR MIT
+  - :who:
+    :why:
+    :versions: []
+    :when: 2020-07-07 13:16:32.202545629 Z
+- - :permit
+  - BSD-3-Clause OR MIT
+  - :who:
+    :why:
+    :versions: []
+    :when: 2020-07-07 13:19:31.689187432 Z
+- - :approve
+  - amdefine
+  - :who:
+    :why:
+    :versions: []
+    :when: 2020-07-07 13:36:06.661137246 Z
+- - :permit
+  - BSD Zero Clause License
+  - :who: Erwan Jossic
+    :why:
+    :versions: []
+    :when: 2020-08-10 14:21:20.472769964 Z
+- - :permit
+  - Python-2.0
+  - :who: Erwan Jossic
+    :why: Looks like MIT
+    :versions: []
+    :when: 2021-05-06 23:47:56.942210801 Z
+- - :permit
+  - BSD 3-Clause
+  - :who:
+    :why:
+    :versions: []
+    :when: 2021-05-12 12:36:02.319887395 Z
+- - :permit
+  - "(CC-BY-4.0 AND OFL-1.1 AND MIT)"
+  - :who:
+    :why:
+    :versions: []
+    :when: 2021-05-24 14:01:09.570437493 Z
+- - :approve
+  - caliber
+  - :who:
+    :why:
+    :versions: []
+    :when: 2023-02-20 13:48:37.113843494 Z
+- - :permit
+  - Unicode-DFS-2016
+  - :who:
+    :why:
+    :versions: []
+    :when: 2023-09-07 01:50:56.415762941 Z
+- - :permit
+  - "(EDL-1.0 OR EPL-1.0)"
+  - :who:
+    :why:
+    :versions: []
+    :when: 2025-03-25 11:14:30.273309293 Z
+- - :approve
+  - seven_zip_ruby
+  - :who:
+    :why:
+    :versions:
+    - 1.3.0
+    :when: 2025-07-04 13:26:18.915775511 Z
+- - :permit
+  - LGPL + unRAR
+  - :who:
+    :why:
+    :versions: []
+    :when: 2025-07-04 13:26:40.894991591 Z

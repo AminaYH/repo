@@ -1,0 +1,9 @@
+<div class="card card-medium">
+  <div class="card-header">
+    <h2><%= @forecastable_model.name %>: Nouveau bulletin de prévisions</h2>
+  </div>
+  <p id="notice"><%= notice %></p>
+  <div class="card-body">
+    <%= render 'form', forecast_bulletin: @forecast_bulletin, forecastable_model: @forecastable_model %>
+  </div>
+</div>

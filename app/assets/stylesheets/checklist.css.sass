@@ -1,0 +1,177 @@
+
+.weather
+  height: 40px;
+  display: inline-block;
+  &.weather-box
+    background: #6060ce;
+    padding: 0px 10px;
+    margin-left: 10px;
+    border: 1px solid cyan;
+    border-radius: 4px;
+    color: white;
+    margin-top: 4px;
+
+.weather img
+  max-height: 40px;
+  display: inline-block;
+  margin-top: -2px;
+
+.weather .text
+  display: inline-block;
+  margin: 0 8px;
+  line-height: 16px;
+  vertical-align: middle;
+
+.weather .text .line
+  display: block;
+
+.weather .text .line.temperature
+  font-size: 14px;
+  margin-bottom: 2px;
+
+.weather .text .line.rain .fas
+  font-size: 9px;
+
+.no-controls .modebar-container
+  display: none !important;
+
+h1.checkheader
+  text-align: center;
+  margin-bottom: 40px;
+
+
+.checklist-modal
+  .modal-content
+    background: $lightyellow2;
+
+    .modal-body
+      max-height: calc(100vh - 200px);
+      overflow-y: auto;
+
+@media(min-width:900px)
+  .modal-dialog:has(.checklist)
+    max-width: calc(100vw - 200px);
+
+@media(min-width:1400px)
+  .modal-dialog:has(.checklist)
+    max-width: 1300px;
+
+
+.checklist
+  max-width: 1200px;
+  margin: 0px auto;
+  .row
+    padding-bottom: 0.3rem;
+    &.check
+      padding: 10px 0;
+      .col-checkbox
+        text-align: right
+
+      .form-group
+        margin-bottom: 0;
+
+      border-top: 1px solid #abc0d6;
+
+  .row.check:nth-child(even)
+    background: $lightyellow;
+
+  .open-switcher
+    padding-top: 5px;
+    min-width: 140px;
+    .badge
+      margin-top: 0; 
+
+  .switch.switch-3d .switch-handle.checked
+    left: 16px;
+
+  .switch-success .switch-label.checked
+    background: #28a745 !important;
+    border-color: #1e7e34;
+
+  .public-message
+    position: relative
+    &.disabled
+      font-style: italic;
+      color: grey;
+      &::after
+        border-radius: 3px;
+        content: ' '
+        top: -6px;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        position: absolute;
+        background: rgba(255,255,255,0.3)
+        cursor: not-allowed
+
+      textarea
+        pointer-events: none;
+
+  hr
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+
+  h3
+    text-decoration: underline;
+
+  ul
+    margin-left: 2rem;
+
+  .col-form-label, .form-control
+    font-size: small;
+    &.col-sm-3
+        padding-top: 4px
+
+  input[type="checkbox"]
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+
+  textarea
+    font-size: small;
+
+  select
+    font-size: 12px;
+    max-width: 240px;
+    margin-left: 4px;
+    vertical-align: bottom;
+
+  .input-group-text
+    font-size: small;
+
+  .badge
+    font-size: 15px;
+    float: right;
+    margin-top: 1px;
+    width: 66px;
+    color: $black;
+
+.checklist-modal
+  h2
+    font-size: 20px;
+    display: inline-flex;
+    &.date
+      font-size: 26px;
+
+  .time-controls
+    position: absolute;
+    top: 16px;
+    right: 10px;
+    i.fas
+      cursor: pointer;
+      margin-right: 6px;
+    i.fas.disabled
+      color: $lightgray;
+      cursor: default;
+
+    h2 
+      font-size: 28px;
+.dark-btn
+  padding: 8px 16px;
+  color: $white
+  font-size: 16px
+  margin: 0 6px;
+  background: #111111;
+  &:hover
+    background: $black;
+    color: $lightgray

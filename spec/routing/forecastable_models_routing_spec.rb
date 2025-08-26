@@ -1,0 +1,39 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe ForecastableModelsController, type: :routing do
+  describe "routing" do
+    it "routes to #index" do
+      expect(get: "/forecastable_models").to route_to("forecastable_models#index")
+    end
+
+    it "routes to #new" do
+      expect(get: "/forecastable_models/new").to route_to("forecastable_models#new")
+    end
+
+    it "routes to #show" do
+      expect(get: "/forecastable_models/1").to route_to("forecastable_models#show", id: "1")
+    end
+
+    it "routes to #edit" do
+      expect(get: "/forecastable_models/1/edit").to route_to("forecastable_models#edit", id: "1")
+    end
+
+    it "routes to #create" do
+      expect(post: "/forecastable_models").to route_to("forecastable_models#create")
+    end
+
+    it "routes to #update via PUT" do
+      expect(put: "/forecastable_models/1").to route_to("forecastable_models#update", id: "1")
+    end
+
+    it "routes to #update via PATCH" do
+      expect(patch: "/forecastable_models/1").to route_to("forecastable_models#update", id: "1")
+    end
+
+    it "routes to #destroy" do
+      expect(delete: "/forecastable_models/1").to route_to("forecastable_models#destroy", id: "1")
+    end
+  end
+end

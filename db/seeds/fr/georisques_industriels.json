@@ -1,0 +1,218 @@
+{
+  "InstallationsClassees": {
+    "name": "Installation industrielle",
+    "icon": "industry",
+    "geometry_type": "symbol",
+    "type": "static",
+    "label_format": "%{nom_ets}",
+    "children": [
+      {
+        "name": "Site Seveso seuil haut",
+        "type": "stake",
+        "geometry_type": "symbol",
+        "paint": {
+          "icon-style": "fill='#444'",
+          "no-overlap": true
+        },
+        "label_format": "%{nom_ets}",
+        "parent_filter": "seveso = '1'",
+        "icon": "asterisk",
+        "groupped_in": "Industriel, commercial, agricole",
+        "features": [
+          {
+            "public_name": "Activité",
+            "attribute_name": "lib_naf",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune",
+            "searchable": true
+          },
+          {
+            "public_name": "IED - MTD",
+            "attribute_name": "ied"
+          },
+          {
+            "public_name": "Priorité nationale",
+            "attribute_name": "priorite_n"
+          },
+          {
+            "public_name": "Fiche georisques",
+            "attribute_name": "url_fiche"
+          }
+        ]
+      },
+      {
+        "name": "Site Seveso seuil bas",
+        "type": "stake",
+        "geometry_type": "symbol",
+        "paint": {
+          "icon-style": "fill='#444'",
+          "no-overlap": true
+        },
+        "label_format": "%{nom_ets}",
+        "parent_filter": "seveso = '2'",
+        "icon": "biohazard",
+        "groupped_in": "Industriel, commercial, agricole",
+        "zoom_level": 12,
+        "features": [
+          {
+            "public_name": "Activité",
+            "attribute_name": "lib_naf",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune",
+            "searchable": true
+          },
+          {
+            "public_name": "Seveso",
+            "attribute_name": "lib_seveso"
+          },
+          {
+            "public_name": "IED - MTD",
+            "attribute_name": "ied"
+          },
+          {
+            "public_name": "Priorité nationale",
+            "attribute_name": "priorite_n"
+          },
+          {
+            "public_name": "Fiche georisques",
+            "attribute_name": "url_fiche"
+          }
+        ]
+      },
+      {
+        "name": "Site industriel non Seveso",
+        "type": "stake",
+        "geometry_type": "symbol",
+        "paint": {
+          "icon-style": "fill='#444'",
+          "no-label": true
+        },
+        "label_format": "%{nom_ets}",
+        "parent_filter": "industrie='1' and eolienne='0' and carriere='0' and seveso='3'",
+        "groupped_in": "Industriel, commercial, agricole",
+        "icon": "industry",
+        "zoom_level": 13,
+        "features": [
+          {
+            "public_name": "Activité",
+            "attribute_name": "lib_naf",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune",
+            "searchable": true
+          },
+          {
+            "public_name": "IED - MTD",
+            "attribute_name": "ied"
+          },
+          {
+            "public_name": "Priorité nationale",
+            "attribute_name": "priorite_n"
+          },
+          {
+            "public_name": "Fiche georisques",
+            "attribute_name": "url_fiche"
+          }
+        ]
+      },
+      {
+        "name": "Élevage bovin",
+        "type": "stake",
+        "geometry_type": "symbol",
+        "paint": {
+          "icon-style": "fill='#444'",
+          "no-label": true
+        },
+        "label_format": "%{nom_ets}",
+        "parent_filter": "bovins='1'",
+        "groupped_in": "Industriel, commercial, agricole",
+        "icon": "hippo",
+        "zoom_level": 13,
+        "features": [
+          {
+            "public_name": "Activité",
+            "attribute_name": "lib_naf",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune",
+            "searchable": true
+          },
+          {
+            "public_name": "Fiche georisques",
+            "attribute_name": "url_fiche"
+          }
+        ]
+      },
+      {
+        "name": "Élevage porcin",
+        "type": "stake",
+        "geometry_type": "symbol",
+        "paint": {
+          "icon-style": "fill='#444'",
+          "no-label": true
+        },
+        "label_format": "%{nom_ets}",
+        "parent_filter": "porcs='1'",
+        "groupped_in": "Industriel, commercial, agricole",
+        "icon": "piggy-bank",
+        "zoom_level": 13,
+        "features": [
+          {
+            "public_name": "Activité",
+            "attribute_name": "lib_naf",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune",
+            "searchable": true
+          },
+          {
+            "public_name": "Fiche georisques",
+            "attribute_name": "url_fiche"
+          }
+        ]
+      },
+      {
+        "name": "Élevage volailles",
+        "type": "stake",
+        "geometry_type": "symbol",
+        "paint": {
+          "icon-style": "fill='#444'",
+          "no-label": true
+        },
+        "label_format": "%{nom_ets}",
+        "parent_filter": "volailles='1'",
+        "groupped_in": "Industriel, commercial, agricole",
+        "icon": "crow",
+        "zoom_level": 13,
+        "features": [
+          {
+            "public_name": "Activité",
+            "attribute_name": "lib_naf",
+            "searchable": true
+          },
+          {
+            "public_name": "Commune",
+            "attribute_name": "commune",
+            "searchable": true
+          },
+          {
+            "public_name": "Fiche georisques",
+            "attribute_name": "url_fiche"
+          }
+        ]
+      }
+    ]
+  }
+}

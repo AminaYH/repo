@@ -1,0 +1,56 @@
+<div class="card card-small">
+  <div class="card-header">
+    <%= back_button "javascript:history.back()" %>
+    <div class="actions pull-right d-flex" style="gap:10px">
+      <%= button_to t("destroy"), @organisation, method: :delete, data: { turbo_confirm: t("Are_you_sure") }, class: "btn btn-danger d-inline" %>
+      <%= link_to t("Edit"), edit_organisation_path(@organisation), class: "btn btn-dark" %>
+    </div>
+    <h2><%= @organisation.name %></h2>
+  </div>
+  <div class="card-body">
+    <p class="notice"><%= notice %></p>
+    <%= render @organisation %>
+
+    <div id="demo-toggle-button" data-running="<%= DemoRoutingService.demo_running?(@organisation) %>"></div>
+  </div>
+</div>
+<script>
+  function initDemoToggleButton() {
+    const demoButtonContainer = document.getElementById("demo-toggle-button");
+    if (!demoButtonContainer) return;
+
+    const orgId = "<%= @organisation.id %>";
+    let isRunning = demoButtonContainer.dataset.running === "true";
+
+    function renderButton() {
+      const path = isRunning
+        ? `/organisations/${orgId}/stop_demo`
+        : `/organisations/${orgId}/start_demo`;
+
+      const btnClass = isRunning ? "btn btn-outline-danger" : "btn btn-success";
+      const label = isRunning ? "Stop Demo" : "Start Demo";
+
+      demoButtonContainer.innerHTML = `
+        <form class="button_to" id="demo-toggle-form" method="get" action="${path}">
+          <input type="submit" value="${label}" class="${btnClass}">
+        </form>
+      `;
+
+      const form = document.getElementById("demo-toggle-form");
+      if (form) {
+        form.addEventListener("submit", async function(event) {
+          event.preventDefault();
+            const res = await fetch(path);
+            const data = await res.json();
+            isRunning = data.demo_running;
+            renderButton();
+
+        });
+      }
+    }
+    renderButton();
+  }
+
+  document.addEventListener("DOMContentLoaded", initDemoToggleButton);
+  document.addEventListener("turbo:load", initDemoToggleButton);
+</script>

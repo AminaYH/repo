@@ -1,0 +1,10 @@
+<div class="card card-medium">
+  <div class="card-header">
+    <% breadcrumb :feature_result_override, @feature_result_override %>
+    <h2>Édition de <%= I18n.t "feature_result_override" %></h2>
+  </div>
+  <p id="notice"><%= notice %></p>
+  <div class="card-body">
+    <%= render 'form', feature_result_override: @feature_result_override %>
+  </div>
+</div>

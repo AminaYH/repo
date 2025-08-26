@@ -1,0 +1,19 @@
+<p id="notice"><%= notice %></p>
+<p>
+  <strong>Feature:</strong>
+  <%= @feature_result.feature_id %>
+</p>
+<p>
+  <strong>Is functional:</strong>
+  <%= @feature_result.is_functional %>
+</p>
+<p>
+  <strong>Value at:</strong>
+  <%= @feature_result.value_at %>
+</p>
+<p>
+  <strong>Estimated by:</strong>
+  <%= @feature_result.estimated_by_id %>
+</p>
+<%= link_to 'Edit', edit_feature_result_path(@feature_result) %> |
+<%= link_to 'Back', feature_results_path %>

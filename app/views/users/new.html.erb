@@ -1,0 +1,9 @@
+<div class="card card-small">
+  <div class="card-header">
+    <%= back_button "javascript:history.back()" %>
+    <h2 class="form-header">Nouvel utilisateur <%= @organisation && @organisation.workspace != "public" ? "pour #{@organisation.name}" : "" %></h1>
+  </div>
+  <div class="card-body">
+    <%= render 'form', user: @user %>
+  </div>
+</div>

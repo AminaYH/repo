@@ -1,0 +1,17 @@
+<% if current_user.superadmin? %>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark m-0 pb-1">
+    <div class="collapse navbar-collapse py-2" id="navbarSupportedContent">
+      <div class="navbar-nav mr-auto">
+        <a class="nav-item nav-link" href="#"><i class="fas fa-user-secret" title="Menu Superadmin"></i></a>
+        <%= link_to "Couverture", '/coverage', class: 'nav-item nav-link', title: "Couverture de code selon l'utilisation.
+Permet de détecter le code inutilisé." %>
+        <%= link_to "ResqueWeb", '/jobs', class: 'nav-item nav-link', title:"Interface de gestion des tâches." %>
+        <%= link_to "Flipper", '/flipper', class: 'nav-item nav-link', title:"Feature flags." %>
+        <% if Rails.env.development? %>
+          <%= link_to "Letter Opener", '/letter_opener', class: 'nav-item nav-link', title:"Emails" %>
+          <%= link_to "Documentation", Settings.keyros_documentation_url, class: 'nav-item nav-link', title:"Keyros Doc." %>
+        <% end %>
+      </div>
+    </div>
+  </nav>
+<% end %>

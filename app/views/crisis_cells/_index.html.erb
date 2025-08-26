@@ -1,0 +1,33 @@
+ <% if multi_organisation? %>
+   <h3> Cellule thématiques</h3>
+<% end %>
+<table class="table table-striped">
+  <thead class="thead-dark">
+    <tr>
+
+      <th class="crisis-cell"></td>
+      <th>Nom</th>
+      <th scope="col" colspan="3"></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @crisis_cells.each do |crisis_cell| %>
+      <tr>
+
+        <td class="crisis-cell"><div style="background-color: <%= crisis_cell.color %>;mask-image: url('/crisis_cells/<%= crisis_cell.id %>/icon.svg')" ></td>
+        <td><%= crisis_cell.name %></td>
+        <td class="icon-buttons"><%= link_to raw("<i class='fas fa-eye text-info'></i>"), crisis_cell , title: "Afficher" %></td>
+        <td class="icon-buttons"><%= link_to raw("<i class='fas fa-edit text-warning'></i>"), edit_crisis_cell_path(crisis_cell) , title: "Éditer" %></td>
+        <td class="icon-buttons"><%= button_to raw("<i class='fas fa-trash text-danger'></i>"), crisis_cell, method: :delete, form: { data: { turbo_confirm: t("Are_you_sure"), cancel: t("Cancel"), commit: t("Confirm"), title: t("Confirmation_request") } }, class: 'icon-button' , title: "Supprimer" %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+ <div class="actions pull-right">
+  <% if can_act_as_superadmin? @organisation %>
+    <%= link_to t('create_crisis_cell'), new_organisation_crisis_cell_path(@organisation), :class => "btn btn-link ", id: "add_station", title: t('create_child_organisation') %>
+    <% else %>
+    <%= link_to t('create_crisis_cell'), new_crisis_cell_path, :class => "btn btn-link " %>
+  <% end %>
+</div>
+<div style="clear: both;"></div>

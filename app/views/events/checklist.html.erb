@@ -1,0 +1,75 @@
+<div class="card">
+  <div class="card-header">
+    <h2><%= t(Event.model_name.human(count: 2)) %></h2>
+  </div>
+  <div class="card-body">
+    <table class="table table-striped hoverable table-sm">
+      <thead class="thead-dark">
+        <tr>
+          <th>Site</th>
+          <th style="min-width:90px">Date concernée</th>
+          <th>Ouverture</th>
+          <th>Météo</th>
+          <th>Débit</th>
+          <th>Pollution</th>
+          <th>Labo</th>
+          <th>E.Coli</th>
+          <th>Entérocoques</th>
+          <th>ARS</th>
+          <th>E.Coli</th>
+          <th>Entérocoques</th>
+          <th>Coliminder</th>
+          <th>E.Coli</th>
+          <th>Entérocoques</th>
+          <th>Visuel</th>
+          <th>Date</th>
+          <th>T. eau</th>
+          <th>pH</th>
+          <th>Turbidité</th>
+          <th>Observation</th>
+          <th style="min-width:90px">Mise à jour</th>
+          <th>Par</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @events.each do |event| %>
+        <% site, date, details = decode_checklist(event) %>
+          <tr>
+            <td class="text-center"><%= site %></td>
+            <td><%= date date %></td>
+            <td><%= bool_icon details["opening"] %></td>
+            <td><%= bool_icon details["weather_check"] %></td>
+            <td><%= bool_icon details["flowrate_check"] %></td>
+            <td><%= bool_icon details["pollution_check"] %></td>
+            <td><%= date details["lab_date"] %></td>
+            <td><%= wrap_new details["lab_ecoli"] %></td>
+            <td><%= wrap_new details["lab_entero"] %></td>
+            <td><%= date details["ars_date"] %></td>
+            <td><%= wrap_new details["ars_ecoli"] %></td>
+            <td><%= wrap_new details["ars_entero"] %></td>
+            <td><%= date details["coliminder_date"] %></td>
+            <td><%= wrap_new details["coliminder_ecoli"] %></td>
+            <td><%= wrap_new details["coliminder_entero"] %></td>
+            <td><%= bool_icon details["visual_check"] %></td>
+            <td><%= date details["visual_date"] %></td>
+            <td><%= wrap_new details["visual_t"] %></td>
+            <td><%= wrap_new details["visual_ph"] %></td>
+            <td><%= wrap_new details["visual_turb"] %></td>
+            <td><%= wrap_new details["visual_comments"] %></td>
+            <td><%= date event.occured_at %></td>
+            <td><%= user_link(event.created_by) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    <div class="row">
+      <div class="col-sm-9">
+        <%= page_entries_info @events %><br />
+        <%= paginate @events %>
+      </div>
+      <div class="col-sm-3 text-right">
+      </div>
+    </div>
+  </div>
+</div>
+</div>

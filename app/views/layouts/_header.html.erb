@@ -1,0 +1,80 @@
+<header id="header" class="header">
+  <div class="header-menu">
+    <div class="logo"><a href="/maps/default">PROJECTIONS</a></div>
+    <div class="logo sm"><a href="/maps/default"><%= image_tag("logo2.png") %></a></div>
+    <div id="forecast-selector" class="forecast-selector"></div>
+      <% if current_user.superadmin? %>
+        <div class="menu-item">
+          <a href="/events">  
+            <i class="menu-icon fas fa-info-circle"></i>
+            <span class="d-none d-md-inline">Fil info</span>
+          </a>
+        </div>
+      <% else %>
+        <div class="menu-item" style="cursor:not-allowed" title="À venir...">
+          <i class="menu-icon fas fa-info-circle"></i>
+          <span class="d-none d-md-inline">Fil info</span>
+        </div>
+      <% end %>
+    <% if !current_user.organisation.workspace.start_with? "parisestmarne" %>
+      <div class="menu-item dropdown">
+        <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+          <i class="menu-icon fas fa-clipboard-list"></i>
+          <span class="d-none d-md-inline"> Listings</span>
+        </a>
+        <div class="user-menu dropdown-menu">
+          <li><a class="nav-link" href="/action_plans<%= local_organisation_param %>">Plan d'actions</a></li>
+          <li><a class="nav-link" href="/contacts<%= local_organisation_param %>">Répertoire</a></li>
+          <li><a class="nav-link" href="/shelters<%= local_organisation_param %>">Lieux de refuge</a></li>
+          <li><a class="nav-link" href="/assets<%= local_organisation_param %>">Inventaire</a></li>
+          <li><a class="nav-link" href="/vehicles<%= local_organisation_param %>">Véhicules</a></li>
+          <li><a class="nav-link" href="/media_center<%= local_organisation_param %>"> Documents</a></li>
+        </div>
+      </div>
+    <% else %>
+      <div class="menu-item dropdown">
+        <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+          <i class="menu-icon fas fa-clipboard-list"></i>
+          <span class="d-none d-md-inline"> Configuration</span>
+        </a>
+        <div class="user-menu dropdown-menu">
+          <a class="nav-link" href="/events/checklist">Journal</a>
+          <a class="nav-link" href="/maps/<%=  current_user.organisation.maps.first.id %>/public<%= current_user.organisation.maps.first.public_maps.first ? "/" + current_user.organisation.maps.first.public_maps.first.uuid : "" %>">Carte publique</a>
+        </div>
+      </div>
+    <% end %>
+    <% if current_user.superadmin? %>
+      <div class="menu-item dropdown">
+        <a href="#" class="dropdown-toggle"  data-bs-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+          <i class="menu-icon fas fa-cog"></i>
+          <span class="d-none d-md-inline"> Configuration</span>
+        </a>
+        <ul class="user-menu dropdown-menu">
+          <%# <li><a class="nav-link" href="/pics">PICS</a></li>
+                <li><a class="nav-link" href="#">Infrastructures</a></li> %>
+          <li><a class="nav-link" href="/organisations">Organisations</a></li>
+          <li><a class="nav-link" href="/maps">Cartes</a></li>
+          <li><a class="nav-link" href="/layers<%= local_organisation_param %>">Couches</a></li>
+          <li><a class="nav-link" href="/layers/scenarios<%= local_organisation_param %>">Scénario</a></li>
+          <li><a class="nav-link" href="/forecastable_models">Prévisions</a></li>
+        </ul>
+      </div>
+    <% end %>
+    <div class="menu-item dropdown last">
+      <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+        <i class="menu-icon fas fa-user"></i>
+        <span class="d-none d-md-inline"> Compte</span>
+      </a>
+      <ul class="user-menu dropdown-menu">
+        <li><a class="nav-link" href="/users/me">Mon profile</a></li>  
+        <% if current_user.superadmin? %>
+        <li><a class="nav-link" href="/users">Utilisateurs</a></li>  
+        <% elsif current_user.has_role? :admin%>
+        <li><a class="nav-link" href="/organisations/settings">Mon organisation</a></li>  
+        <% end %>
+        <li id="user-logout"></li>
+      </div>
+    </div>
+    <%= react_component("UserHeader") %>
+  </div>
+</header>

@@ -1,0 +1,32 @@
+#!/bin/bash
+RAILS_PLUGINS_PATH=/custom-rails-plugins
+
+# NoOp in production
+if [ "$RAILS_ENV" = "production" ]; then
+  echo "Running in production mode"
+  echo "Please install the plugins the other way (to be defined :-P)"
+  exit 1
+fi
+
+# Remove old plugins
+sed -i '/# CUSTOM PLUGINS/,$d' Gemfile
+for old_plugin in $(bundle config 2>&1 | grep 'local\.'); do
+  bundle config unset "$old_plugin"
+done
+
+# Install new plugins
+if [ -d "$RAILS_PLUGINS_PATH" ]; then
+  echo '# CUSTOM PLUGINS' >> Gemfile
+  for plugin in "$RAILS_PLUGINS_PATH"/*; do
+      plugin_name=$(echo "$plugin" | sed 's/^.*\///')
+      echo "Adding plugin $plugin_name"
+
+      # Tell bundler where to find the plugin
+      bundle config --local local."$plugin_name" "$RAILS_PLUGINS_PATH"
+
+      # Add the plugin to Gemfile
+      echo "gem '$plugin_name', path: '$plugin'" >>/app/Gemfile
+  done
+else
+  echo "No plugins found"
+fi

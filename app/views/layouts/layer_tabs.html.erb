@@ -1,0 +1,41 @@
+<% content_for :stylesheets do %>
+  #top_menu {display: none}
+  #right_menu {float: right; background-color: yellow; color: black}
+<% end %>
+<% content_for :content do %>
+  <div class="card card-medium">
+    <div class="card-header">
+      <h2>
+        <% if @layer.icon.attached? %>
+          <span id="layer-icon">
+            <%= layer_icon(@layer) %>
+          </span>
+        <% end %>
+        <%= @layer %>
+      </h2>
+    </div>
+    <div class="card-body">
+      <ul class="nav nav-tabs nav-pills nav-justified mb-3" id="myTab" role="tablist">
+        <li class="nav-item">
+          <%= link_to "Configuration", [:edit, @layer], class: "nav-link #{current_page?([:edit, @layer]) ? 'active' : ''}" %>
+        </li>
+        <% if !@layer.background? %>
+          <li class="nav-item">
+            <%= link_to "Avancé", advanced_edit_layer_path(@layer), class: "nav-link #{current_page?(advanced_edit_layer_path(@layer)) ? 'active' : ''}" %>
+          </li>
+          <% if policy(@layer).states? %>
+            <li class="nav-item">
+              <%= link_to "État", states_layer_path(@layer), class: "nav-link #{current_page?(states_layer_path(@layer)) ? 'active' : ''}" %>
+            </li>
+          <% end %>
+          <li class="nav-item">
+            <%= link_to "Données bulle info", layer_feature_public_displays_path(@layer),
+                  class: "nav-link #{controller_name == 'feature_public_displays' ? 'active' : ''}"%>
+          </li>
+        <% end %>
+      </ul>
+      <%= yield :tab_content %>
+    </div>
+  </div>
+<% end %>
+<%= render template: "layouts/application" %>

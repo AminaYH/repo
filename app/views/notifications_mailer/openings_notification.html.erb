@@ -1,0 +1,23 @@
+<%= headerline 'notifications_mailer.openings_notification.subject' %>
+<%= hello @user %>
+<%= paragraph 'notifications_mailer.openings_notification.message' %>
+<table>
+  <tr>
+    <th></th>
+    <th><%= t "notifications_mailer.openings_notification.tomorrow_morning" %></th>
+    <th><%= t "notifications_mailer.openings_notification.tomorrow_afternoon" %></th>
+    <th><%= t "notifications_mailer.openings_notification.day_after" %></th>
+    <th><%= (DateTime.now + 3.days).strftime('%d/%m') %></th>
+  </tr>
+  <% @stations.each do |station| %>
+    <tr>
+      <th><%= station.site_baign %></th>
+      <td style="text-align:center"><%= opening(station.d0) %></td>
+      <td style="text-align:center"><%= opening(station.d05) %></td>
+      <td style="text-align:center"><%= opening(station.d1) %></td>
+      <td style="text-align:center"><%= opening(station.d2) %></td>
+    </tr>
+  <% end %>
+</table>
+<%= paragraph 'notifications_mailer.openings_notification.call_to_action' %>
+<%= call_to_action 'notifications_mailer.openings_notification.button', map_url(@user.default_map) %>

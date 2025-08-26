@@ -1,0 +1,58 @@
+## Authorizations
+# Uncomment out the merging for each environment that you'd like to include.
+# You can also just copy and paste the tree (do not include the "authorizations") to each
+# environment if you need something different per environment.
+authorizations: &AUTHORIZATIONS
+  allow_unauthenticated_bind: false
+  group_base: ou=groups,dc=keyros,dc=org
+  ## Requires config.ldap_check_group_membership in devise.rb be true
+  # Can have multiple values, must match all to be authorized
+  required_groups:
+    # If only a group name is given, membership will be checked against "uniqueMember"
+    - cn=admins,ou=groups,dc=keyros,dc=org
+    - cn=users,ou=groups,dc=keyros,dc=org
+    # If an array is given, the first element will be the attribute to check against, the second the group name
+    - ["moreMembers", "cn=users,ou=groups,dc=keyros,dc=org"]
+  ## Requires config.ldap_check_attributes in devise.rb to be true
+  ## Can have multiple attributes and values, must match all to be authorized
+  require_attribute:
+    objectClass: inetOrgPerson
+    authorizationRole: postsAdmin
+  ## Requires config.ldap_check_attributes_presence in devise.rb to be true
+  ## Can have multiple attributes set to true or false to check presence, all must match all to be authorized
+  require_attribute_presence:
+    mail: true
+    telephoneNumber: true
+    serviceAccount: false
+
+## Environment
+
+development:
+  host: <%= ENV['LDAP_HOST'] %>
+  port: <%= ENV['LDAP_PORT'] %>
+  attribute: <%= ENV['LDAP_LOGIN_ATTRIBUTE'] %>
+  base: <%= ENV['LDAP_BASE_DN'] %>
+  admin_user: <%= ENV['LDAP_ADMIN_DN'] %>
+  admin_password: <%= ENV['LDAP_ADMIN_PASSWORD'] %>
+  ssl: <%= %w[start_tls].include?(ENV['LDAP_SSL_ENABLED']) ? ENV['LDAP_SSL_ENABLED'] : false %>
+  # <<: *AUTHORIZATIONS
+
+test:
+  host: <%= ENV['LDAP_HOST'] %>
+  port: <%= ENV['LDAP_PORT'] %>
+  attribute: <%= ENV['LDAP_LOGIN_ATTRIBUTE'] %>
+  base: <%= ENV['LDAP_BASE_DN'] %>
+  admin_user: <%= ENV['LDAP_ADMIN_DN'] %>
+  admin_password: <%= ENV['LDAP_ADMIN_PASSWORD'] %>
+  ssl: <%= %w[start_tls].include?(ENV['LDAP_SSL_ENABLED']) ? ENV['LDAP_SSL_ENABLED'] : false %>
+  # <<: *AUTHORIZATIONS
+
+production:
+  host: <%= ENV['LDAP_HOST'] %>
+  port: <%= ENV['LDAP_PORT'] %>
+  attribute: <%= ENV['LDAP_LOGIN_ATTRIBUTE'] %>
+  base: <%= ENV['LDAP_BASE_DN'] %>
+  admin_user: <%= ENV['LDAP_ADMIN_DN'] %>
+  admin_password: <%= ENV['LDAP_ADMIN_PASSWORD'] %>
+  ssl: <%= %w[start_tls].include?(ENV['LDAP_SSL_ENABLED']) ? ENV['LDAP_SSL_ENABLED'] : false %>
+  # <<: *AUTHORIZATIONS

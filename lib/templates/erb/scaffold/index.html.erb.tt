@@ -1,0 +1,37 @@
+<div class="card">
+  <div class="card-header">
+    <h2><%= plural_table_name.titleize %></h2>
+  </div>
+
+  <div class="card-body">
+    <table class="table table-striped">
+      <thead class="thead-dark">
+        <tr>
+        <% attributes.reject(&:password_digest?).each do |attribute| -%>
+          <th><%%= <%= singular_table_name.titleize %>.human_attribute_name :<%= attribute.name %> %></th>
+        <% end -%>
+          <th scope="col" colspan="3"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <%% @<%= plural_table_name %>.each do |<%= singular_table_name %>| %>
+          <tr>
+          <% attributes.reject(&:password_digest?).each do |attribute| -%>
+            <td><%%= <%= singular_table_name %>.<%= attribute.name %> %></td>      
+          <% end -%>
+            <td><%%= link_to raw("<i class='fas fa-eye text-info'></i>"), <%= singular_table_name %> %></td>
+            <td><%%= link_to raw("<i class='fas fa-edit text-warning'></i>"), edit_<%= singular_table_name %>_path(<%= singular_table_name %>) %></td>
+            <td><%%= button_to raw("<i class='fas fa-trash text-danger'></i>"), <%= singular_table_name %>, method: :delete, form: { data: { turbo_confirm: t("Are_you_sure"), cancel: t("Cancel"), commit: t("Confirm"), title: t("Confirmation_request") } }, class: 'icon-button' %></td>
+          </tr>
+        <%% end %>
+      </tbody>
+    </table>
+    
+    <div class="row">
+      <div class="col-sm-9"></div>
+      <div class="col-sm-3 text-right">
+        <%%= link_to t('create'), new_<%= singular_table_name %>_path,class:"btn btn-primary" %>
+      </div>
+    </div>
+  </div>
+</div>
